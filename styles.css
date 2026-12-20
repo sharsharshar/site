@@ -64,13 +64,16 @@ h4 { font-size: 1rem; font-style: italic; }
 
 /* things inside a page */
 
-img, video { max-width: 100%; height: auto; border-radius: 4px; }
+img, video { max-width: 100%; height: auto; }
 figure { margin: 2rem 0; text-align: center; }
-figure img { max-height: 30rem; object-fit: contain; }   /* a tall image shrinks rather than fill the screen */
-figure a { cursor: zoom-in; }
 figcaption, caption { font-size: 0.9rem; color: var(--muted); text-align: left; }
 figcaption { margin-top: 0.5rem; }
 caption { padding-bottom: 0.5rem; }
+
+/* only in a post with `screenshots: true`: a tall capture shrinks rather than
+   fill the screen, and a click opens it full size */
+.shot img { max-height: 30rem; object-fit: contain; border-radius: 4px; }
+.shot a { cursor: zoom-in; }
 
 table { width: 100%; margin: 2rem 0; border-collapse: collapse; border-top: 1px solid; border-bottom: 1px solid; }
 th { border-bottom: 1px solid; }

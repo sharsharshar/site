@@ -58,7 +58,9 @@ how a post is built.
 ![The build. One markdown file goes in and one page comes out; the filter is where footnotes turn into sidenotes and things get their numbers.](example/pipeline.svg){#fig:pipeline}
 
 An image with no alt text, `![](picture.png)`, is shown as it is, with no
-caption and no number. Tables work the same way as figures: a line starting
+caption and no number. A post whose images are screenshots rather than drawn
+figures can put `screenshots: true` at the top of the file: each image is then
+kept to a modest height, and a click opens it full size. Tables work the same way as figures: a line starting
 with `:` under the table is its caption, and @tbl:labels lists the labels.
 
 | Written in the markdown           | Refers to           | Renders as              |
