@@ -1,5 +1,7 @@
 ---
 title: vikshar rajesh
+links:
+  - email: mailto:vikshar@utexas.edu
 ---
 
 i'm currently a freshman at the university of texas at austin studying electrical and computer engineering. previously i was at [xlight](https://www.xlight.com) in palo alto, working on designing ultrafast diagnostics hardware for lasers
@@ -13,3 +15,8 @@ i enjoy thinking about hard problems pertaining to frontier science and technolo
 - mathematics (probability, combinatorics, algebra)
 - brain computer interfaces, neural hardware
 - intuition and first principles thinking
+
+## writing
+
+::: posts
+:::
