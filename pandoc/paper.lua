@@ -4,6 +4,8 @@
 --   contents      the list beside a post, with section numbers; the headings
 --                 show those numbers only with `number-sections: true`
 --   footnotes     become sidenotes
+--   images        one alone in a paragraph is a figure, captioned or not,
+--                 and links to itself so it can be opened full size
 --   figures, tables and labelled $$ equations are numbered
 --   @fig:x  @tbl:x  @eq:x  @sec:heading-id   become links to them
 --   [@key]        citations, from the post's `bibliography:` file
@@ -53,6 +55,13 @@ function Pandoc(doc)
     Image = function(img)
       img.attributes.loading = "lazy"
       return img
+    end,
+
+    -- pandoc only makes a figure of an image that has a caption
+    Para = function(p)
+      if #p.content == 1 and p.content[1].t == "Image" then
+        return pandoc.Figure({ pandoc.Plain(p.content) })
+      end
     end,
 
     Figure = function(fig)
@@ -116,6 +125,13 @@ function Pandoc(doc)
         out:insert(pandoc.Link(label.text, "#" .. label.id))
       end
       return out
+    end,
+  }
+
+  --    A figure's image opens full size when clicked.
+  doc = doc:walk {
+    Figure = function(fig)
+      return fig:walk { Image = function(img) return pandoc.Link(img, img.src) end }
     end,
   }
 
