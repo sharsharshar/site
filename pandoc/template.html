@@ -37,7 +37,19 @@ $else$
 <header class="title">
 <h1>$title$</h1>
 $if(paper)$
-<p class="byline">$for(author)$$author$$sep$, $endfor$<br><time datetime="$date-meta$">$date-display$</time></p>
+<p class="byline"><span>$for(author)$$author$$sep$, $endfor$</span> <time datetime="$date-meta$">$date-display$</time></p>
+$endif$
+$if(links)$
+<p class="links">$for(links)$$for(it/pairs)$<a href="$it.value$">$it.key$</a>$endfor$$sep$ $endfor$</p>
+$endif$
+$if(hero)$
+<figure class="hero">
+$if(hero-video)$
+<video src="$hero$" autoplay loop muted playsinline></video>
+$else$
+<img src="$hero$" alt="$if(hero-alt)$$hero-alt$$endif$">
+$endif$
+</figure>
 $endif$
 $if(abstract)$
 <div class="abstract">

@@ -47,17 +47,20 @@ h4 { font-size: 1rem; font-style: italic; }
 
 .title { margin-bottom: 2.5rem; }
 .paper .title { text-align: center; }
-.byline { color: var(--muted); margin: 1rem 0 0; }
+.byline, .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
+.byline { color: var(--muted); }
+.links { gap: 0.5rem; font-size: 0.9rem; }
+.links a { padding: 0.15rem 0.7rem; border: 1px solid var(--rule); text-decoration: none; }
 .abstract { margin: 2rem 1.5rem 0; font-size: 0.95rem; text-align: left; }
 .abstract h2 { margin: 0; font-size: inherit; font-weight: bold; text-align: center; }
 
 
 /* things inside a page */
 
-img { max-width: 100%; height: auto; }
+img, video { max-width: 100%; height: auto; }
 figure { margin: 2rem 0; text-align: center; }
 figcaption, caption { font-size: 0.9rem; color: var(--muted); text-align: left; }
-figcaption { width: fit-content; margin: 0.5rem auto 0; }
+figcaption { margin-top: 0.5rem; }
 caption { padding-bottom: 0.5rem; }
 
 table { width: 100%; margin: 2rem 0; border-collapse: collapse; border-top: 1px solid; border-bottom: 1px solid; }
@@ -112,6 +115,7 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
   .paper { max-width: calc(var(--measure) + 2 * (var(--side) + var(--gap)) + 2.5rem); }
   .paper main { margin-left: calc(var(--side) + var(--gap)); }
   article { position: relative; }
+  .hero { margin-inline: -4rem; }   /* the opening graphic may be wider than the text */
   .toc { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + var(--gap)); width: var(--side); font-size: 0.85rem; line-height: 1.4; }
   .toc > ul { position: sticky; top: 2rem; }
 }
