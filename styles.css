@@ -2,7 +2,7 @@
    build.py; the markup this styles is in pandoc/template.html. */
 
 :root {
-  --measure: 44rem;   /* width of the text column */
+  --measure: 50rem;   /* width of the text column */
   --side: 15rem;      /* width of a sidenote */
   --toc: 13rem;       /* width of the contents list */
   --gap: 2.5rem;      /* space between the text and either of those */
@@ -10,7 +10,7 @@
   --soft: #444;       /* sidenotes and quotes: between the text and the muted grey */
   --muted: #666;
   --rule: #ddd;
-  --accent: #0000cc;  /* link hover, sidenote numbers */
+  --accent: #0000cc;  /* link hover, sidenote numbers, the way home */
   --display: "Lastik", Georgia, serif;   /* the site name and page titles */
 }
 
@@ -45,6 +45,10 @@ h4 { font-size: 1rem; font-style: italic; }
 .site h1 { font-size: 2.25rem; }
 .site nav { display: flex; gap: 1.1rem; font-size: 0.95rem; }
 .site > a { text-decoration: none; }
+
+/* a post has no site header, only a way back in the corner */
+.home { position: absolute; top: 1rem; left: 1.25rem; color: var(--accent); text-decoration: none; }
+.home:hover { text-decoration: underline; }
 
 
 /* title block */

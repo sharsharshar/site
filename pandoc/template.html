@@ -19,6 +19,9 @@ $math$
 $endif$
 </head>
 <body$if(paper)$ class="paper"$endif$>
+$if(paper)$
+<a class="home" href="$root$index.html">[home]</a>
+$else$
 <header class="site">
 $if(home)$
 <h1>vikshar rajesh</h1>
@@ -31,6 +34,7 @@ $endif$
 <a href="$root$contact.html">contact</a>
 </nav>
 </header>
+$endif$
 <main>
 $if(home)$
 $else$
