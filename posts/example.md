@@ -5,19 +5,30 @@ author:
   - Vikshar Rajesh
   - "[A. Coauthor](https://example.com)"
 description: A reference post that uses every feature of the markdown pipeline once.
+hero: example/hero.svg
+hero-alt: A sketch of a post, with its contents list on the left and a sidenote appearing in the margin.
+links:
+  - paper: https://example.com/paper.pdf
+  - poster: https://example.com/poster.pdf
+  - code: https://example.com/code
 abstract: |
   This draft exists to be copied. It uses each thing a post can contain
   (sidenotes, numbered sections, figures, tables, equations, code and
   citations) once, so that reading `posts/example.md` next to the rendered
   page shows how each one is written.
 bibliography: example.bib
+number-sections: true
 draft: true
 ---
 
-Text before the first heading is the introduction and gets no number. A
-markdown footnote[^margin] becomes a sidenote, numbered in the order the
-notes appear. Only `title` and `date` are required in the block at the top of
-the file; everything else there is optional.
+Text before the first heading is the introduction. A markdown
+footnote[^margin] becomes a sidenote, numbered in the order the notes appear.
+
+Only `title` and `date` are required in the block at the top of the file;
+everything else there is optional. `hero` names an opening graphic shown under
+the title, which can be an image, a gif, or an `.mp4` or `.webm` video that
+plays on a loop. `links` is a list of buttons, such as a paper, a poster and
+the code, shown in the order they are written.
 
 [^margin]: Like this one. On a wide screen it sits in the margin beside the
     line that refers to it; on a phone it stays hidden until its number is
@@ -25,17 +36,19 @@ the file; everything else there is optional.
 
 ## Sections
 
-Headings are numbered automatically, and the contents list beside the text is
-built from them. Start sections at `#` or at `##`, whichever you prefer: the
-top level in the file becomes the top level on the page. Add `{-}` after a
-heading to leave it unnumbered, and set `number-sections: false` or
-`toc: false` at the top of the file to turn either off for a whole post.
+The contents list beside the text is built from the headings; `toc: false`
+at the top of the file removes it. Start sections at `#` or at `##`, whichever
+you prefer: the top level in the file becomes the top level on the page.
+
+Headings are plain by default. This post sets `number-sections: true`, which
+numbers them like a paper; add `{-}` after a heading to leave that one out.
 
 ### Subsections
 
 A section can be referred to by the id pandoc gives its heading, which is the
 heading in lowercase with hyphens: `@sec:figures-and-tables` renders as
-@sec:figures-and-tables.
+@sec:figures-and-tables. In a post without numbers the link shows the
+heading's text instead.
 
 ## Figures and tables
 
