@@ -11,15 +11,13 @@ links:
   - paper: https://example.com/paper.pdf
   - poster: https://example.com/poster.pdf
   - code: https://example.com/code
-abstract: |
-  This draft exists to be copied. It uses each thing a post can contain
-  (sidenotes, numbered sections, figures, tables, equations, code and
-  citations) once, so that reading `posts/example.md` next to the rendered
-  page shows how each one is written.
 bibliography: example.bib
-number-sections: true
 draft: true
 ---
+
+This draft exists to be copied. It uses each thing a post can contain once,
+so that reading `posts/example.md` next to the rendered page shows how each
+one is written.
 
 Text before the first heading is the introduction. A markdown
 footnote[^margin] becomes a sidenote, numbered in the order the notes appear.
@@ -40,15 +38,16 @@ The contents list beside the text is built from the headings; `toc: false`
 at the top of the file removes it. Start sections at `#` or at `##`, whichever
 you prefer: the top level in the file becomes the top level on the page.
 
-Headings are plain by default. This post sets `number-sections: true`, which
-numbers them like a paper; add `{-}` after a heading to leave that one out.
+The contents list numbers the sections and the headings themselves stay
+plain. Setting `number-sections: true` puts the numbers on the headings too,
+like a paper, and `{-}` after a heading leaves that one out of the numbering.
 
 ### Subsections
 
 A section can be referred to by the id pandoc gives its heading, which is the
 heading in lowercase with hyphens: `@sec:figures-and-tables` renders as
-@sec:figures-and-tables. In a post without numbers the link shows the
-heading's text instead.
+@sec:figures-and-tables. The link shows the heading's text, or "Section 2"
+in a post that numbers its headings.
 
 ## Figures and tables
 

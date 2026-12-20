@@ -8,7 +8,8 @@
   --ink: #1a1a1a;
   --muted: #666;
   --rule: #ddd;
-  --accent: #4684bf;
+  --accent: #0000cc;  /* link hover, sidenote numbers */
+  --display: "Lastik", Georgia, serif;   /* the site name and page titles */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -29,6 +30,7 @@ a:hover { color: var(--accent); }
 
 h1, h2, h3, h4 { line-height: 1.25; font-weight: normal; margin: 2.2rem 0 0.7rem; }
 h1 { font-size: 2rem; margin: 0; }
+h1, .site > a { font-family: var(--display); }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.15rem; }
 h4 { font-size: 1rem; font-style: italic; }
@@ -47,12 +49,11 @@ h4 { font-size: 1rem; font-style: italic; }
 
 .title { margin-bottom: 2.5rem; }
 .paper .title { text-align: center; }
-.byline, .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
-.byline { color: var(--muted); }
+.byline, .links { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
+.byline { color: var(--muted); font-style: italic; }
+.byline time { font-size: 0.875rem; }
 .links { gap: 0.5rem; font-size: 0.9rem; }
 .links a { padding: 0.15rem 0.7rem; border: 1px solid var(--rule); text-decoration: none; }
-.abstract { margin: 2rem 1.5rem 0; font-size: 0.95rem; text-align: left; }
-.abstract h2 { margin: 0; font-size: inherit; font-weight: bold; text-align: center; }
 
 
 /* things inside a page */
@@ -84,7 +85,8 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
    otherwise hidden until their number is tapped. Printed, they sit inline. */
 
 .sidenote { display: block; margin: 0.6rem 0 0.6rem 1rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
-.sn-ref { color: var(--accent); cursor: pointer; }
+.sn-ref, .sidenote > sup:first-child { color: var(--accent); }
+.sn-ref { cursor: pointer; }
 .sn-toggle { position: absolute; opacity: 0; pointer-events: none; }
 .sn-toggle:focus-visible + .sn-ref { outline: 2px solid var(--accent); }
 

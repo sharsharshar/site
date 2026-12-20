@@ -1,7 +1,8 @@
 -- paper.lua — the pandoc filter every page goes through.
 --
---   headings      shifted so the top level in the file is <h2>; numbered if
---                 the post sets `number-sections: true`
+--   headings      shifted so the top level in the file is <h2>
+--   contents      the list beside a post, with section numbers; the headings
+--                 show those numbers only with `number-sections: true`
 --   footnotes     become sidenotes
 --   figures, tables and labelled $$ equations are numbered
 --   @fig:x  @tbl:x  @eq:x  @sec:heading-id   become links to them
@@ -35,13 +36,13 @@ function Pandoc(doc)
   doc = doc:walk {
     Header = function(h)
       h.level = math.min(h.level - top + 2, 6)
-      local name = pandoc.utils.stringify(h.content) -- what @sec:id says when there is no number
-      if number_sections and not h.classes:includes("unnumbered") then
+      local name = pandoc.utils.stringify(h.content) -- what @sec:id says when headings show no number
+      if paper and not h.classes:includes("unnumbered") then
         local depth = h.level - 1
         section[depth] = section[depth] + 1
         for i = depth + 1, #section do section[i] = 0 end
         local number = table.concat(section, ".", 1, depth)
-        name = "Section " .. number
+        if number_sections then name = "Section " .. number end
         h.content:insert(1, pandoc.Space())
         h.content:insert(1, pandoc.Span(number, { class = "secnum" }))
       end
@@ -130,7 +131,26 @@ function Pandoc(doc)
     end
   end
 
-  -- 4. footnotes -> sidenotes. The checkbox is what lets a narrow screen
+  -- 4. the contents list. It is built while the headings still carry their
+  --    numbers, which are then taken off again unless the post wants them.
+  if paper and doc.meta.toc ~= false then
+    local list = pandoc.structure.table_of_contents(doc.blocks, pandoc.WriterOptions { toc_depth = 3 })
+    if #list.content > 0 then doc.meta.contents = pandoc.MetaBlocks { list } end
+  end
+  if not number_sections then
+    doc = doc:walk {
+      Header = function(h)
+        local first = h.content[1]
+        if first and first.t == "Span" and first.classes:includes("secnum") then
+          h.content:remove(1) -- the number
+          h.content:remove(1) -- and the space after it
+          return h
+        end
+      end,
+    }
+  end
+
+  -- 5. footnotes -> sidenotes. The checkbox is what lets a narrow screen
   --    open a note by tapping its number, with no javascript.
   local notes = 0
   doc = doc:walk {
