@@ -41,31 +41,31 @@
 <h2 id="the-problem">The Problem</h2>
 <p>The hardware people at Jane Street give prospective puzzle-solvers a .<code>gds</code> file to start their reverse engineering process. This <code>.gds</code> file is the last step in the chip design process, the file that you send to your foundry in order to get your chip manufactured.</p>
 <p>Jane Street does a good job describing how one obtains this <code>.gds</code> file/the chip design flow on their puzzle website, but in short: chips start off as code in hardware description languages (HDLs), you have a tool that takes the function described in HDL and synthesizes it into a collection of connected logic gates (AND, OR, etc.) called a netlist; this process is akin to a compiler generating machine code. After that, another tool takes those logic gates and then performs a process called place and route, which entails <strong><em>placing</em></strong> those logic gates onto locations on the silicon die to meet certain requirements, and then <strong><em>routing</em></strong> those logic gates together through metal. Finally, a <code>.gds</code> file is outputted, which is a description of every polygon/shape needed for your fabricator to actually manufacture your chip with silicon.</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!XaaP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fef356e02-1ea7-4432-a297-9832e4f28251_1580x1635.png"><img src="https://substackcdn.com/image/fetch/$s_!XaaP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fef356e02-1ea7-4432-a297-9832e4f28251_1580x1635.png" loading="lazy" alt="Jane Street’s ASIC in a GDS Viewer (https://gds-viewer.tinytapeout.com). In the “exploded” view, you can see each layer of metal shapes that make up the final chip." /></a>
 <figcaption><strong>Figure 1:</strong> Jane Street’s ASIC in a GDS Viewer (https://gds-viewer.tinytapeout.com). In the “exploded” view, you can see each layer of metal shapes that make up the final chip.</figcaption>
 </figure>
 <p>Puzzle solvers also get an example input/output sequence to the chip, which looks like this. From this, one can trivially discern what the chip is doing: you feed a 121-bit binary sequence into the chip and hope the “success” signal goes to 1, waiting for a string output which is meant to be your final answer. This means that the main goal of the puzzle is <strong>find the ground-truth 121-bit signal</strong> , which the chip may have clues about.</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!WOgT!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd31ac27d-d90a-4c31-a978-0e72ad30d8db_2629x412.png"><img src="https://substackcdn.com/image/fetch/$s_!WOgT!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd31ac27d-d90a-4c31-a978-0e72ad30d8db_2629x412.png" loading="lazy" /></a>
 </figure>
 <h2 id="recovering-netlist-and-functionality">Recovering Netlist and Functionality</h2>
 <p>Before poking around the chip, I needed to get a functional model of the chip that I could simulate and feed inputs/receive outputs from. This meant going backwards in the chip design flow, trying to recover the netlist and connectivity from the <code>.gds</code> and then creating a behavioral piece of HDL code that mirrors the functionality of the chip. Contrary to the what the puzzle website says, this is actually quite a trivial process</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!QczZ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff836f921-31fc-4b48-9cb8-15cd9c7b0b52_1301x80.png"><img src="https://substackcdn.com/image/fetch/$s_!QczZ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff836f921-31fc-4b48-9cb8-15cd9c7b0b52_1301x80.png" loading="lazy" alt="not quite big of a problem as it seems…" /></a>
 <figcaption><strong>Figure 2:</strong> not quite big of a problem as it seems…</figcaption>
 </figure>
 <h3 id="netlist">Netlist</h3>
 <p>When you open the <code>.gds</code> file in a viewer such as TinyTapeout’s browser-based one you can click around the dense circuit-y regions and find groups of metal layers all starting with the names <code>sky130_fd_sc_hd</code>: these are actually the logic gates that make up the chip. <code>Sky130</code> is Skywater’s 130nm Process Design Kit (PDK), a process design kit being a foundry’s standardized specification on how metal layers/transistors must be drawn and how those shapes behave electrically. So every <code>sky130_fd_sc_hd__*</code> in that file is a pre-designed logic gate.</p>
 <p><code>sky130_fd_sc_hd__mux2_1</code>, for example, is a 2 input multiplexer: a circuit that outputs either <code>A0</code> or <code>A1</code> (either of the two inputs) on <code>X</code> given the selection signal sent on <code>S.</code></p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!i_3U!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcc11d41a-1d13-4f3c-8bcf-1ed9fe20ffcb_960x720.svg"><img src="https://substackcdn.com/image/fetch/$s_!i_3U!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcc11d41a-1d13-4f3c-8bcf-1ed9fe20ffcb_960x720.svg" loading="lazy" /></a>
 </figure>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!jxMy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F08dbba35-593e-4884-814d-104a3752cd94_2148x1442.png"><img src="https://substackcdn.com/image/fetch/$s_!jxMy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F08dbba35-593e-4884-814d-104a3752cd94_2148x1442.png" loading="lazy" /></a>
 </figure>
 <p>With this, we have the knowledge of all the logic/electrical cells that exist on the chip. The next step is to figure out the connectivity between each cell that exists. For this, we reference the PDK again:</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!HoQa!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff67f611b-f6c7-46bd-9299-816618b09342_1192x802.png"><img src="https://substackcdn.com/image/fetch/$s_!HoQa!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff67f611b-f6c7-46bd-9299-816618b09342_1192x802.png" loading="lazy" alt="Sky130’s metal stack description (https://vlsida.github.io/chip-tutorials/sky130.html)" /></a>
 <figcaption><strong>Figure 3:</strong> Sky130’s metal stack description (https://vlsida.github.io/chip-tutorials/sky130.html)</figcaption>
 </figure>
@@ -74,19 +74,19 @@
 <p>With an <code>.l2n</code> we know what electrical cells exist and their interconnects, but we have no idea of the functionality. For this, you need to obtain the Liberty (<code>.lib</code>) file from the PDK, which is a list of the electrical cell’s pins, direction (input or output), and the boolean function that each output computes along with timing, power, and area information. You can obtain this file using <a href="https://github.com/fossi-foundation/ciel">ciel</a>, an open-source PDK version manager.</p>
 <p>I had Claude write me a small script to strip the Liberty file to a JSON table of the cells, each of their pins, and their functions (rejecting all the unnecessary information about timing and such) and then another to join that table against the .l2n and get a Verilog file that describes the functionality of the chip.</p>
 <p>During this process, I also stripped the netlist of every electrical cell that <em>wasn’t</em> a logic cell, doing this by removing cells who’s only connections are VPWR/VGND/VPB/VNB/etc meaning that they can’t carry a signal and thereby can’t be logic. Out of the 9,875 cell instances in the layout, 8,221 were routing vias and another 880 were well taps and decoupling capacitors for the chip’s power delivery.</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!h-cW!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fadc5d7b7-ced3-428e-8050-c0e9a7de331d_2795x1699.png"><img src="https://substackcdn.com/image/fetch/$s_!h-cW!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fadc5d7b7-ced3-428e-8050-c0e9a7de331d_2795x1699.png" loading="lazy" alt="verilog generated by klayout" /></a>
 <figcaption><strong>Figure 4:</strong> verilog generated by klayout</figcaption>
 </figure>
 <h2 id="solving-the-chip">Solving the Chip</h2>
 <p>My first instinct was to go backwards from the <code>success</code> output and see what drove or modified that signal since the goal of the chip was to feed a bitstream that drove that signal to high. The main issue was that the Verilog, while able to be simulated and functionally correct, tells a human nothing obvious about the logic flow within the chip.</p>
 <p>For this, I would need a tool that would let me trace the path from an input to an output or any two given pins. Thinking back to my Data Structures course, I saw that you could treat the netlist as a directed graph and do something like a recursive depth-first search (DFS) to find the path a bit would take from input to output and what pins it would encounter throughout. I outlined this idea to Claude, and it wrote me a script to take the Verilog file and output certain information about a given net. The main ones for solving were a cone and fanout command which let me know what computed a certain net or what a certain net affected downstream.</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!GKrV!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd2625d2b-2c70-4dda-ba88-13351124104d_1791x1743.png"><img src="https://substackcdn.com/image/fetch/$s_!GKrV!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd2625d2b-2c70-4dda-ba88-13351124104d_1791x1743.png" loading="lazy" alt="An example of using cone on the success output pin" /></a>
 <figcaption><strong>Figure 5:</strong> An example of using <code>cone</code> on the <code>success</code> output pin</figcaption>
 </figure>
 <p>When I used the script on the <code>success</code> signal, I got this huge multi-layered cone of multiple logic cells each of which had their own trees that fed into them. This was, again, too much to decipher by hand, so I went back to Claude and asked it to flatten that whole tree into one large expression that represented the end state of the cone through recursive substitution.</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!Ma8D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F073a6372-b05c-4abf-a822-593cbe9106f6_1841x326.png"><img src="https://substackcdn.com/image/fetch/$s_!Ma8D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F073a6372-b05c-4abf-a822-593cbe9106f6_1841x326.png" loading="lazy" /></a>
 </figure>
 <p>If you notice, the expression that determines success is a huge conjunction of ANDs, with a OR at the end. This pattern lets us know that success is checking if a certain state is achieved within the chip: an AND needs all of it’s inputs to be <code>1</code> to have an output of <code>1</code>, meaning that the polarity of each part of the expression <em>is</em> it’s required bit value. We also can understand that there is only a <em>single</em> satisfying assignment that makes success go to one, making this a good candidate for a Satisfiability (SAT) Solver</p>
@@ -94,10 +94,10 @@
 <p><em>Note: from a hindsight perspective, I could have directly jumped to tasking a SAT solver to figure out the input sequence that sets</em><code>success</code> <em>to high without doing the path tracing from input/output.</em></p>
 <p>SAT solving Verilog files is quite straightforward. <a href="https://yosyshq.readthedocs.io/projects/yosys/en/0.40/cmd/sat.html">Yosys</a> is an open source tool that has a <code>sat</code> command letting you unroll a design that takes N clock cycles into one huge Boolean formula. You can set any signal to high or low at any timestep and solve for the input bits that would get you to that state at that time.</p>
 <p>The solver’s constraints came from the <code>example_inputs.vcd</code> file provided by Jane Street. In that file, signals <code>reset</code> were held low for two cycles (falling edge of the <code>clk signal</code>) and then set to high and <code>enable</code> set to high 1 cycle following <code>reset</code> to high and then held for 121 cycles then dropped.</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!hrKy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb436f3e7-edd3-446c-aa83-423de4484dcb_1371x174.png"><img src="https://substackcdn.com/image/fetch/$s_!hrKy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb436f3e7-edd3-446c-aa83-423de4484dcb_1371x174.png" loading="lazy" /></a>
 </figure>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!ajdP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2afcc154-7af6-449a-bb42-1d13f44a978b_1584x202.png"><img src="https://substackcdn.com/image/fetch/$s_!ajdP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2afcc154-7af6-449a-bb42-1d13f44a978b_1584x202.png" loading="lazy" /></a>
 </figure>
 <p>This translated to this command:</p>
@@ -110,7 +110,7 @@
     -set-at 128 success 1
     -show I -max 1</code></pre>
 <p>the <code>-set</code> parameter applies to every timestep of the solver, while the <code>-set-at</code> parameter overrides it at individual ones. <code>-show</code> only shows the single variable that we care about, which is is <code>I</code>’s bitsequence.</p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!4_t-!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5ecd762c-9f5f-494c-a31f-636128915a79_1249x1403.png"><img src="https://substackcdn.com/image/fetch/$s_!4_t-!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5ecd762c-9f5f-494c-a31f-636128915a79_1249x1403.png" loading="lazy" alt="The output of the SAT solver, showing what the first few bits of I needs to be at every step in order to success to be 1 at the end" /></a>
 <figcaption><strong>Figure 6:</strong> The output of the SAT solver, showing what the first few bits of <code>I</code> needs to be at every step in order to <code>success</code> to be 1 at the end</figcaption>
 </figure>
@@ -118,12 +118,12 @@
 <p>Once we have the bitstream that the solver yielded, we need to verify that <code>success</code> actually goes to high when the sequence is fed into the chip, and the solver isn’t just finding a shortcut somewhere. Another open source tool, <a href="https://github.com/steveicarus/iverilog">Icarus Verilog</a>, allows me to take the Verilog file generated by Klayout and another Verilog file from the Sky130 PDK that has the Verilog functionality for each electrical cell and actually simulate the chip’s functionality.</p>
 <p>Feeding the bitstream and functionally simulating the chip yields success going to high and the <strong><em>solution</em></strong></p>
 <p><strong>(* TWO STARS *)</strong></p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!_4ac!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F51a30a32-3e7a-4e8a-bea2-9454eabe256a_2591x314.png"><img src="https://substackcdn.com/image/fetch/$s_!_4ac!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F51a30a32-3e7a-4e8a-bea2-9454eabe256a_2591x314.png" loading="lazy" alt="The waveform dump after simulating the bitstream being fed into the chip" /></a>
 <figcaption><strong>Figure 7:</strong> The waveform dump after simulating the bitstream being fed into the chip</figcaption>
 </figure>
 <p><em>Note: you can actually solve the chip through the SAT solver itself. If you run the solver for a large amount of steps, the solver will actually solve for what the outputs would be after success is 1 for a long time. For example, running the solver for 150 steps:</em></p>
-<figure>
+<figure class="shot">
 <a href="https://substackcdn.com/image/fetch/$s_!Cvdd!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdd957cb8-81dd-4cea-961b-f3595e3bf69b_1395x1730.png"><img src="https://substackcdn.com/image/fetch/$s_!Cvdd!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdd957cb8-81dd-4cea-961b-f3595e3bf69b_1395x1730.png" loading="lazy" alt="00101000 = “(“, 00101010 = “*”, 00100000 = “ “, 01010100 = “T”, and so on" /></a>
 <figcaption><strong>Figure 8:</strong> 00101000 = “(“, 00101010 = “*”, 00100000 = “ “, 01010100 = “T”, and so on</figcaption>
 </figure>
