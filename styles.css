@@ -2,8 +2,9 @@
    build.py; the markup this styles is in pandoc/template.html. */
 
 :root {
-  --measure: 40rem;   /* width of the text column */
-  --side: 15rem;      /* width of a sidenote, and of the contents list */
+  --measure: 44rem;   /* width of the text column */
+  --side: 15rem;      /* width of a sidenote */
+  --toc: 13rem;       /* width of the contents list */
   --gap: 2.5rem;      /* space between the text and either of those */
   --ink: #1a1a1a;
   --soft: #444;       /* sidenotes and quotes: between the text and the muted grey */
@@ -21,7 +22,7 @@ body {
   max-width: calc(var(--measure) + 2.5rem);
   margin: 0 auto;
   padding: 3rem 1.25rem 5rem;
-  font: 1.0625rem/1.6 Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  font: 1rem/1.6 Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
   color: var(--ink);
   background: #fff;
 }
@@ -96,7 +97,7 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
   .sn-toggle:checked + .sn-ref + .sidenote { display: block; }
 }
 
-@media screen and (min-width: 62rem) {
+@media screen and (min-width: 64rem) {
   .paper { max-width: calc(var(--measure) + var(--side) + var(--gap) + 2.5rem); }
   .paper main { margin-right: calc(var(--side) + var(--gap)); }
   .paper .sidenote { display: block; float: right; clear: right; width: var(--side); margin: 0.3rem calc(-1 * (var(--side) + var(--gap))) 1rem 0; padding: 0; border: 0; }
@@ -115,10 +116,10 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
 .toc a:hover { color: var(--ink); }
 
 @media screen and (min-width: 80rem) {
-  .paper { max-width: calc(var(--measure) + 2 * (var(--side) + var(--gap)) + 2.5rem); }
-  .paper main { margin-left: calc(var(--side) + var(--gap)); }
+  .paper { max-width: calc(var(--measure) + var(--toc) + var(--side) + 2 * var(--gap) + 2.5rem); }
+  .paper main { margin-left: calc(var(--toc) + var(--gap)); }
   article { position: relative; }
   .hero { margin-inline: -4rem; }   /* the opening graphic may be wider than the text */
-  .toc { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + var(--gap)); width: var(--side); font-size: 0.85rem; line-height: 1.4; }
+  .toc { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + var(--gap)); width: var(--toc); font-size: 0.85rem; line-height: 1.4; }
   .toc > ul { position: sticky; top: 2rem; }
 }
