@@ -20,17 +20,17 @@ The hardware people at Jane Street give prospective puzzle-solvers a .`gds` file
 
 Jane Street does a good job describing how one obtains this `.gds` file/the chip design flow on their puzzle website, but in short: chips start off as code in hardware description languages (HDLs), you have a tool that takes the function described in HDL and synthesizes it into a collection of connected logic gates (AND, OR, etc.) called a netlist; this process is akin to a compiler generating machine code. After that, another tool takes those logic gates and then performs a process called place and route, which entails ***placing*** those logic gates onto locations on the silicon die to meet certain requirements, and then ***routing*** those logic gates together through metal. Finally, a `.gds` file is outputted, which is a description of every polygon/shape needed for your fabricator to actually manufacture your chip with silicon.
 
-![Jane Street’s ASIC in a GDS Viewer (https://gds-viewer.tinytapeout.com). In the “exploded” view, you can see each layer of metal shapes that make up the final chip.](https://substackcdn.com/image/fetch/$s_!XaaP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fef356e02-1ea7-4432-a297-9832e4f28251_1580x1635.png)
+![Jane Street’s ASIC in a GDS Viewer (https://gds-viewer.tinytapeout.com). In the “exploded” view, you can see each layer of metal shapes that make up the final chip.](01.jpg)
 
 Puzzle solvers also get an example input/output sequence to the chip, which looks like this. From this, one can trivially discern what the chip is doing: you feed a 121-bit binary sequence into the chip and hope the “success” signal goes to 1, waiting for a string output which is meant to be your final answer. This means that the main goal of the puzzle is **find the ground-truth 121-bit signal** , which the chip may have clues about.
 
-![](https://substackcdn.com/image/fetch/$s_!WOgT!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd31ac27d-d90a-4c31-a978-0e72ad30d8db_2629x412.png)
+![](02.png)
 
 ## Recovering Netlist and Functionality
 
 Before poking around the chip, I needed to get a functional model of the chip that I could simulate and feed inputs/receive outputs from. This meant going backwards in the chip design flow, trying to recover the netlist and connectivity from the `.gds` and then creating a behavioral piece of HDL code that mirrors the functionality of the chip. Contrary to the what the puzzle website says, this is actually quite a trivial process
 
-![not quite big of a problem as it seems…](https://substackcdn.com/image/fetch/$s_!QczZ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff836f921-31fc-4b48-9cb8-15cd9c7b0b52_1301x80.png)
+![not quite big of a problem as it seems…](03.png)
 
 ### Netlist
 
@@ -38,13 +38,13 @@ When you open the `.gds` file in a viewer such as TinyTapeout’s browser-based 
 
 `sky130_fd_sc_hd__mux2_1`, for example, is a 2 input multiplexer: a circuit that outputs either `A0` or `A1` (either of the two inputs) on `X` given the selection signal sent on `S.`
 
-![](https://substackcdn.com/image/fetch/$s_!i_3U!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fcc11d41a-1d13-4f3c-8bcf-1ed9fe20ffcb_960x720.svg)
+![](04.png)
 
-![](https://substackcdn.com/image/fetch/$s_!jxMy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F08dbba35-593e-4884-814d-104a3752cd94_2148x1442.png)
+![](05.jpg)
 
 With this, we have the knowledge of all the logic/electrical cells that exist on the chip. The next step is to figure out the connectivity between each cell that exists. For this, we reference the PDK again:
 
-![Sky130’s metal stack description (https://vlsida.github.io/chip-tutorials/sky130.html)](https://substackcdn.com/image/fetch/$s_!HoQa!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff67f611b-f6c7-46bd-9299-816618b09342_1192x802.png)
+![Sky130’s metal stack description (https://vlsida.github.io/chip-tutorials/sky130.html)](06.png)
 
 The metal stack explains which layers conduct and which vias bridge them. Knowing this, we can use an open-source tool called [KLayout](https://www.klayout.org/klayout-pypi/) to compute unions which polygons are overlapping on those layers. I had Claude write me a quick script that took the `.gds` file and the metal stack and used KLayout to output a`.l2n` (layout-to-netlist) file.
 
@@ -56,7 +56,7 @@ I had Claude write me a small script to strip the Liberty file to a JSON table o
 
 During this process, I also stripped the netlist of every electrical cell that *wasn’t* a logic cell, doing this by removing cells who’s only connections are VPWR/VGND/VPB/VNB/etc meaning that they can’t carry a signal and thereby can’t be logic. Out of the 9,875 cell instances in the layout, 8,221 were routing vias and another 880 were well taps and decoupling capacitors for the chip’s power delivery.
 
-![verilog generated by klayout](https://substackcdn.com/image/fetch/$s_!h-cW!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fadc5d7b7-ced3-428e-8050-c0e9a7de331d_2795x1699.png)
+![verilog generated by klayout](07.jpg)
 
 ## Solving the Chip
 
@@ -64,11 +64,11 @@ My first instinct was to go backwards from the `success` output and see what dro
 
 For this, I would need a tool that would let me trace the path from an input to an output or any two given pins. Thinking back to my Data Structures course, I saw that you could treat the netlist as a directed graph and do something like a recursive depth-first search (DFS) to find the path a bit would take from input to output and what pins it would encounter throughout. I outlined this idea to Claude, and it wrote me a script to take the Verilog file and output certain information about a given net. The main ones for solving were a cone and fanout command which let me know what computed a certain net or what a certain net affected downstream.
 
-![An example of using `cone` on the `success` output pin](https://substackcdn.com/image/fetch/$s_!GKrV!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd2625d2b-2c70-4dda-ba88-13351124104d_1791x1743.png)
+![An example of using `cone` on the `success` output pin](08.jpg)
 
 When I used the script on the `success` signal, I got this huge multi-layered cone of multiple logic cells each of which had their own trees that fed into them. This was, again, too much to decipher by hand, so I went back to Claude and asked it to flatten that whole tree into one large expression that represented the end state of the cone through recursive substitution.
 
-![](https://substackcdn.com/image/fetch/$s_!Ma8D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F073a6372-b05c-4abf-a822-593cbe9106f6_1841x326.png)
+![](09.jpg)
 
 If you notice, the expression that determines success is a huge conjunction of ANDs, with a OR at the end. This pattern lets us know that success is checking if a certain state is achieved within the chip: an AND needs all of it’s inputs to be `1` to have an output of `1`, meaning that the polarity of each part of the expression *is* it’s required bit value. We also can understand that there is only a *single* satisfying assignment that makes success go to one, making this a good candidate for a Satisfiability (SAT) Solver
 
@@ -80,9 +80,9 @@ SAT solving Verilog files is quite straightforward. [Yosys](https://yosyshq.read
 
 The solver’s constraints came from the `example_inputs.vcd` file provided by Jane Street. In that file, signals `reset` were held low for two cycles (falling edge of the `clk signal`) and then set to high and `enable` set to high 1 cycle following `reset` to high and then held for 121 cycles then dropped.
 
-![](https://substackcdn.com/image/fetch/$s_!hrKy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb436f3e7-edd3-446c-aa83-423de4484dcb_1371x174.png)
+![](10.jpg)
 
-![](https://substackcdn.com/image/fetch/$s_!ajdP!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2afcc154-7af6-449a-bb42-1d13f44a978b_1584x202.png)
+![](11.jpg)
 
 This translated to this command:
 
@@ -99,7 +99,7 @@ sat -seq 128
 
 the `-set` parameter applies to every timestep of the solver, while the `-set-at` parameter overrides it at individual ones. `-show` only shows the single variable that we care about, which is is `I`’s bitsequence.
 
-![The output of the SAT solver, showing what the first few bits of `I` needs to be at every step in order to `success` to be 1 at the end](https://substackcdn.com/image/fetch/$s_!4_t-!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5ecd762c-9f5f-494c-a31f-636128915a79_1249x1403.png)
+![The output of the SAT solver, showing what the first few bits of `I` needs to be at every step in order to `success` to be 1 at the end](12.png)
 
 ## Verifying the solution
 
@@ -109,11 +109,11 @@ Feeding the bitstream and functionally simulating the chip yields success going 
 
 **(\* TWO STARS \*)**
 
-![The waveform dump after simulating the bitstream being fed into the chip](https://substackcdn.com/image/fetch/$s_!_4ac!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F51a30a32-3e7a-4e8a-bea2-9454eabe256a_2591x314.png)
+![The waveform dump after simulating the bitstream being fed into the chip](13.jpg)
 
 *Note: you can actually solve the chip through the SAT solver itself. If you run the solver for a large amount of steps, the solver will actually solve for what the outputs would be after success is 1 for a long time. For example, running the solver for 150 steps:*
 
-![00101000 = “(“, 00101010 = “\*”, 00100000 = “ “, 01010100 = “T”, and so on](https://substackcdn.com/image/fetch/$s_!Cvdd!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdd957cb8-81dd-4cea-961b-f3595e3bf69b_1395x1730.png)
+![00101000 = “(“, 00101010 = “\*”, 00100000 = “ “, 01010100 = “T”, and so on](14.png)
 
 *Solves for the the output on*`O` *after success goes to high. Converting the 8 bit binary values on*`O` *to text, you get the same answer “(\* TWO STARS \*)” as finding the bitstream and simulating the chip with it fed in:*
 

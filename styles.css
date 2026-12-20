@@ -1,5 +1,5 @@
-/* One stylesheet for the whole site. The pages are built from markdown by
-   build.py; the markup this styles is in pandoc/template.html. */
+/* One stylesheet for the whole site: the home page, index.html, and the
+   posts, whose markup is in .github/build/template.html. */
 
 :root {
   --measure: 50rem;   /* width of the text column */
@@ -31,24 +31,19 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 a:hover { text-decoration-thickness: 2px; }
 
 h1, h2, h3, h4 { line-height: 1.25; font-weight: normal; margin: 2.2rem 0 0.7rem; }
-h1 { font-size: 2rem; margin: 0; }
-h1, .site > a { font-family: var(--display); }
+h1 { font-family: var(--display); font-size: 2rem; margin: 0; }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.15rem; }
 h4 { font-size: 1rem; font-style: italic; }
 .secnum { color: var(--muted); margin-right: 0.3em; }
 
 
-/* site header: the name, and on the home page a row of links under it */
+/* the home page: the name, then the text, with a photo. On a wide screen
+   the photo runs down the right, as tall as everything beside it; on a
+   narrow one it is a band under the name. Either way it is cropped to fit. */
 
 .site { margin-bottom: 0.75rem; }
 .site h1 { font-size: 2.25rem; }
-.site nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.75rem; }
-.site > a { color: inherit; text-decoration: none; }
-
-/* a page with `photo:` in its front matter (the home page). On a wide screen
-   the photo runs down the right, as tall as everything beside it; on a
-   narrow one it is a band under the name. Either way it is cropped to fit. */
 .photo { position: relative; aspect-ratio: 3 / 2; margin-bottom: 2rem; }
 .photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
 
@@ -64,11 +59,10 @@ h4 { font-size: 1rem; font-style: italic; }
 .home a:hover { text-decoration: underline; }
 
 
-/* title block */
+/* a post's title block */
 
-.title { margin-bottom: 2.5rem; }
-.paper .title { text-align: center; }
-.paper h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); line-height: 1.2; text-wrap: balance; }
+.title { margin-bottom: 2.5rem; text-align: center; }
+.title h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); line-height: 1.2; text-wrap: balance; }
 .byline, .links { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
 .byline { color: var(--muted); font-style: italic; font-size: 0.9375rem; }
 .byline time { font-size: 0.8125rem; }
@@ -102,9 +96,9 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
 .references { font-size: 0.92rem; }
 .csl-entry { margin-bottom: 0.6rem; padding-left: 1.5rem; text-indent: -1.5rem; }
 
-/* a dated list, such as the posts on the home page: a markdown definition
-   list with the date as the term. Posts keep ordinary definition lists. */
-body:not(.paper) h2 { font-size: 1.2rem; }
+/* the home page's sections and its dated list of posts: a <dl> with the
+   date as the term. Posts keep ordinary definition lists. */
+body:not(.paper) h2 { font-size: 1.3rem; }
 body:not(.paper) dl { display: grid; grid-template-columns: 7rem 1fr; gap: 0.5rem 1rem; align-items: baseline; }
 body:not(.paper) dt { grid-column: 1; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
 body:not(.paper) dd { grid-column: 2; margin: 0; }

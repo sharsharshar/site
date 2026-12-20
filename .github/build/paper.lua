@@ -1,4 +1,4 @@
--- paper.lua — the pandoc filter every page goes through.
+-- paper.lua — the pandoc filter every post goes through.
 --
 --   headings      shifted so the top level in the file is <h2>
 --   contents      the list of headings beside a post
@@ -24,8 +24,7 @@ local function number_caption(el, id, name)
 end
 
 function Pandoc(doc)
-  local paper = doc.meta.paper == true
-  local number_sections = paper and doc.meta["number-sections"] == true
+  local number_sections = doc.meta["number-sections"] == true
   local screenshots = doc.meta.screenshots == true
 
   -- an opening graphic that is a video needs a different tag in the template
@@ -68,13 +67,13 @@ function Pandoc(doc)
     end,
 
     Figure = function(fig)
-      if not paper or #fig.caption.long == 0 then return nil end
+      if #fig.caption.long == 0 then return nil end
       figures = figures + 1
       return number_caption(fig, fig.identifier, "Figure " .. figures)
     end,
 
     Table = function(tbl)
-      if not paper or #tbl.caption.long == 0 then return nil end
+      if #tbl.caption.long == 0 then return nil end
       -- ": caption {#tbl:x}" — older pandocs leave the label in the text
       local text = tbl.caption.long[1].content
       local last = text[#text]
@@ -155,7 +154,7 @@ function Pandoc(doc)
   end
 
   -- 4. the contents list, from the headings as they now stand
-  if paper and doc.meta.toc ~= false then
+  if doc.meta.toc ~= false then
     local list = pandoc.structure.table_of_contents(doc.blocks, pandoc.WriterOptions { toc_depth = 3 })
     if #list.content > 0 then doc.meta.contents = pandoc.MetaBlocks { list } end
   end

@@ -5,7 +5,7 @@ author:
   - Vikshar Rajesh
   - "[A. Coauthor](https://example.com)"
 description: A reference post that uses every feature of the markdown pipeline once.
-hero: example/hero.svg
+hero: hero.svg
 hero-alt: A sketch of a post, with its contents list on the left and a sidenote appearing in the margin.
 links:
   - paper: https://example.com/paper.pdf
@@ -16,7 +16,7 @@ draft: true
 ---
 
 This draft exists to be copied. It uses each thing a post can contain once,
-so that reading `posts/example.md` next to the rendered page shows how each
+so that reading `posts/example/post.md` next to the rendered page shows how each
 one is written.
 
 Text before the first heading is the introduction. A markdown
@@ -55,7 +55,7 @@ An image alone in a paragraph becomes a numbered figure, with its alt text as
 the caption. Giving it a label lets the text point at it: @fig:pipeline shows
 how a post is built.
 
-![The build. One markdown file goes in and one page comes out; the filter is where footnotes turn into sidenotes and things get their numbers.](example/pipeline.svg){#fig:pipeline}
+![The build. One markdown file goes in and one page comes out; the filter is where footnotes turn into sidenotes and things get their numbers.](pipeline.svg){#fig:pipeline}
 
 An image with no alt text, `![](picture.png)`, is shown as it is, with no
 caption and no number. A post whose images are screenshots rather than drawn
