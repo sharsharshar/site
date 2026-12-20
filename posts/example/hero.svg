@@ -12,7 +12,7 @@
     <rect x="48" y="132" width="64" height="5" rx="2"/>
     <rect x="48" y="152" width="88" height="5" rx="2"/>
   </g>
-  <rect x="36" width="3" height="11" fill="#4684bf">
+  <rect x="36" width="3" height="11" fill="#0000cc">
     <animate attributeName="y" values="89;109;129;149" dur="8s" calcMode="discrete" repeatCount="indefinite"/>
   </rect>
 
@@ -25,9 +25,9 @@
     <rect x="200" y="252" width="250" height="5" rx="2"/>
   </g>
   <rect x="200" y="160" width="320" height="60" fill="none" stroke="#1a1a1a" opacity="0.55"/>
-  <circle cx="396" cy="132" r="3" fill="#4684bf"/>
+  <circle cx="396" cy="132" r="3" fill="#0000cc"/>
 
-  <g fill="#4684bf">
+  <g fill="#0000cc">
     <rect x="560" y="130" width="120" height="4" rx="2"/>
     <rect x="560" y="141" width="110" height="4" rx="2"/>
     <rect x="560" y="152" width="70" height="4" rx="2"/>

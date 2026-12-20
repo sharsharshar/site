@@ -72,8 +72,6 @@ def options_for(src):
                f"--resource-path={POSTS}{os.pathsep}{ROOT}"]  # where .bib files are looked up
     if "author" not in meta:
         options.append(f"--metadata=author:{AUTHOR}")
-    if meta.get("toc", True):
-        options += ["--toc", "--toc-depth=3"]
     return options, meta, date
 
 
