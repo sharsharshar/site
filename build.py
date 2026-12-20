@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the site: every .md here and in posts/ becomes an .html beside it.
+Where a page says `::: posts`, the list of posts is written in.
 
     python3 build.py                        build everything
     python3 build.py --drafts               ...including posts marked `draft: true`
@@ -12,6 +13,7 @@ import datetime
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -20,6 +22,7 @@ POSTS = ROOT / "posts"
 AUTHOR = "Vikshar Rajesh"  # the byline of a post that names no author
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/"
 MARKER = "<!-- built by build.py from "  # how a generated page is recognised
+LISTING = re.compile(r"^:::+ *posts *\n:::+ *$", re.M)  # where a page wants the list of posts
 
 
 def pandoc(*args, stdin=None):
@@ -39,16 +42,16 @@ def front_matter(src):
                              "--template", ROOT / "pandoc/meta.json"))
 
 
-def render(source, out, options, root, stdin=None):
-    """Turn one markdown file (or the text in `stdin`) into a page."""
-    pandoc("-" if stdin else source, "--from=markdown", "--to=html5", "--wrap=preserve",
+def render(source, out, options, root, text=None):
+    """Turn one markdown file into a page; `text` stands in for what the file says."""
+    pandoc("-" if text else source, "--from=markdown", "--to=html5", "--wrap=preserve",
            "--output", out,
            "--template", ROOT / "pandoc/template.html",
            "--lua-filter", ROOT / "pandoc/paper.lua",
            f"--katex={KATEX}",
            f"--variable=root:{root}",
-           f"--variable=source:{source if stdin else source.relative_to(ROOT).as_posix()}",
-           *options, stdin=stdin)
+           f"--variable=source:{source.relative_to(ROOT).as_posix()}",
+           *options, stdin=text)
     return out
 
 
@@ -76,7 +79,7 @@ def options_for(src):
 
 
 def build(drafts):
-    built, listing = set(), []
+    pages, posts = [], []
 
     for src in sorted([*ROOT.glob("*.md"), *POSTS.glob("*.md")]):
         if src.name.lower() == "readme.md":
@@ -84,15 +87,20 @@ def build(drafts):
         options, meta, date = options_for(src)
         if meta.get("draft") and not drafts:
             continue
-        out = src.with_suffix(".html")
-        built.add(render(src, out, options, root="../" if date else ""))
-        if date:
+        pages.append((src, options, date))
+        if date:  # a post: one entry of a markdown definition list, the month as the term
             title = meta["title"] + (" (draft)" if meta.get("draft") else "")
-            listing.append(f"- <time>{date}</time> [{title}](posts/{out.name})")
+            posts.append((date, f'<time datetime="{date}">{date:%B} {date.year}</time>\n'
+                                f":   [{title}](posts/{src.stem}.html)"))
 
-    # writing.html: the list of posts, newest first
-    index = "\n".join(["---", "title: writing", "---", "::: posts", *sorted(listing, reverse=True), ":::"])
-    built.add(render("posts/*.md", ROOT / "writing.html", [], root="", stdin=index))
+    listing = "\n\n".join(entry for _, entry in sorted(posts, reverse=True))  # newest first
+    built = set()
+    for src, options, date in pages:
+        text = None
+        if not date:  # a plain page may ask for the list of posts
+            said = src.read_text("utf-8")
+            text = LISTING.sub(lambda _: listing, said) if LISTING.search(said) else None
+        built.add(render(src, src.with_suffix(".html"), options, root="../" if date else "", text=text))
 
     # a page whose markdown is gone, or is a draft again, goes too
     for old in [*ROOT.glob("*.html"), *POSTS.glob("*.html")]:
@@ -100,7 +108,7 @@ def build(drafts):
             old.unlink()
             print("removed", old.relative_to(ROOT))
 
-    print(f"built {len(built)} pages, {len(listing)} of them posts")
+    print(f"built {len(built)} pages, {len(posts)} of them posts")
 
 
 def preview(src):
