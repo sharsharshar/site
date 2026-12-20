@@ -18,7 +18,7 @@ $if(math)$
 $math$
 $endif$
 </head>
-<body$if(paper)$ class="paper"$endif$>
+<body$if(paper)$ class="paper"$endif$$if(photo)$ class="has-photo"$endif$>
 $if(paper)$
 <p class="home">vikshar rajesh <a href="$root$index.html">[home]</a></p>
 $else$
@@ -32,6 +32,9 @@ $else$
 <a href="$root$index.html">vikshar rajesh</a>
 $endif$
 </header>
+$if(photo)$
+<div class="photo"><img src="$photo$" alt="$if(photo-alt)$$photo-alt$$endif$"></div>
+$endif$
 $endif$
 <main>
 $if(home)$

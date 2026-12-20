@@ -10,7 +10,7 @@
   --soft: #444;       /* sidenotes and quotes: between the text and the muted grey */
   --muted: #666;
   --rule: #ddd;
-  --accent: #0000cc;  /* link hover, sidenote numbers, the way home */
+  --accent: #0000cc;  /* links and sidenote numbers */
   --display: "Lastik", Georgia, serif;   /* the site name and page titles */
 }
 
@@ -27,8 +27,8 @@ body {
   background: #fff;
 }
 
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { color: var(--accent); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
 
 h1, h2, h3, h4 { line-height: 1.25; font-weight: normal; margin: 2.2rem 0 0.7rem; }
 h1 { font-size: 2rem; margin: 0; }
@@ -39,17 +39,28 @@ h4 { font-size: 1rem; font-style: italic; }
 .secnum { color: var(--muted); margin-right: 0.3em; }
 
 
-/* site header: the name, and on the home page its links on the right */
+/* site header: the name, and on the home page a row of links under it */
 
-.site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; margin-bottom: 3rem; }
+.site { margin-bottom: 2rem; }
 .site h1 { font-size: 2.25rem; }
-.site nav { display: flex; gap: 1.1rem; font-size: 0.95rem; }
-.site > a { text-decoration: none; }
+.site nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.75rem; }
+.site > a { color: inherit; text-decoration: none; }
+
+/* a page with `photo:` in its front matter (the home page). On a wide screen
+   the photo runs down the right, as tall as everything beside it; on a
+   narrow one it is a band under the name. Either way it is cropped to fit. */
+.photo { position: relative; aspect-ratio: 3 / 2; margin-bottom: 2rem; }
+.photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+
+@media screen and (min-width: 48rem) {
+  .has-photo { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2rem; }
+  .has-photo .photo { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: auto; max-height: 45rem; margin: 0; }
+}
 
 /* a post has no site header: the name and a way back sit above the title,
    or beside it once there is a left column (see the contents list below) */
 .home { margin: 0 0 1.5rem; font-size: 0.9rem; }
-.home a { margin-left: 0.4rem; color: var(--accent); text-decoration: none; }
+.home a { margin-left: 0.4rem; text-decoration: none; }
 .home a:hover { text-decoration: underline; }
 
 
@@ -61,6 +72,7 @@ h4 { font-size: 1rem; font-style: italic; }
 .byline, .links { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
 .byline { color: var(--muted); font-style: italic; font-size: 0.9375rem; }
 .byline time { font-size: 0.8125rem; }
+.byline a { color: inherit; }
 .links { gap: 0.5rem; font-size: 0.9rem; }
 .links a { padding: 0.15rem 0.7rem; border: 1px solid var(--rule); text-decoration: none; }
 
