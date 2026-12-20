@@ -1,6 +1,7 @@
 ---
 title: Jane Street ASIC Challenge
 date: 2026-08-30
+screenshots: true
 ---
 
 A few weeks ago Jane Street released one of their puzzles: a [challenge](https://blog.janestreet.com/can-you-reverse-engineer-an-asic/) to reverse engineer a chip that they had designed:

@@ -4,8 +4,9 @@
 --   contents      the list beside a post, with section numbers; the headings
 --                 show those numbers only with `number-sections: true`
 --   footnotes     become sidenotes
---   images        one alone in a paragraph is a figure, captioned or not,
---                 and links to itself so it can be opened full size
+--   screenshots   only in a post with `screenshots: true`: every image alone
+--                 in a paragraph is a figure, held to a modest height by the
+--                 stylesheet, and links to itself so it opens full size
 --   figures, tables and labelled $$ equations are numbered
 --   @fig:x  @tbl:x  @eq:x  @sec:heading-id   become links to them
 --   [@key]        citations, from the post's `bibliography:` file
@@ -24,6 +25,7 @@ end
 function Pandoc(doc)
   local paper = doc.meta.paper == true
   local number_sections = paper and doc.meta["number-sections"] == true
+  local screenshots = doc.meta.screenshots == true
 
   -- an opening graphic that is a video needs a different tag in the template
   local hero = doc.meta.hero and pandoc.utils.stringify(doc.meta.hero) or ""
@@ -59,7 +61,7 @@ function Pandoc(doc)
 
     -- pandoc only makes a figure of an image that has a caption
     Para = function(p)
-      if #p.content == 1 and p.content[1].t == "Image" then
+      if screenshots and #p.content == 1 and p.content[1].t == "Image" then
         return pandoc.Figure({ pandoc.Plain(p.content) })
       end
     end,
@@ -128,12 +130,16 @@ function Pandoc(doc)
     end,
   }
 
-  --    A figure's image opens full size when clicked.
-  doc = doc:walk {
-    Figure = function(fig)
-      return fig:walk { Image = function(img) return pandoc.Link(img, img.src) end }
-    end,
-  }
+  --    In a post of screenshots, mark each figure for the stylesheet and
+  --    let its image open full size when clicked.
+  if screenshots then
+    doc = doc:walk {
+      Figure = function(fig)
+        fig.classes:insert("shot")
+        return fig:walk { Image = function(img) return pandoc.Link(img, img.src) end }
+      end,
+    }
+  end
 
   -- 3. citations, when the post names a bibliography
   if doc.meta.bibliography or doc.meta.references then
