@@ -60,8 +60,10 @@ h4 { font-size: 1rem; font-style: italic; }
 
 /* things inside a page */
 
-img, video { max-width: 100%; height: auto; }
+img, video { max-width: 100%; height: auto; border-radius: 4px; }
 figure { margin: 2rem 0; text-align: center; }
+figure img { max-height: 30rem; object-fit: contain; }   /* a tall image shrinks rather than fill the screen */
+figure a { cursor: zoom-in; }
 figcaption, caption { font-size: 0.9rem; color: var(--muted); text-align: left; }
 figcaption { margin-top: 0.5rem; }
 caption { padding-bottom: 0.5rem; }
