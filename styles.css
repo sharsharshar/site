@@ -48,7 +48,7 @@ h4 { font-size: 1rem; font-style: italic; }
 
 /* a post has no site header: the name and a way back sit above the title,
    or beside it once there is a left column (see the contents list below) */
-.home { margin: 0 0 1.5rem; }
+.home { margin: 0 0 1.5rem; font-size: 0.9rem; }
 .home a { margin-left: 0.4rem; color: var(--accent); text-decoration: none; }
 .home a:hover { text-decoration: underline; }
 
