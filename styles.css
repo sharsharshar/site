@@ -39,7 +39,7 @@ h4 { font-size: 1rem; font-style: italic; }
 .secnum { color: var(--muted); margin-right: 0.3em; }
 
 
-/* site header: name on the left, links on the right */
+/* site header: the name, and on the home page its links on the right */
 
 .site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; margin-bottom: 3rem; }
 .site h1 { font-size: 2.25rem; }
@@ -90,9 +90,12 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
 .references { font-size: 0.92rem; }
 .csl-entry { margin-bottom: 0.6rem; padding-left: 1.5rem; text-indent: -1.5rem; }
 
-.posts ul { list-style: none; padding: 0; }
-.posts li { display: flex; gap: 1.25rem; margin: 0.5rem 0; }
-.posts time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* a dated list, such as the posts on the home page: a markdown definition
+   list with the date as the term. Posts keep ordinary definition lists. */
+body:not(.paper) dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.5rem 1.5rem; align-items: baseline; }
+body:not(.paper) dt { grid-column: 1; text-align: right; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+body:not(.paper) dd { grid-column: 2; margin: 0; }
+body:not(.paper) dd p { margin: 0; }
 
 
 /* sidenotes. Markdown footnotes land here: in the margin when there is one,

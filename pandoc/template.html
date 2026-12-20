@@ -25,14 +25,12 @@ $else$
 <header class="site">
 $if(home)$
 <h1>vikshar rajesh</h1>
+$if(links)$
+<nav>$for(links)$$for(it/pairs)$<a href="$it.value$">$it.key$</a>$endfor$$sep$ $endfor$</nav>
+$endif$
 $else$
 <a href="$root$index.html">vikshar rajesh</a>
 $endif$
-<nav>
-<a href="$root$index.html">home</a>
-<a href="$root$writing.html">writing</a>
-<a href="$root$contact.html">contact</a>
-</nav>
 </header>
 $endif$
 <main>
