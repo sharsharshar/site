@@ -1,0 +1,39 @@
+# Rebuilds the site when markdown (or anything else the build reads) is pushed,
+# and commits the regenerated pages so that GitHub Pages serves them.
+name: build
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["**.md", "posts/**", "pandoc/**", "build.py", ".github/workflows/build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pandoc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+
+      - name: Build
+        run: python3 build.py
+
+      - name: Commit the rebuilt pages
+        run: |
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "Rebuild site"
+          git push
