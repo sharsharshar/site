@@ -1,10 +1,9 @@
 <!doctype html>
-<!-- built by build.py from $source$ — edit that file, not this one -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$if(home)$$else$$pagetitle$ — $endif$vikshar rajesh</title>
+<title>$pagetitle$ — vikshar rajesh</title>
 $if(description-meta)$
 <meta name="description" content="$description-meta$">
 $endif$
@@ -18,32 +17,12 @@ $if(math)$
 $math$
 $endif$
 </head>
-<body$if(paper)$ class="paper"$endif$$if(photo)$ class="has-photo"$endif$>
-$if(paper)$
-<p class="home">vikshar rajesh <a href="$root$index.html">[home]</a></p>
-$else$
-<header class="site">
-$if(home)$
-<h1>vikshar rajesh</h1>
-$if(links)$
-<nav>$for(links)$$for(it/pairs)$<a href="$it.value$">$it.key$</a>$endfor$$sep$ $endfor$</nav>
-$endif$
-$else$
-<a href="$root$index.html">vikshar rajesh</a>
-$endif$
-</header>
-$if(photo)$
-<div class="photo"><img src="$photo$" alt="$if(photo-alt)$$photo-alt$$endif$"></div>
-$endif$
-$endif$
+<body class="paper">
+<p class="home">vikshar rajesh <a href="$root$">[home]</a></p>
 <main>
-$if(home)$
-$else$
 <header class="title">
 <h1>$title$</h1>
-$if(paper)$
 <p class="byline"><span>$for(author)$$author$$sep$, $endfor$</span> <time datetime="$date-meta$">$date-display$</time></p>
-$endif$
 $if(links)$
 <p class="links">$for(links)$$for(it/pairs)$<a href="$it.value$">$it.key$</a>$endfor$$sep$ $endfor$</p>
 $endif$
@@ -57,7 +36,6 @@ $endif$
 </figure>
 $endif$
 </header>
-$endif$
 <article>
 $if(contents)$
 <nav class="toc" aria-label="Contents">
