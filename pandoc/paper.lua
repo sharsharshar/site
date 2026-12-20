@@ -1,6 +1,7 @@
 -- paper.lua — the pandoc filter every page goes through.
 --
---   headings      shifted so the top level in the file is <h2>; numbered in posts
+--   headings      shifted so the top level in the file is <h2>; numbered if
+--                 the post sets `number-sections: true`
 --   footnotes     become sidenotes
 --   figures, tables and labelled $$ equations are numbered
 --   @fig:x  @tbl:x  @eq:x  @sec:heading-id   become links to them
@@ -19,7 +20,11 @@ end
 
 function Pandoc(doc)
   local paper = doc.meta.paper == true
-  local number_sections = paper and doc.meta["number-sections"] ~= false
+  local number_sections = paper and doc.meta["number-sections"] == true
+
+  -- an opening graphic that is a video needs a different tag in the template
+  local hero = doc.meta.hero and pandoc.utils.stringify(doc.meta.hero) or ""
+  doc.meta["hero-video"] = hero:match("%.mp4$") ~= nil or hero:match("%.webm$") ~= nil
 
   local top = 6
   doc:walk { Header = function(h) top = math.min(top, h.level) end }
@@ -42,6 +47,11 @@ function Pandoc(doc)
       end
       labels["sec:" .. h.identifier] = { text = name, id = h.identifier }
       return h
+    end,
+
+    Image = function(img)
+      img.attributes.loading = "lazy"
+      return img
     end,
 
     Figure = function(fig)
