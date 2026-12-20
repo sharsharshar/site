@@ -6,6 +6,7 @@
   --side: 15rem;      /* width of a sidenote, and of the contents list */
   --gap: 2.5rem;      /* space between the text and either of those */
   --ink: #1a1a1a;
+  --soft: #444;       /* sidenotes and quotes: between the text and the muted grey */
   --muted: #666;
   --rule: #ddd;
   --accent: #0000cc;  /* link hover, sidenote numbers */
@@ -70,7 +71,7 @@ th, td { padding: 0.35rem 0.75rem; text-align: left; vertical-align: top; }
 
 code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
 pre { overflow-x: auto; padding: 0.8rem 1rem; background: #f6f6f6; line-height: 1.45; }
-blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); color: #444; }
+blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--soft); }
 .math.display { display: block; overflow-x: auto; overflow-y: hidden; }
 
 .references { font-size: 0.92rem; }
@@ -84,7 +85,7 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
 /* sidenotes. Markdown footnotes land here: in the margin when there is one,
    otherwise hidden until their number is tapped. Printed, they sit inline. */
 
-.sidenote { display: block; margin: 0.6rem 0 0.6rem 1rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
+.sidenote { display: block; margin: 0.6rem 0 0.6rem 1rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); font-size: 0.85rem; line-height: 1.45; color: var(--soft); }
 .sn-ref, .sidenote > sup:first-child { color: var(--accent); }
 .sn-ref { cursor: pointer; }
 .sn-toggle { position: absolute; opacity: 0; pointer-events: none; }
