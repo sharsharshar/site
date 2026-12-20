@@ -46,18 +46,21 @@ h4 { font-size: 1rem; font-style: italic; }
 .site nav { display: flex; gap: 1.1rem; font-size: 0.95rem; }
 .site > a { text-decoration: none; }
 
-/* a post has no site header, only a way back in the corner */
-.home { position: absolute; top: 1rem; left: 1.25rem; color: var(--accent); text-decoration: none; }
-.home:hover { text-decoration: underline; }
+/* a post has no site header: the name and a way back sit above the title,
+   or beside it once there is a left column (see the contents list below) */
+.home { margin: 0 0 1.5rem; }
+.home a { margin-left: 0.4rem; color: var(--accent); text-decoration: none; }
+.home a:hover { text-decoration: underline; }
 
 
 /* title block */
 
 .title { margin-bottom: 2.5rem; }
 .paper .title { text-align: center; }
+.paper h1 { font-size: clamp(1.75rem, 3.2vw, 2.25rem); line-height: 1.2; text-wrap: balance; }
 .byline, .links { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.4rem 1.25rem; margin: 1rem 0 0; }
-.byline { color: var(--muted); font-style: italic; }
-.byline time { font-size: 0.875rem; }
+.byline { color: var(--muted); font-style: italic; font-size: 0.9375rem; }
+.byline time { font-size: 0.8125rem; }
 .links { gap: 0.5rem; font-size: 0.9rem; }
 .links a { padding: 0.15rem 0.7rem; border: 1px solid var(--rule); text-decoration: none; }
 
@@ -128,6 +131,8 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
   .paper { max-width: calc(var(--measure) + var(--toc) + var(--side) + 2 * var(--gap) + 2.5rem); }
   .paper main { margin-left: calc(var(--toc) + var(--gap)); }
   article { position: relative; }
+  .home { position: absolute; width: var(--toc); }   /* level with the title, at the head of the left column */
+  .home a { display: block; margin: 0; }
   .hero { margin-inline: -4rem; }   /* the opening graphic may be wider than the text */
   .toc { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + var(--gap)); width: var(--toc); font-size: 0.85rem; line-height: 1.4; }
   .toc > ul { position: sticky; top: 2rem; }

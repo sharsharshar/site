@@ -38,9 +38,9 @@ The contents list beside the text is built from the headings; `toc: false`
 at the top of the file removes it. Start sections at `#` or at `##`, whichever
 you prefer: the top level in the file becomes the top level on the page.
 
-The contents list numbers the sections and the headings themselves stay
-plain. Setting `number-sections: true` puts the numbers on the headings too,
-like a paper, and `{-}` after a heading leaves that one out of the numbering.
+Headings carry no numbers. Setting `number-sections: true` at the top of the
+file numbers them like a paper, here and in the contents list, and `{-}`
+after a heading leaves that one out of the numbering.
 
 ### Subsections
 
