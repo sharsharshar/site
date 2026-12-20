@@ -1,7 +1,5 @@
 ---
 title: vikshar rajesh
-links:
-  - email: mailto:vikshar@utexas.edu
 photo: tower.jpg
 photo-alt: the ut tower at dusk, above the trees
 ---
