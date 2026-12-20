@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- built by build.py from $source$ — edit that file, not this one -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$if(home)$$else$$pagetitle$ — $endif$vikshar rajesh</title>
+$if(description-meta)$
+<meta name="description" content="$description-meta$">
+$endif$
+<link rel="stylesheet" href="$root$styles.css">
+$if(highlighting-css)$
+<style>
+$highlighting-css$
+</style>
+$endif$
+$if(math)$
+$math$
+$endif$
+</head>
+<body$if(paper)$ class="paper"$endif$>
+<header class="site">
+$if(home)$
+<h1>vikshar rajesh</h1>
+$else$
+<a href="$root$index.html">vikshar rajesh</a>
+$endif$
+<nav>
+<a href="$root$index.html">home</a>
+<a href="$root$writing.html">writing</a>
+<a href="$root$contact.html">contact</a>
+</nav>
+</header>
+<main>
+$if(home)$
+$else$
+<header class="title">
+<h1>$title$</h1>
+$if(paper)$
+<p class="byline">$for(author)$$author$$sep$, $endfor$<br><time datetime="$date-meta$">$date-display$</time></p>
+$endif$
+$if(abstract)$
+<div class="abstract">
+<h2>Abstract</h2>
+$abstract$
+</div>
+$endif$
+</header>
+$endif$
+<article>
+$if(table-of-contents)$
+<nav class="toc" aria-label="Contents">
+$table-of-contents$
+</nav>
+$endif$
+$body$
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,141 @@
+-- paper.lua — the pandoc filter every page goes through.
+--
+--   headings      shifted so the top level in the file is <h2>; numbered in posts
+--   footnotes     become sidenotes
+--   figures, tables and labelled $$ equations are numbered
+--   @fig:x  @tbl:x  @eq:x  @sec:heading-id   become links to them
+--   [@key]        citations, from the post's `bibliography:` file
+
+local labels = {} -- "fig:x" -> { text = "Figure 1", id = "fig:x" }
+
+-- A caption gets "Figure 1:" in front; the number is remembered under its id.
+local function number_caption(el, id, name)
+  if id ~= "" then labels[id] = { text = name, id = id } end
+  local first = el.caption.long[1]
+  first.content:insert(1, pandoc.Space())
+  first.content:insert(1, pandoc.Strong(name .. ":"))
+  return el
+end
+
+function Pandoc(doc)
+  local paper = doc.meta.paper == true
+  local number_sections = paper and doc.meta["number-sections"] ~= false
+
+  local top = 6
+  doc:walk { Header = function(h) top = math.min(top, h.level) end }
+
+  local section, figures, tables, equations = { 0, 0, 0, 0, 0 }, 0, 0, 0
+
+  -- 1. number things
+  doc = doc:walk {
+    Header = function(h)
+      h.level = math.min(h.level - top + 2, 6)
+      local name = pandoc.utils.stringify(h.content) -- what @sec:id says when there is no number
+      if number_sections and not h.classes:includes("unnumbered") then
+        local depth = h.level - 1
+        section[depth] = section[depth] + 1
+        for i = depth + 1, #section do section[i] = 0 end
+        local number = table.concat(section, ".", 1, depth)
+        name = "Section " .. number
+        h.content:insert(1, pandoc.Space())
+        h.content:insert(1, pandoc.Span(number, { class = "secnum" }))
+      end
+      labels["sec:" .. h.identifier] = { text = name, id = h.identifier }
+      return h
+    end,
+
+    Figure = function(fig)
+      if not paper or #fig.caption.long == 0 then return nil end
+      figures = figures + 1
+      return number_caption(fig, fig.identifier, "Figure " .. figures)
+    end,
+
+    Table = function(tbl)
+      if not paper or #tbl.caption.long == 0 then return nil end
+      -- ": caption {#tbl:x}" — older pandocs leave the label in the text
+      local text = tbl.caption.long[1].content
+      local last = text[#text]
+      local id = last and last.t == "Str" and last.text:match("^{#([%w:_-]+)}$")
+      if id then
+        text:remove()
+        if #text > 0 and text[#text].t == "Space" then text:remove() end
+        tbl.identifier = id
+      end
+      tables = tables + 1
+      return number_caption(tbl, tbl.identifier, "Table " .. tables)
+    end,
+
+    -- "$$ ... $$ {#eq:x}" — a display equation followed by a label
+    Inlines = function(inlines)
+      local out, i = pandoc.List(), 1
+      while i <= #inlines do
+        local el, j = inlines[i], i + 1
+        if inlines[j] and (inlines[j].t == "Space" or inlines[j].t == "SoftBreak") then j = j + 1 end
+        local id = el.t == "Math" and el.mathtype == "DisplayMath"
+          and inlines[j] and inlines[j].t == "Str" and inlines[j].text:match("^{#(eq:[%w_-]+)}$")
+        if id then
+          equations = equations + 1
+          labels[id] = { text = "(" .. equations .. ")", id = id }
+          el.text = el.text .. "\\tag{" .. equations .. "}"
+          out:insert(pandoc.Span(el, { id = id }))
+          i = j + 1
+        else
+          out:insert(el)
+          i = i + 1
+        end
+      end
+      return out
+    end,
+  }
+
+  -- 2. resolve references. Anything that is not one of ours is a real
+  --    citation and is left for citeproc.
+  doc = doc:walk {
+    Cite = function(cite)
+      local out = pandoc.List()
+      for i, c in ipairs(cite.citations) do
+        local label = labels[c.id]
+        if not label then
+          if c.id:match("^%a+:") then
+            io.stderr:write((PANDOC_STATE.input_files[1] or "") .. ": @" .. c.id .. " does not match any label\n")
+          end
+          return nil
+        end
+        if i > 1 then out:extend { pandoc.Str(","), pandoc.Space() } end
+        out:insert(pandoc.Link(label.text, "#" .. label.id))
+      end
+      return out
+    end,
+  }
+
+  -- 3. citations, when the post names a bibliography
+  if doc.meta.bibliography or doc.meta.references then
+    doc.meta["link-citations"] = true
+    doc = pandoc.utils.citeproc(doc)
+    for i, block in ipairs(doc.blocks) do
+      if block.t == "Div" and block.identifier == "refs" and #block.content > 0 then
+        doc.blocks:insert(i, pandoc.Header(2, "References", pandoc.Attr("references", { "unnumbered" })))
+        break
+      end
+    end
+  end
+
+  -- 4. footnotes -> sidenotes. The checkbox is what lets a narrow screen
+  --    open a note by tapping its number, with no javascript.
+  local notes = 0
+  doc = doc:walk {
+    Note = function(note)
+      notes = notes + 1
+      local open = string.format(
+        '<input type="checkbox" id="sn-%d" class="sn-toggle">' ..
+        '<label for="sn-%d" class="sn-ref"><sup>%d</sup></label>' ..
+        '<span class="sidenote"><sup>%d</sup> ', notes, notes, notes, notes)
+      local out = pandoc.List { pandoc.RawInline("html", open) }
+      out:extend(pandoc.utils.blocks_to_inlines(note.content, { pandoc.LineBreak(), pandoc.LineBreak() }))
+      out:insert(pandoc.RawInline("html", "</span>"))
+      return out
+    end,
+  }
+
+  return doc
+end
