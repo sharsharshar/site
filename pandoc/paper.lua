@@ -1,8 +1,9 @@
 -- paper.lua — the pandoc filter every page goes through.
 --
 --   headings      shifted so the top level in the file is <h2>
---   contents      the list beside a post, with section numbers; the headings
---                 show those numbers only with `number-sections: true`
+--   contents      the list of headings beside a post
+--   numbers       on the headings and in that list, only in a post with
+--                 `number-sections: true`
 --   footnotes     become sidenotes
 --   screenshots   only in a post with `screenshots: true`: every image alone
 --                 in a paragraph is a figure, held to a modest height by the
@@ -41,12 +42,12 @@ function Pandoc(doc)
     Header = function(h)
       h.level = math.min(h.level - top + 2, 6)
       local name = pandoc.utils.stringify(h.content) -- what @sec:id says when headings show no number
-      if paper and not h.classes:includes("unnumbered") then
+      if number_sections and not h.classes:includes("unnumbered") then
         local depth = h.level - 1
         section[depth] = section[depth] + 1
         for i = depth + 1, #section do section[i] = 0 end
         local number = table.concat(section, ".", 1, depth)
-        if number_sections then name = "Section " .. number end
+        name = "Section " .. number
         h.content:insert(1, pandoc.Space())
         h.content:insert(1, pandoc.Span(number, { class = "secnum" }))
       end
@@ -153,23 +154,10 @@ function Pandoc(doc)
     end
   end
 
-  -- 4. the contents list. It is built while the headings still carry their
-  --    numbers, which are then taken off again unless the post wants them.
+  -- 4. the contents list, from the headings as they now stand
   if paper and doc.meta.toc ~= false then
     local list = pandoc.structure.table_of_contents(doc.blocks, pandoc.WriterOptions { toc_depth = 3 })
     if #list.content > 0 then doc.meta.contents = pandoc.MetaBlocks { list } end
-  end
-  if not number_sections then
-    doc = doc:walk {
-      Header = function(h)
-        local first = h.content[1]
-        if first and first.t == "Span" and first.classes:includes("secnum") then
-          h.content:remove(1) -- the number
-          h.content:remove(1) -- and the space after it
-          return h
-        end
-      end,
-    }
   end
 
   -- 5. footnotes -> sidenotes. The checkbox is what lets a narrow screen
