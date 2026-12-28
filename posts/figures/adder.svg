@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 282" width="784" height="282">
+  <!-- Five gates tried on all eight inputs. A wire is blue and thick while it carries
+       a 1. Each answer is written into the table, and the table says what the circuit is. -->
+  <style>
+    @font-face { font-family: figure-math; font-style: normal; src: url(data:font/woff2;base64,d09GMgABAAAAAANgAAsAAAAAB4AAAAMUAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANBEICoIAgW0BNgIkAwoLCAAEIAWIeAcgG6QGCC4GnDKLh5FID7eQ6HFc45w6R2PS/JcRfI399t19TeaIdSmJ5iFLyAxNvCRKpBSxTKPRyGfVmO59mF1SAnAAqAhkokqAqiwkkYzt+Coc1LkU0c88U5XQpT6zb9cJ/DwfjdDQCi//1XF8+lP5XwQCtDWIIcimCD7MtLHaDdKryOSCjDGwREUtUVFrnimPrp+KzMRExYk60TWkOKRRVCHdsxvwqL3ED1MwKB3wj9g7Tq5BkJEpm0vauYeUgADimR2AZQRIIIO+YwT6TpgBFVwEtgpsFuUNAQhUaAEyoAYyOAKcAqACIKHBgnjwcT2Quef9Bg7V07QLcX/eO2H7IPf7lbuvVesrOLy//aj2JAOeBxuNFbK9E+/fbov7ncQkGXCdMfD6tRdJ3riP3R3DzMA9K5ySyLwo3wnNqEyv3HN3Ko8tqDMvCyc924IadM+FUmM3/C9Ve10RTxl8xA8rdJzk31oe7n+5vyOkq9AjVKOM0HeC76PhwSOpz9R91Px9mrKeDrc+txXWarq9ucOe0PyZRS96ACBAwMkZWyhXRP3T4nwCnG+cWgF+m412oCjHbZoHDQwQkG/+144vCsq4RTBIvpklWkGALCAjw0xqanWMKiLAE+AxROuXYeTOGI4k/wyXUwgZnoTwqub/M7JUQ42vlAvKzyKmZvYWWDTGCqREUoHMjIxcdGtuEyMoClti0SagCpJHsJSEaUGp7vSuALSJlTiRwUDpJPQOZAQb28tAqrCmgRyENVGG0dYEyELc1MTqiwUaBhn62p3dYFId3SweRR22oEBNLzPRM/GAVlYoyNrKFIM1OdvYhEfTSc9CRb1d2umElLy2r8l6Y8gKg4Ps6Pn8iJ+qnzSwxYdr0JMs4NS60oWtZ0DCxpJrcAMbgW2KoTxknN2OU++KWA7t2uX+5IopysoWsoDBIAQskp61RGJtYlQC0Aojn1akZEEFM9gEUJtNItocN2HqC2bjASGbU5wC5IuwFDI2BEZICWwRblcaLuy2GTcDgyXSAmtmZUlviSWwHn2Dgrjsrn3MyJUL2wAA); }
+    @font-face { font-family: figure-math; font-style: italic; src: url(data:font/woff2;base64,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); }
+    text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
+    .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
+    .wire { fill: none; stroke: #2f45d8; stroke-width: 2.5; } .gate { fill: #e4e8fb; stroke: #1a1a1a; stroke-width: 1.5; }
+    .now { opacity: 0; } rect.now { fill: #e4e8fb; }
+    .wire, .gate, .bit, .row, .now { animation: now 10.8s step-end infinite; }
+    .last { animation: last 10.8s infinite; }
+    @keyframes now { 0% { opacity: 1; } 8.333% { opacity: 0; } }
+    @keyframes last { 0%, 66.667% { opacity: 0; } 70%, 100% { opacity: 1; } }
+    @keyframes wa { 0% { stroke: #bbb; stroke-width: 1.5; } 33.333% { stroke: #2f45d8; stroke-width: 2.5; } }
+    @keyframes oa { 0% { opacity: 0; } 33.333% { opacity: 1; } }
+    @keyframes na { 0% { opacity: 1; } 33.333% { opacity: 0; } }
+    @keyframes wb { 0% { stroke: #bbb; stroke-width: 1.5; } 16.667% { stroke: #2f45d8; stroke-width: 2.5; } 33.333% { stroke: #bbb; stroke-width: 1.5; } 50% { stroke: #2f45d8; stroke-width: 2.5; } }
+    @keyframes ob { 0% { opacity: 0; } 16.667% { opacity: 1; } 33.333% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes nb { 0% { opacity: 1; } 16.667% { opacity: 0; } 33.333% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes wc { 0% { stroke: #bbb; stroke-width: 1.5; } 8.333% { stroke: #2f45d8; stroke-width: 2.5; } 16.667% { stroke: #bbb; stroke-width: 1.5; } 25% { stroke: #2f45d8; stroke-width: 2.5; } 33.333% { stroke: #bbb; stroke-width: 1.5; } 41.667% { stroke: #2f45d8; stroke-width: 2.5; } 50% { stroke: #bbb; stroke-width: 1.5; } 58.333% { stroke: #2f45d8; stroke-width: 2.5; } }
+    @keyframes oc { 0% { opacity: 0; } 8.333% { opacity: 1; } 16.667% { opacity: 0; } 25% { opacity: 1; } 33.333% { opacity: 0; } 41.667% { opacity: 1; } 50% { opacity: 0; } 58.333% { opacity: 1; } }
+    @keyframes nc { 0% { opacity: 1; } 8.333% { opacity: 0; } 16.667% { opacity: 1; } 25% { opacity: 0; } 33.333% { opacity: 1; } 41.667% { opacity: 0; } 50% { opacity: 1; } 58.333% { opacity: 0; } }
+    @keyframes wp { 0% { stroke: #bbb; stroke-width: 1.5; } 16.667% { stroke: #2f45d8; stroke-width: 2.5; } 50% { stroke: #bbb; stroke-width: 1.5; } }
+    @keyframes gp { 0% { fill: #fff; } 16.667% { fill: #e4e8fb; } 50% { fill: #fff; } }
+    @keyframes wy { 0% { stroke: #bbb; stroke-width: 1.5; } 8.333% { stroke: #2f45d8; stroke-width: 2.5; } 25% { stroke: #bbb; stroke-width: 1.5; } 33.333% { stroke: #2f45d8; stroke-width: 2.5; } 41.667% { stroke: #bbb; stroke-width: 1.5; } 58.333% { stroke: #2f45d8; stroke-width: 2.5; } }
+    @keyframes gy { 0% { fill: #fff; } 8.333% { fill: #e4e8fb; } 25% { fill: #fff; } 33.333% { fill: #e4e8fb; } 41.667% { fill: #fff; } 58.333% { fill: #e4e8fb; } }
+    @keyframes oy { 0% { opacity: 0; } 8.333% { opacity: 1; } 25% { opacity: 0; } 33.333% { opacity: 1; } 41.667% { opacity: 0; } 58.333% { opacity: 1; } }
+    @keyframes ny { 0% { opacity: 1; } 8.333% { opacity: 0; } 25% { opacity: 1; } 33.333% { opacity: 0; } 41.667% { opacity: 1; } 58.333% { opacity: 0; } }
+    @keyframes wg { 0% { stroke: #bbb; stroke-width: 1.5; } 25% { stroke: #2f45d8; stroke-width: 2.5; } 33.333% { stroke: #bbb; stroke-width: 1.5; } 41.667% { stroke: #2f45d8; stroke-width: 2.5; } 50% { stroke: #bbb; stroke-width: 1.5; } }
+    @keyframes gg { 0% { fill: #fff; } 25% { fill: #e4e8fb; } 33.333% { fill: #fff; } 41.667% { fill: #e4e8fb; } 50% { fill: #fff; } }
+    @keyframes wh { 0% { stroke: #bbb; stroke-width: 1.5; } 50% { stroke: #2f45d8; stroke-width: 2.5; } }
+    @keyframes gh { 0% { fill: #fff; } 50% { fill: #e4e8fb; } }
+    @keyframes wz { 0% { stroke: #bbb; stroke-width: 1.5; } 25% { stroke: #2f45d8; stroke-width: 2.5; } 33.333% { stroke: #bbb; stroke-width: 1.5; } 41.667% { stroke: #2f45d8; stroke-width: 2.5; } }
+    @keyframes gz { 0% { fill: #fff; } 25% { fill: #e4e8fb; } 33.333% { fill: #fff; } 41.667% { fill: #e4e8fb; } }
+    @keyframes oz { 0% { opacity: 0; } 25% { opacity: 1; } 33.333% { opacity: 0; } 41.667% { opacity: 1; } }
+    @keyframes nz { 0% { opacity: 1; } 25% { opacity: 0; } 33.333% { opacity: 1; } 41.667% { opacity: 0; } }
+    @keyframes r0 { 0% { opacity: 1; } 0% { opacity: 1; } }
+    @keyframes r1 { 0% { opacity: 0; } 8.333% { opacity: 1; } }
+    @keyframes r2 { 0% { opacity: 0; } 16.667% { opacity: 1; } }
+    @keyframes r3 { 0% { opacity: 0; } 25% { opacity: 1; } }
+    @keyframes r4 { 0% { opacity: 0; } 33.333% { opacity: 1; } }
+    @keyframes r5 { 0% { opacity: 0; } 41.667% { opacity: 1; } }
+    @keyframes r6 { 0% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes r7 { 0% { opacity: 0; } 58.333% { opacity: 1; } }
+  </style>
+  <text x="0" y="16">unknown circuit</text><text x="548" y="16">what it does</text>
+  <g transform="translate(0 14)">
+  <g class="wire" style="animation-name: wa"><path d="M52 75H128"/><path d="M96 75V215H280"/></g>
+  <circle cx="96" cy="75" r="3" fill="#666"/>
+  <g class="wire" style="animation-name: wb"><path d="M52 95H128"/><path d="M76 95V235H280"/></g>
+  <circle cx="76" cy="95" r="3" fill="#666"/>
+  <g class="wire" style="animation-name: wc"><path d="M52 175H280"/><path d="M236 175V105H288"/></g>
+  <circle cx="236" cy="175" r="3" fill="#666"/>
+  <g class="wire" style="animation-name: wp"><path d="M166 85H288"/><path d="M206 85V155H280"/></g>
+  <circle cx="206" cy="85" r="3" fill="#666"/>
+  <g class="wire" style="animation-name: wy"><path d="M322 95H420"/></g>
+  <g class="wire" style="animation-name: wg"><path d="M322 165H342V185H366"/></g>
+  <g class="wire" style="animation-name: wh"><path d="M322 225H342V205H366"/></g>
+  <g class="wire" style="animation-name: wz"><path d="M400 195H420"/></g>
+  <path class="gate" style="animation-name: gp" d="M124 65Q135 85 124 105Q154 105 170 85Q154 65 124 65z"/><path d="M118 65Q129 85 118 105" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  <path class="gate" style="animation-name: gy" d="M282 75Q293 95 282 115Q312 115 328 95Q312 75 282 75z"/><path d="M276 75Q287 95 276 115" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  <path class="gate" style="animation-name: gg" d="M280 145h24a20 20 0 0 1 0 40h-24z"/>
+  <path class="gate" style="animation-name: gh" d="M280 205h24a20 20 0 0 1 0 40h-24z"/>
+  <path class="gate" style="animation-name: gz" d="M358 175Q369 195 358 215Q388 215 404 195Q388 175 358 175z"/>
+  <text class="var mid" x="10" y="80">a</text><text class="num soft bit" style="animation-name: na; opacity: 0" x="30" y="80">0</text><text class="num hot bit" style="animation-name: oa" x="30" y="80">1</text>
+  <text class="var mid" x="10" y="100">b</text><text class="num soft bit" style="animation-name: nb; opacity: 0" x="30" y="100">0</text><text class="num hot bit" style="animation-name: ob" x="30" y="100">1</text>
+  <text class="var mid" x="10" y="180">c</text><text class="num soft bit" style="animation-name: nc; opacity: 0" x="30" y="180">0</text><text class="num hot bit" style="animation-name: oc" x="30" y="180">1</text>
+  <text class="var mid" x="458" y="100">y</text><text class="num soft bit" style="animation-name: ny; opacity: 0" x="432" y="100">0</text><text class="num hot bit" style="animation-name: oy" x="432" y="100">1</text>
+  <text class="var mid" x="458" y="200">z</text><text class="num soft bit" style="animation-name: nz; opacity: 0" x="432" y="200">0</text><text class="num hot bit" style="animation-name: oz" x="432" y="200">1</text>
+  </g>
+  <text class="var soft mid" x="564" y="52">a</text>
+  <text class="var soft mid" x="592" y="52">b</text>
+  <text class="var soft mid" x="620" y="52">c</text>
+  <text class="var soft mid" x="676" y="52">z</text>
+  <text class="var soft mid" x="696" y="52">y</text>
+  <line x1="548" x2="780" y1="60" y2="60" stroke="#bbb"/>
+  <rect class="now" x="548" y="66" width="232" height="22" rx="2" style="animation-delay: -10.8s"/>
+  <g class="row" style="animation-name: r0"><text class="num mid" x="564" y="82">0</text><text class="num mid" x="592" y="82">0</text><text class="num mid" x="620" y="82">0</text><text class="num mid" x="676" y="82">0</text><text class="num mid" x="696" y="82">0</text><text class="soft end" x="772" y="82">0 ones</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -10.8s">input 1 of 8</text>
+  <rect class="now" x="548" y="88" width="232" height="22" rx="2" style="animation-delay: -9.9s"/>
+  <g class="row" style="animation-name: r1"><text class="num mid" x="564" y="104">0</text><text class="num mid" x="592" y="104">0</text><text class="num mid" x="620" y="104">1</text><text class="num mid" x="676" y="104">0</text><text class="num mid" x="696" y="104">1</text><text class="soft end" x="772" y="104">1 one</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -9.9s">input 2 of 8</text>
+  <rect class="now" x="548" y="110" width="232" height="22" rx="2" style="animation-delay: -9.0s"/>
+  <g class="row" style="animation-name: r2"><text class="num mid" x="564" y="126">0</text><text class="num mid" x="592" y="126">1</text><text class="num mid" x="620" y="126">0</text><text class="num mid" x="676" y="126">0</text><text class="num mid" x="696" y="126">1</text><text class="soft end" x="772" y="126">1 one</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -9.0s">input 3 of 8</text>
+  <rect class="now" x="548" y="132" width="232" height="22" rx="2" style="animation-delay: -8.1s"/>
+  <g class="row" style="animation-name: r3"><text class="num mid" x="564" y="148">0</text><text class="num mid" x="592" y="148">1</text><text class="num mid" x="620" y="148">1</text><text class="num mid" x="676" y="148">1</text><text class="num mid" x="696" y="148">0</text><text class="soft end" x="772" y="148">2 ones</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -8.1s">input 4 of 8</text>
+  <rect class="now" x="548" y="154" width="232" height="22" rx="2" style="animation-delay: -7.2s"/>
+  <g class="row" style="animation-name: r4"><text class="num mid" x="564" y="170">1</text><text class="num mid" x="592" y="170">0</text><text class="num mid" x="620" y="170">0</text><text class="num mid" x="676" y="170">0</text><text class="num mid" x="696" y="170">1</text><text class="soft end" x="772" y="170">1 one</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -7.2s">input 5 of 8</text>
+  <rect class="now" x="548" y="176" width="232" height="22" rx="2" style="animation-delay: -6.3s"/>
+  <g class="row" style="animation-name: r5"><text class="num mid" x="564" y="192">1</text><text class="num mid" x="592" y="192">0</text><text class="num mid" x="620" y="192">1</text><text class="num mid" x="676" y="192">1</text><text class="num mid" x="696" y="192">0</text><text class="soft end" x="772" y="192">2 ones</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -6.3s">input 6 of 8</text>
+  <rect class="now" x="548" y="198" width="232" height="22" rx="2" style="animation-delay: -5.4s"/>
+  <g class="row" style="animation-name: r6"><text class="num mid" x="564" y="214">1</text><text class="num mid" x="592" y="214">1</text><text class="num mid" x="620" y="214">0</text><text class="num mid" x="676" y="214">1</text><text class="num mid" x="696" y="214">0</text><text class="soft end" x="772" y="214">2 ones</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -5.4s">input 7 of 8</text>
+  <rect class="now" x="548" y="220" width="232" height="22" rx="2" style="animation-delay: -4.5s"/>
+  <g class="row" style="animation-name: r7"><text class="num mid" x="564" y="236">1</text><text class="num mid" x="592" y="236">1</text><text class="num mid" x="620" y="236">1</text><text class="num mid" x="676" y="236">1</text><text class="num mid" x="696" y="236">1</text><text class="soft end" x="772" y="236">3 ones</text></g>
+  <text class="soft end now" x="450" y="16" style="animation-delay: -4.5s">input 8 of 8</text>
+  <g class="last"><text class="hot end" x="450" y="16">identified</text><text x="548" y="270">a full adder: <tspan class="var">zy</tspan> counts the ones</text></g>
+</svg>

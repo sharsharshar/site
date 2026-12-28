@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 212" width="560" height="212">
   <!-- Eight steps of gradient descent on x squared, computed. Left, step size 0.15; right, 1.05. -->
   <style>
-    text { font: 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1a1a1a; }
-    .soft { fill: #666; } .strong { font-weight: 600; } .mid { text-anchor: middle; } .end { text-anchor: end; }
-    .num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
+    .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
     .step { animation: 8s infinite; }
     @keyframes s0 { 0%, 4% { opacity: 0; } 6%, 100% { opacity: 1; } }
     @keyframes s1 { 0%, 11% { opacity: 0; } 13%, 100% { opacity: 1; } }
@@ -16,7 +16,7 @@
     @keyframes s8 { 0%, 60% { opacity: 0; } 62%, 100% { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { .step { animation: none; } }
   </style>
-  <text class="strong" x="0" y="16">small steps</text><text class="soft" x="0" y="36">settles at the bottom</text>
+  <text x="0" y="16">small steps</text><text class="soft" x="0" y="36">settles at the bottom</text>
   <path d="M15 56L20.5 69.7L26 82.6L31.5 94.9L37 106.4L42.5 117.2L48 127.4L53.5 136.8L59 145.6L64.5 153.7L70 161L75.5 167.7L81 173.6L86.5 178.8L92 183.4L97.5 187.2L103 190.4L108.5 192.8L114 194.6L119.5 195.7L125 196L130.5 195.7L136 194.6L141.5 192.8L147 190.4L152.5 187.2L158 183.4L163.5 178.8L169 173.6L174.5 167.7L180 161L185.5 153.7L191 145.6L196.5 136.8L202 127.4L207.5 117.2L213 106.4L218.5 94.9L224 82.6L229.5 69.7L235 56" fill="none" stroke="#bbb" stroke-width="2"/>
   <line class="step" style="animation-name:s1" x1="18.3" y1="64.3" x2="50.3" y2="131.5" stroke="#2f45d8" stroke-width="1.5"/>
   <line class="step" style="animation-name:s2" x1="50.3" y1="131.5" x2="72.7" y2="164.4" stroke="#2f45d8" stroke-width="1.5"/>
@@ -35,7 +35,7 @@
   <circle class="step" style="animation-name:s6" cx="112.4" cy="194.2" r="5" fill="#2f45d8" stroke="#fff" stroke-width="2"/>
   <circle class="step" style="animation-name:s7" cx="116.2" cy="195.1" r="5" fill="#2f45d8" stroke="#fff" stroke-width="2"/>
   <circle class="step" style="animation-name:s8" cx="118.8" cy="195.6" r="5" fill="#2f45d8" stroke="#fff" stroke-width="2"/>
-  <text class="strong" x="310" y="16">steps too large</text><text class="soft" x="310" y="36">overshoots further each time</text>
+  <text x="310" y="16">steps too large</text><text class="soft" x="310" y="36">overshoots further each time</text>
   <path d="M325 56L330.5 69.7L336 82.6L341.5 94.9L347 106.4L352.5 117.2L358 127.4L363.5 136.8L369 145.6L374.5 153.7L380 161L385.5 167.7L391 173.6L396.5 178.8L402 183.4L407.5 187.2L413 190.4L418.5 192.8L424 194.6L429.5 195.7L435 196L440.5 195.7L446 194.6L451.5 192.8L457 190.4L462.5 187.2L468 183.4L473.5 178.8L479 173.6L484.5 167.7L490 161L495.5 153.7L501 145.6L506.5 136.8L512 127.4L517.5 117.2L523 106.4L528.5 94.9L534 82.6L539.5 69.7L545 56" fill="none" stroke="#bbb" stroke-width="2"/>
   <line class="step" style="animation-name:s1" x1="483.4" y1="168.9" x2="381.8" y2="163.2" stroke="#c8452f" stroke-width="1.5"/>
   <line class="step" style="animation-name:s2" x1="381.8" y1="163.2" x2="493.6" y2="156.3" stroke="#c8452f" stroke-width="1.5"/>

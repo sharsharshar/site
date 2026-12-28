@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch, Rectangle
+from PIL import Image  # installed along with matplotlib
 
 # The look of a paper: LaTeX's font, a thin black frame, ticks pointing in.
 # Start a script of your own with these lines.
@@ -173,6 +174,74 @@ def matrices():
     save("matrices.svg")
 
 
+# 4. a method diagram around a picture: three patches, each followed by its color
+def views():
+    slate, cell, colors = "#48566a", "#cbd1d9", ["#3f6fe0", "#d97f12", "#0f9d8a"]
+    fig = plt.figure(figsize=(6.4, 3.95))
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(6, 646), ylim=(20, 415))
+    ax.axis("off")
+
+    def text(x, y, s, size=13):
+        ax.text(x, y, s, ha="center", va="center", color=slate, fontsize=size, linespacing=1.15)
+
+    def square(x, y, size, color, **k):
+        ax.add_patch(Rectangle((x, y), size, size, **{"fc": color, "ec": "white", "lw": 1, **k}))
+
+    def line(points, dashed=False):
+        ax.plot(*zip(*points), color=slate, lw=1.5, ls=(0, (3.2, 2.4)) if dashed else "-", dash_capstyle="butt")
+
+    def arrow(start, end, dashed=False):
+        line([start, end], dashed)
+        dx, dy = np.sign(end[0] - start[0]), np.sign(end[1] - start[1])
+        tip = np.array(end) + [6 * dx, 6 * dy]
+        side = np.array([-dy, dx]) * 4.5
+        ax.fill(*zip(tip, end + side - [3 * dx, 3 * dy], end - side - [3 * dx, 3 * dy]), color=slate, lw=0)
+
+    # Two crops of one photo. The second starts a patch further right and a patch
+    # higher, so (row, column) in the first is (row + 1, column - 1) in the second.
+    photo = Image.open(pathlib.Path(__file__).parents[2] / "tower.jpg")
+    patch, left, top = 140, 180, 520
+    first = photo.crop((left, top, left + 4 * patch, top + 4 * patch))
+    second = photo.crop((left + patch, top - patch, left + 5 * patch, top + 3 * patch)).convert("L").convert("RGB")
+    picks = [(0, 2), (1, 1), (2, 3)]
+    row_y, col_x = [354, 314, 274], [506, 546, 586]
+
+    for k, (image, base, title) in enumerate(((first, 254, "view 1"), (second, 44, "view 2, in grey"))):
+        places = [(r + k, c - k) for r, c in picks]
+        ax.imshow(np.asarray(image.resize((240, 240), Image.LANCZOS)), extent=(14, 134, base, base + 120), interpolation="none", aspect="auto")
+        for n in range(1, 4):
+            ax.plot([14 + 30 * n] * 2, [base, base + 120], color="white", lw=1)
+            ax.plot([14, 134], [base + 30 * n] * 2, color="white", lw=1)
+        for (r, c), color in zip(places, colors):
+            square(14 + 30 * c + 1.5, base + 90 - 30 * r + 1.5, 27, "none", ec=color, lw=3)
+        text(74, base + 133, title)
+        ax.add_patch(FancyBboxPatch((160, base - 14), 58, 148, boxstyle="round,pad=0,rounding_size=4", fc="#dde2e9", ec="none"))
+        text(189, base + 60, r"$f_{\theta}$", 17)
+        for r in range(4):
+            for c in range(4):
+                square(244 + 22 * c, base + 82 - 22 * r, 22, colors[places.index((r, c))] if (r, c) in places else cell)
+    text(189, 400, "encoder")
+    line([(189, 184), (189, 234)], True)
+    text(224, 209, "same\nweights", 12)
+
+    # the three patches from each view, and every pair of them compared
+    arrow((343, 314), (386, 314))
+    arrow((343, 104), (482, 104))
+    for color, y, x in zip(colors, row_y, col_x):
+        square(404, y - 11, 22, color)
+        square(x - 11, 93, 22, color)
+        arrow((432, y), (476, y), True)
+        arrow((x, 121), (x, 244), True)
+    for i, y in enumerate(row_y):
+        for j, x in enumerate(col_x):
+            square(x - 20, y - 20, 40, colors[i] if i == j else "#e9ecf0", lw=1.5)
+    text(415, 384, "$z_i$", 15)
+    text(626, 104, r"$z^{\prime}_j$", 15)
+    text(546, 390, r"$z_i \cdot z^{\prime}_j$", 15)
+    save("views.svg")
+
+
 method()
+views()
 experiment()
 matrices()

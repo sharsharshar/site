@@ -3,14 +3,14 @@ title: "Figures: a style guide"
 date: 2026-12-28
 type: writeup
 description: How the moving and still figures on this site are drawn, with some of each kind to copy.
-hero: array.svg
-hero-alt: A 3 by 3 grid of squares. Blue dots step in from the left and black dots from above. Squares turn blue while the dots cross them, then settle to different greys.
+hero: adder.svg
+hero-alt: A circuit of five logic gates tried on all eight inputs. Wires carrying a 1 turn blue, each answer is written into a table, and the table shows that the circuit is a full adder.
 draft: true
 ---
 
 This draft exists to be copied. There are two kinds of figure here. Ones that
-move are sketches: a few plain shapes that give the idea. Ones that stay still
-are done the way a paper would do them, with axes, symbols and lettered panels.
+move show how something works, a step at a time. Ones that stay still are done
+the way a paper would do them, with axes, symbols and lettered panels.
 
 Both are SVG files that sit in the post's folder and go in like any picture:
 
@@ -25,23 +25,35 @@ Both are SVG files that sit in the post's folder and go in like any picture:
 - **The caption carries the explanation.** It says what is plotted and what to
   notice, so the picture needs no title.
 - **Real numbers.** Where they are made up, the caption says so.
+- **The page's lettering.** Words in a moving figure use the page's own font, and
+  numbers and variables use the font its math is set in. Still figures use LaTeX's
+  font throughout.
 
 ## Figures that move
 
-The opener is named by `hero:` at the top of the file. It works best with no
-words at all: grey shapes, one blue thing, and one motion that repeats. The one
-above is a systolic array, a grid of small multipliers that pass numbers along to
-each other.
+The opener is named by `hero:` at the top of the file. It can go one of two ways.
+
+A **detailed** opener, like the one above, runs the post's whole idea once, from
+start to finish. This one tries every input on an unknown circuit until the table
+says what it is. It has labels, a count of where it is up to, and a last frame that
+holds long enough to read.
+
+A **plain** opener has no words: grey shapes, one blue thing, and one motion that
+repeats. It suits a post whose idea takes some text to explain. @fig:array would be
+the plain opener for a post about systolic arrays, which are grids of small
+multipliers that pass numbers along to each other.
+
+![A plain opener. Numbers come in from the left and from above, and each cell ends up as dark as its total.](array.svg){#fig:array}
 
 Further down, once the reader knows what they are looking at, the same picture
-can carry labels. @fig:systolic is the opener with its numbers showing.
+can carry its numbers, as in @fig:systolic.
 
 ![Two 3 by 3 matrices multiplied on a systolic array. Rows of the first come in from the left and columns of the second from above; each cell multiplies the pair it holds and adds the result to its total.](systolic.svg){#fig:systolic}
 
 One moving part is enough. In @fig:flipflop it is the line that sweeps across,
 and in @fig:stepsize the two sides take their steps together.
 
-![A flip-flop copies d at each rising edge of the clock, marked by the dots, and ignores it the rest of the time. Both short blips fall between edges, so q never shows them.](flipflop.svg){#fig:flipflop}
+![A flip-flop copies $d$ at each rising edge of the clock, marked by the dots, and ignores it the rest of the time. Both short blips fall between edges, so $q$ never shows them.](flipflop.svg){#fig:flipflop}
 
 ![Gradient descent on $x^2$, eight steps each. The step size is 0.15 on the left and 1.05 on the right.](stepsize.svg){#fig:stepsize}
 
@@ -52,6 +64,12 @@ as in @fig:method. Blocks are models, small grids are arrays of numbers, solid
 arrows are data and dashed ones lead to the loss.
 
 ![Training a 4-bit student to match a full-precision teacher. Both see the same input $x$. The student runs on rounded weights $Q(\theta)$, and the update goes to the unrounded $\theta$.](method.svg){#fig:method}
+
+When the method starts from a picture, show the picture. In @fig:views three patches
+each get a color and keep it all the way through, so the drawing needs very few
+labels. Blue, orange and green here stand for which patch, not for good or bad.
+
+![Teaching an encoder to match patches, in the style of the diagrams in the [I-JEPA paper](https://arxiv.org/abs/2301.08243). Two overlapping crops of one photo go through the same encoder $f_\theta$. Each patch from the first is compared with each from the second, and the score should be high only on the diagonal, where both show the same spot.](views.svg){#fig:views}
 
 An **experiment** has a full frame, ticks on every side, and a spread as well as an
 average. The lines differ in dash as well as color, so they survive a black and

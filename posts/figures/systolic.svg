@@ -2,10 +2,12 @@
   <!-- A 3 by 3 systolic array. Each number of A steps right and each number of B steps
        down, once a cycle; a cell multiplies the pair it holds and adds it to its total. -->
   <style>
-    text { font: 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1a1a1a; }
-    .soft { fill: #666; } .strong { font-weight: 600; } .mid { text-anchor: middle; } .end { text-anchor: end; }
-    .num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-    .big { font-size: 20px; }
+    @font-face { font-family: figure-math; font-style: normal; src: url(data:font/woff2;base64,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); }
+    @font-face { font-family: figure-math; font-style: italic; src: url(data:font/woff2;base64,d09GMgABAAAAAAPcAAsAAAAACCAAAAOPAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAANBEICoMkgmsBNgIkAwwLCAAEIAWIcgcgGx4HCK4GbGM62EVQI2GWD83Wt9h3qyEX8tfWeMTD9/vRzn3/7Y5qFI8W16sZVLHmmsQSQ2RoWq0xnW1MpxG6voU5HYGdw4z4hJS1KYPyV1fyf2+X7995NyQrs4Pbf4l3A28yl45qhcpsVYqwAQdyrKOnn1A49YlQlv77l/LLCUzedmInfiJjtX35VJzxn9JYC6wiU6SpVbupgFbks13FPuqz1p6Tk4yRJHeDFAuoFWpIj1gLwJOzT/xkGwmOOcSfzZOB2bADTav+/7ylA5dAQHxljQP9okio0CUu0CWhX0SWBY6WgiOllNcChChFK6hALTJe4C0gA5I0o2yulofPI7iRUR6PEyszJEnD3a5jkxGCsuuGl12dCgsOnQTlN4VEyv1n23vkfcUkPZiNJ0nanVlWZs6iqk0R1HHpOBp3ptFn+QP2J73zzgytuHkC/8jN6BSpLoqLY4YIiqCUutUZZSZBRFCdxMZip4ICPi70wN2JLo2b42fPZ98eEtaWM9PAw/7y4VE2MoIsL8jmilH/Jwe8cQQy0C77M3m/oasDGe6Zg9Ln3x27wt8KC2HmBk9amvzPtLO83Y4gg4mmJh7+36WSu/FWOPwONRNIQigILKAqptg7qzbr7hnlU9g3l6zZF6lXpJmEJrfstjR5XfysqBft56mr9xlP1l3kdi2rr48GG1VTVW0q/vsGtGu1/GSCZIMhAoHg3KsWUZr07KtW9j3g5sgMBvw6nH9Htxy/0yegTgJBOiij3lI71KTjSxQAUPltziXGRxgvVFYgI65r9c6LiywE3mBJocuflDT5JFWW/UvZYGSpxnKMztd+S80pO3r6my1mqu/86Qwhi4gncIAuRg+YM2PGqtFOzq5ScIDYkaQmcG9bQK0MMgROrd3GcgR21gKs0HMChMPu9xGLqELn0APy4tsl5BCcciCFiHFEp3He1MIjDo5T4xp+BGZhpJM66RNi1Wf0+2aNzVoHHA4Ocjl0ApFWGD33ea4Ym9fre1tDLQVdG/xHbkytUSlBgXE3f7KlN8wwMpHdCygLEpQO5Vwh5jOCO8RGtR7CgiH14ApSR09jHMtpsEtYtOPJewO4pL/BIuD0RywSjc1MuoJsCgQ0EqT11AVwzYgMEBYvQDAc40+QccKR/MsAeZBIgaYU6WsGkZzZdWtRx5rcSM86DGsmJmwMi8jgsI3ZRErX5z9x7chFNB13WZUHpgAAAA==); }
+    text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
+    .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
+    .big { font-size: 23px; }
     .a, .b, .on, .v, .bar, .now { animation: 8.8s infinite backwards; }
     .a { animation-name: right; fill: #2f45d8; } .b { animation-name: down; }
     .on { animation-name: on; opacity: 0; fill: #e4e8fb; }
@@ -22,41 +24,41 @@
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .a, .b { opacity: 0; } }
   </style>
   <rect x="96" y="104" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="96" y="104" width="60" height="60" rx="3" style="animation-delay:-8.56s"/>
-  <text class="num big mid v v0" x="121" y="135" style="animation-delay:-8.56s">2</text>
-  <text class="num big mid v v1" x="121" y="135" style="animation-delay:-8.56s">4</text>
-  <text class="num big mid v v2" x="121" y="135" style="animation-delay:-8.56s">4</text>
+  <text class="num big mid v v0" x="126" y="142" style="animation-delay:-8.56s">2</text>
+  <text class="num big mid v v1" x="126" y="142" style="animation-delay:-8.56s">4</text>
+  <text class="num big mid v v2" x="126" y="142" style="animation-delay:-8.56s">4</text>
   <rect x="162" y="104" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="162" y="104" width="60" height="60" rx="3" style="animation-delay:-7.76s"/>
-  <text class="num big mid v v0" x="187" y="135" style="animation-delay:-7.76s">1</text>
-  <text class="num big mid v v1" x="187" y="135" style="animation-delay:-7.76s">1</text>
-  <text class="num big mid v v2" x="187" y="135" style="animation-delay:-7.76s">1</text>
+  <text class="num big mid v v0" x="192" y="142" style="animation-delay:-7.76s">1</text>
+  <text class="num big mid v v1" x="192" y="142" style="animation-delay:-7.76s">1</text>
+  <text class="num big mid v v2" x="192" y="142" style="animation-delay:-7.76s">1</text>
   <rect x="228" y="104" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="228" y="104" width="60" height="60" rx="3" style="animation-delay:-6.96s"/>
-  <text class="num big mid v v0" x="253" y="135" style="animation-delay:-6.96s">3</text>
-  <text class="num big mid v v1" x="253" y="135" style="animation-delay:-6.96s">7</text>
-  <text class="num big mid v v2" x="253" y="135" style="animation-delay:-6.96s">7</text>
+  <text class="num big mid v v0" x="258" y="142" style="animation-delay:-6.96s">3</text>
+  <text class="num big mid v v1" x="258" y="142" style="animation-delay:-6.96s">7</text>
+  <text class="num big mid v v2" x="258" y="142" style="animation-delay:-6.96s">7</text>
   <rect x="96" y="170" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="96" y="170" width="60" height="60" rx="3" style="animation-delay:-7.76s"/>
-  <text class="num big mid v v0" x="121" y="201" style="animation-delay:-7.76s">6</text>
-  <text class="num big mid v v1" x="121" y="201" style="animation-delay:-7.76s">7</text>
-  <text class="num big mid v v2" x="121" y="201" style="animation-delay:-7.76s">15</text>
+  <text class="num big mid v v0" x="126" y="208" style="animation-delay:-7.76s">6</text>
+  <text class="num big mid v v1" x="126" y="208" style="animation-delay:-7.76s">7</text>
+  <text class="num big mid v v2" x="126" y="208" style="animation-delay:-7.76s">15</text>
   <rect x="162" y="170" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="162" y="170" width="60" height="60" rx="3" style="animation-delay:-6.96s"/>
-  <text class="num big mid v v0" x="187" y="201" style="animation-delay:-6.96s">3</text>
-  <text class="num big mid v v1" x="187" y="201" style="animation-delay:-6.96s">3</text>
-  <text class="num big mid v v2" x="187" y="201" style="animation-delay:-6.96s">7</text>
+  <text class="num big mid v v0" x="192" y="208" style="animation-delay:-6.96s">3</text>
+  <text class="num big mid v v1" x="192" y="208" style="animation-delay:-6.96s">3</text>
+  <text class="num big mid v v2" x="192" y="208" style="animation-delay:-6.96s">7</text>
   <rect x="228" y="170" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="228" y="170" width="60" height="60" rx="3" style="animation-delay:-6.16s"/>
-  <text class="num big mid v v0" x="253" y="201" style="animation-delay:-6.16s">9</text>
-  <text class="num big mid v v1" x="253" y="201" style="animation-delay:-6.16s">11</text>
-  <text class="num big mid v v2" x="253" y="201" style="animation-delay:-6.16s">13</text>
+  <text class="num big mid v v0" x="258" y="208" style="animation-delay:-6.16s">9</text>
+  <text class="num big mid v v1" x="258" y="208" style="animation-delay:-6.16s">11</text>
+  <text class="num big mid v v2" x="258" y="208" style="animation-delay:-6.16s">13</text>
   <rect x="96" y="236" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="96" y="236" width="60" height="60" rx="3" style="animation-delay:-6.96s"/>
-  <text class="num big mid v v0" x="121" y="267" style="animation-delay:-6.96s">0</text>
-  <text class="num big mid v v1" x="121" y="267" style="animation-delay:-6.96s">2</text>
-  <text class="num big mid v v2" x="121" y="267" style="animation-delay:-6.96s">6</text>
+  <text class="num big mid v v0" x="126" y="274" style="animation-delay:-6.96s">0</text>
+  <text class="num big mid v v1" x="126" y="274" style="animation-delay:-6.96s">2</text>
+  <text class="num big mid v v2" x="126" y="274" style="animation-delay:-6.96s">6</text>
   <rect x="162" y="236" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="162" y="236" width="60" height="60" rx="3" style="animation-delay:-6.16s"/>
-  <text class="num big mid v v0" x="187" y="267" style="animation-delay:-6.16s">0</text>
-  <text class="num big mid v v1" x="187" y="267" style="animation-delay:-6.16s">0</text>
-  <text class="num big mid v v2" x="187" y="267" style="animation-delay:-6.16s">2</text>
+  <text class="num big mid v v0" x="192" y="274" style="animation-delay:-6.16s">0</text>
+  <text class="num big mid v v1" x="192" y="274" style="animation-delay:-6.16s">0</text>
+  <text class="num big mid v v2" x="192" y="274" style="animation-delay:-6.16s">2</text>
   <rect x="228" y="236" width="60" height="60" rx="3" fill="#f1f1f1"/><rect class="on" x="228" y="236" width="60" height="60" rx="3" style="animation-delay:-5.36s"/>
-  <text class="num big mid v v0" x="253" y="267" style="animation-delay:-5.36s">0</text>
-  <text class="num big mid v v1" x="253" y="267" style="animation-delay:-5.36s">4</text>
-  <text class="num big mid v v2" x="253" y="267" style="animation-delay:-5.36s">5</text>
+  <text class="num big mid v v0" x="258" y="274" style="animation-delay:-5.36s">0</text>
+  <text class="num big mid v v1" x="258" y="274" style="animation-delay:-5.36s">4</text>
+  <text class="num big mid v v2" x="258" y="274" style="animation-delay:-5.36s">5</text>
   <text class="num a mid" x="107" y="156" style="animation-delay:-3.2s">1</text>
   <text class="num b mid" x="145" y="122" style="animation-delay:-3.2s">2</text>
   <text class="num a mid" x="107" y="156" style="animation-delay:-2.4s">2</text>
@@ -75,7 +77,7 @@
   <text class="num b mid" x="277" y="122" style="animation-delay:-0.8s">2</text>
   <text class="num a mid" x="107" y="288" style="animation-delay:0.0s">1</text>
   <text class="num b mid" x="277" y="122" style="animation-delay:0.0s">1</text>
-  <text class="strong" x="392" y="100">cells busy</text>
+  <text x="392" y="100">cells busy</text>
   <rect class="bar" x="392" y="225" width="22" height="11" rx="2" style="animation-delay:-8.56s"/><text class="num mid now" x="403" y="218" style="animation-delay:-8.56s">1</text>
   <text class="num mid soft" x="403" y="256">1</text>
   <rect class="bar" x="426" y="203" width="22" height="33" rx="2" style="animation-delay:-7.76s"/><text class="num mid now" x="437" y="196" style="animation-delay:-7.76s">3</text>
@@ -92,5 +94,5 @@
   <text class="num mid soft" x="607" y="256">7</text>
   <line x1="388" x2="622" y1="236" y2="236" stroke="#ccc"/>
   <text class="soft" x="392" y="280">cycle</text>
-  <text class="soft mid" x="192" y="322">each cell adds up a × b</text>
+  <text class="soft mid" x="192" y="322">each cell adds up <tspan class="var">a</tspan><tspan class="num"> × </tspan><tspan class="var">b</tspan></text>
 </svg>
