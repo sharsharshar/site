@@ -34,9 +34,14 @@ LISTING = re.compile(r"(<!-- posts\b.*?-->\n).*?(<!-- /posts -->)", re.S)  # whe
 
 def pandoc(*args):
     try:
-        done = subprocess.run(["pandoc", *map(str, args)], stdout=subprocess.PIPE, encoding="utf-8")
+        done = subprocess.run(["pandoc", *map(str, args)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding="utf-8")
     except FileNotFoundError:
         sys.exit("pandoc is not installed: https://pandoc.org/installing.html")
+    for line in done.stderr.splitlines():
+        # pandoc cannot see a footnote used inside an algorithm, and calls it unused
+        unused = re.search(r"Note with key '(.+)' defined at (.+) line \d+ .*not used", line)
+        if not (unused and re.search(rf"\[\^{re.escape(unused[1])}\](?!:)", pathlib.Path(unused[2]).read_text("utf-8"))):
+            print(line, file=sys.stderr)
     if done.returncode:
         sys.exit(done.returncode)  # pandoc has already said what is wrong
     return done.stdout

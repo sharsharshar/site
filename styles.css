@@ -88,6 +88,20 @@ table { width: 100%; margin: 2rem 0; border-collapse: collapse; border-top: 1px 
 th { border-bottom: 1px solid; }
 th, td { padding: 0.35rem 0.75rem; text-align: left; vertical-align: top; }
 
+/* pseudocode, ruled like a table. The numbers have a column of their own, and
+   a step that wraps lines up under itself. */
+.algorithm { text-align: left; }
+.algorithm figcaption { margin: 0 0 0.5rem; }
+.algorithm > div { padding: 0.6rem 0; border-top: 1px solid; border-bottom: 1px solid; }
+.algorithm p { margin: 0 0 0.6rem; }
+.algorithm ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.algorithm li { --in: calc(2.25rem + var(--depth) * 1.5rem); padding-left: var(--in); }
+.algorithm li::before { counter-increment: step; content: counter(step); display: inline-block; width: 1.25rem; margin: 0 calc(var(--in) - 1.25rem) 0 calc(-1 * var(--in)); text-align: right; font-size: 0.8rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.algorithm .gap { margin-top: 0.6rem; }
+.algorithm .katex { font-size: 1.05em; }
+.algorithm .comment { margin-left: 0.75rem; font-style: italic; color: var(--muted); }
+.algorithm .sidenote { font-style: normal; }
+
 code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
 pre { overflow-x: auto; padding: 0.8rem 1rem; background: #f6f6f6; line-height: 1.45; }
 blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--soft); }

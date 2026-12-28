@@ -69,11 +69,13 @@ with `:` under the table is its caption, and @tbl:labels lists the labels.
 |:----------------------------------|:--------------------|:------------------------|
 | `@fig:pipeline`                   | a figure            | @fig:pipeline           |
 | `@tbl:labels`                     | a table             | @tbl:labels             |
+| `@alg:floorplan`                  | an algorithm        | @alg:floorplan          |
 | `@eq:mle`                         | an equation         | @eq:mle                 |
 | `@sec:math`                       | a section           | @sec:math               |
 
 : Cross-references. A label is attached with `{#fig:name}` after an image,
-`{#tbl:name}` at the end of a table caption, or `{#eq:name}` after an equation. {#tbl:labels}
+`{#tbl:name}` or `{#alg:name}` at the end of a table's or an algorithm's
+caption, or `{#eq:name}` after an equation. {#tbl:labels}
 
 ## Math
 
@@ -101,6 +103,36 @@ module mux2 (input a0, a1, s, output x);
   assign x = s ? a1 : a0;
 endmodule
 ```
+
+## Algorithms
+
+A fenced block marked `algorithm` is pseudocode, as in @alg:floorplan. Each
+line is a numbered step, indenting a line nests it, and a blank line leaves a
+gap. A line is ordinary markdown, so it can hold math; words like `if` and
+`while` at the start of one turn bold. `//` starts a short comment, which stays
+on the line, and a footnote on a line becomes a sidenote beside it. The caption
+goes underneath, written like a table's.
+
+```algorithm
+input: $B$, a set of $n$ modules $(h_i, w_i, r_i, p_i)$
+output: $B$, with every position $p_i$ filled in
+
+$A \gets$ total area of the modules
+$X, Y \gets \operatorname{round}(\sqrt{A})$  // start from a square
+while $XY < A$
+    if $X < Y$ then $X \gets X + 1$
+    else $Y \gets Y + 1$
+$h \gets$ SelectSeed$(X, Y)$[^seed]
+
+while some module is unplaced
+    *full* $\gets$ SortingProcess$(h, X, Y)$
+    if *full* then $h \gets$ FullProcess$()$
+    else $h \gets$ ExtensionProcess$()$  // no room left, so grow the frame
+```
+: the main loop {#alg:floorplan}
+
+[^seed]: A real sidenote, on a line of the algorithm. It is written like any
+    other footnote and numbered along with them.
 
 ## Citations
 
