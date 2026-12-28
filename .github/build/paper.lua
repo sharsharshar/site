@@ -69,6 +69,21 @@ local symbols = { -- what is typed, what it becomes, longest first
 local brackets = { ["("] = "(", [")"] = ")", ["["] = "[", ["]"] = "]", ["{"] = "\\{", ["}"] = "\\}", ["|"] = "|", [","] = "," }
 local weak = { ["+"] = true, ["-"] = true, ["/"] = true, [".."] = true, ["..."] = true } -- also punctuation, so math only beside math
 
+-- The subscripts and superscripts at a place in a line: as typed, and in TeX.
+local function scripts(line, at)
+  local src, tex = "", ""
+  while true do
+    local mark, body = line:match("^([_^])(%b{})", at + #src)
+    if not mark then mark, body = line:match("^([_^])(\\%a+)", at + #src) end
+    if not mark then mark, body = line:match("^([_^])(%w+)", at + #src) end
+    if not mark then return src, tex end
+    src = src .. mark .. body
+    if body:match("^%a%a%a+$") or body == "in" then body = "{\\mathrm{" .. body .. "}}" -- x_max, x_in
+    elseif body:sub(1, 1) ~= "{" then body = "{" .. body .. "}" end
+    tex = tex .. mark .. body
+  end
+end
+
 -- Splits a line into tokens. One with `tex` can be part of a formula.
 local function tokens(line)
   local out, at = pandoc.List(), 1
@@ -95,7 +110,8 @@ local function tokens(line)
         if not more then break end
         s = s .. more
       end
-      add(s, "command", s)
+      local src, tex = scripts(line, at + #s)
+      add(s .. src, "command", s .. tex)
       goto next
     end
     s = take("\\.")
@@ -116,15 +132,8 @@ local function tokens(line)
       add(s, "word")
       goto next
     elseif s and #s == 1 then
-      local src, tex = s, s
-      while true do -- subscripts and superscripts
-        local mark, sub = line:match("^([_^])(%b{})", at + #src)
-        if not mark then mark, sub = line:match("^([_^])(%w+)", at + #src) end
-        if not mark then break end
-        src = src .. mark .. sub
-        if sub:match("^%a%a%a+$") then sub = "{\\mathrm{" .. sub .. "}}" elseif sub:sub(1, 1) ~= "{" then sub = "{" .. sub .. "}" end
-        tex = tex .. mark .. sub
-      end
+      local src, tex = scripts(line, at + 1)
+      src, tex = s .. src, s .. tex
       local prime = line:match("^'+", at + #src)
       if prime and not line:match("^%a", at + #src + #prime) then src, tex = src .. prime, tex .. prime end
       add(src, "letter", tex)
@@ -140,8 +149,8 @@ local function tokens(line)
       add(s, "word")
       goto next
     end
-    s = take("%^%b{}") or take("%^%w+") -- (X + 1)^2
-    if s then add(s, "command", s:sub(2, 2) == "{" and s or "^{" .. s:sub(2) .. "}") goto next end
+    local src, tex = scripts(line, at) -- (X + 1)^2
+    if src ~= "" and (before:match("[%)%]}|]")) then add(src, "command", tex) goto next end
     for _, symbol in ipairs(symbols) do
       if line:sub(at, at + #symbol[1] - 1) == symbol[1] then
         add(symbol[1], "symbol", symbol[2])
@@ -245,7 +254,7 @@ local function read_line(line)
   text:remove(1)
   text:remove(1)
 
-  local out, comment, control = pandoc.List(), nil, false
+  local out, comment, control, bold = pandoc.List(), nil, false, 0
   for i, el in ipairs(text) do
     local word = el.t == "Str" and el.text or ""
     if not comment and word == "//" then
@@ -256,8 +265,9 @@ local function read_line(line)
       comment:insert(el)
     elseif i == 1 and (control or word:lower() == "input:" or word:lower() == "output:")
       or control and joins:includes(word)
-      or i == 3 and word == "if" and text[1].text == "else" then
+      or control and opens:includes(word) and bold == i - 2 then -- else if, then return
       out:insert(pandoc.Strong(el))
+      bold = i
     else
       out:insert(el)
     end
