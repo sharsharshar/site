@@ -8,8 +8,8 @@
     .busy { fill: #0000cc; opacity: 0; animation: busy 8.8s infinite; }
     .across { fill: #0000cc; opacity: 0; animation: across 8.8s infinite; }
     .down { fill: #1a1a1a; opacity: 0; animation: down 8.8s infinite; }
-    @keyframes done { 0%, 25.45% { opacity: 0; } 30%, 100% { opacity: 1; } }
-    @keyframes busy { 0%, 25.45% { opacity: 0.12; } 29.09%, 100% { opacity: 0; } }
+    @keyframes done { 0% { opacity: 1; } 2.27%, 25.45% { opacity: 0; } 30%, 100% { opacity: 1; } }
+    @keyframes busy { 0% { opacity: 0; } 2.27%, 25.45% { opacity: 0.12; } 29.09%, 100% { opacity: 0; } }
     @keyframes across { 0% { transform: translateX(-98px); opacity: 0; } 3%, 9.09% { transform: translateX(-98px); opacity: 0; } 12.09%, 18.18% { transform: translateX(-80px); opacity: 1; } 21.18%, 27.27% { transform: translateX(-62px); opacity: 1; } 30.27%, 36.36% { transform: translateX(-44px); opacity: 1; } 39.36%, 45.45% { transform: translateX(0px); opacity: 1; } 48.45%, 54.55% { transform: translateX(52px); opacity: 1; } 57.55%, 63.64% { transform: translateX(104px); opacity: 1; } 66.64%, 72.73% { transform: translateX(156px); opacity: 0; } 100% { transform: translateX(156px); opacity: 0; } }
     @keyframes down { 0% { transform: translateY(-98px); opacity: 0; } 3%, 9.09% { transform: translateY(-98px); opacity: 0; } 12.09%, 18.18% { transform: translateY(-80px); opacity: 1; } 21.18%, 27.27% { transform: translateY(-62px); opacity: 1; } 30.27%, 36.36% { transform: translateY(-44px); opacity: 1; } 39.36%, 45.45% { transform: translateY(0px); opacity: 1; } 48.45%, 54.55% { transform: translateY(52px); opacity: 1; } 57.55%, 63.64% { transform: translateY(104px); opacity: 1; } 66.64%, 72.73% { transform: translateY(156px); opacity: 0; } 100% { transform: translateY(156px); opacity: 0; } }
   </style>

@@ -1,95 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290">
   <!-- The greatest common divisor of 7416 and 42 two ways, one step at a time. -->
   <style>
-    @font-face { font-family: figure-math; font-style: normal; src: url(data:font/woff2;base64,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); }
+    @font-face { font-family: figure-math; font-style: normal; src: url(data:font/woff2;base64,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); }
     text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
     .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .sub { font-family: figure-math, serif; font-size: 12.5px; }
     .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
     .bad { fill: #c8452f; }
-    .k0 { animation: k0 11.6s step-end infinite; } @keyframes k0 { 0% { opacity: 1; } }
-    .k1 { animation: k1 11.6s step-end infinite; } @keyframes k1 { 0% { opacity: 0; } 6.03% { opacity: 1; } }
-    .k2 { animation: k2 11.6s step-end infinite; } @keyframes k2 { 0% { opacity: 0; } 12.07% { opacity: 1; } }
-    .k3 { animation: k3 11.6s step-end infinite; } @keyframes k3 { 0% { opacity: 0; } 18.1% { opacity: 1; } }
-    .k4 { animation: k4 11.6s step-end infinite; } @keyframes k4 { 0% { opacity: 0; } 24.14% { opacity: 1; } }
-    .k5 { animation: k5 11.6s step-end infinite; } @keyframes k5 { 0% { opacity: 0; } 30.17% { opacity: 1; } }
-    .k6 { animation: k6 11.6s step-end infinite; } @keyframes k6 { 0% { opacity: 0; } 68.97% { opacity: 1; } }
-    .k7 { animation: k7 11.6s step-end infinite; } @keyframes k7 { 0% { opacity: 0; } 72.41% { opacity: 1; } }
-    .k8 { animation: k8 11.6s step-end infinite; } @keyframes k8 { 0% { opacity: 1; } 6.03% { opacity: 0; } }
-    .k9 { animation: k9 11.6s step-end infinite; } @keyframes k9 { 0% { opacity: 0; } 6.03% { opacity: 1; } 12.07% { opacity: 0; } }
-    .k10 { animation: k10 11.6s step-end infinite; } @keyframes k10 { 0% { opacity: 0; } 12.07% { opacity: 1; } 18.1% { opacity: 0; } }
-    .k11 { animation: k11 11.6s step-end infinite; } @keyframes k11 { 0% { opacity: 0; } 18.1% { opacity: 1; } 24.14% { opacity: 0; } }
-    .k12 { animation: k12 11.6s step-end infinite; } @keyframes k12 { 0% { opacity: 0; } 24.14% { opacity: 1; } 32.16% { opacity: 0; } }
-    .k13 { animation: k13 11.6s step-end infinite; } @keyframes k13 { 0% { opacity: 0; } 32.16% { opacity: 1; } 34.05% { opacity: 0; } }
-    .k14 { animation: k14 11.6s step-end infinite; } @keyframes k14 { 0% { opacity: 0; } 34.05% { opacity: 1; } 35.95% { opacity: 0; } }
-    .k15 { animation: k15 11.6s step-end infinite; } @keyframes k15 { 0% { opacity: 0; } 35.95% { opacity: 1; } 37.93% { opacity: 0; } }
-    .k16 { animation: k16 11.6s step-end infinite; } @keyframes k16 { 0% { opacity: 0; } 37.93% { opacity: 1; } 39.83% { opacity: 0; } }
-    .k17 { animation: k17 11.6s step-end infinite; } @keyframes k17 { 0% { opacity: 0; } 39.83% { opacity: 1; } 41.81% { opacity: 0; } }
-    .k18 { animation: k18 11.6s step-end infinite; } @keyframes k18 { 0% { opacity: 0; } 41.81% { opacity: 1; } 43.79% { opacity: 0; } }
-    .k19 { animation: k19 11.6s step-end infinite; } @keyframes k19 { 0% { opacity: 0; } 43.79% { opacity: 1; } 45.69% { opacity: 0; } }
-    .k20 { animation: k20 11.6s step-end infinite; } @keyframes k20 { 0% { opacity: 0; } 45.69% { opacity: 1; } 47.67% { opacity: 0; } }
-    .k21 { animation: k21 11.6s step-end infinite; } @keyframes k21 { 0% { opacity: 0; } 47.67% { opacity: 1; } 49.57% { opacity: 0; } }
-    .k22 { animation: k22 11.6s step-end infinite; } @keyframes k22 { 0% { opacity: 0; } 49.57% { opacity: 1; } 51.47% { opacity: 0; } }
-    .k23 { animation: k23 11.6s step-end infinite; } @keyframes k23 { 0% { opacity: 0; } 51.47% { opacity: 1; } 53.45% { opacity: 0; } }
-    .k24 { animation: k24 11.6s step-end infinite; } @keyframes k24 { 0% { opacity: 0; } 53.45% { opacity: 1; } 55.34% { opacity: 0; } }
-    .k25 { animation: k25 11.6s step-end infinite; } @keyframes k25 { 0% { opacity: 0; } 55.34% { opacity: 1; } 57.33% { opacity: 0; } }
-    .k26 { animation: k26 11.6s step-end infinite; } @keyframes k26 { 0% { opacity: 0; } 57.33% { opacity: 1; } 59.31% { opacity: 0; } }
-    .k27 { animation: k27 11.6s step-end infinite; } @keyframes k27 { 0% { opacity: 0; } 59.31% { opacity: 1; } 61.21% { opacity: 0; } }
-    .k28 { animation: k28 11.6s step-end infinite; } @keyframes k28 { 0% { opacity: 0; } 61.21% { opacity: 1; } 63.19% { opacity: 0; } }
-    .k29 { animation: k29 11.6s step-end infinite; } @keyframes k29 { 0% { opacity: 0; } 63.19% { opacity: 1; } 65.09% { opacity: 0; } }
-    .k30 { animation: k30 11.6s step-end infinite; } @keyframes k30 { 0% { opacity: 0; } 65.09% { opacity: 1; } 67.07% { opacity: 0; } }
-    .k31 { animation: k31 11.6s step-end infinite; } @keyframes k31 { 0% { opacity: 0; } 67.07% { opacity: 1; } 68.97% { opacity: 0; } }
-    .k32 { animation: k32 11.6s step-end infinite; } @keyframes k32 { 0% { width: 1.54px; } 6.03% { width: 3.09px; } 12.07% { width: 4.63px; } 18.1% { width: 6.18px; } 24.14% { width: 7.72px; } 32.16% { width: 21.62px; } 34.05% { width: 35.52px; } 35.95% { width: 47.88px; } 37.93% { width: 61.78px; } 39.83% { width: 75.68px; } 41.81% { width: 88.03px; } 43.79% { width: 101.93px; } 45.69% { width: 115.83px; } 47.67% { width: 129.73px; } 49.57% { width: 143.63px; } 51.47% { width: 155.99px; } 53.45% { width: 169.89px; } 55.34% { width: 183.79px; } 57.33% { width: 196.14px; } 59.31% { width: 210.04px; } 61.21% { width: 223.94px; } 63.19% { width: 237.84px; } 65.09% { width: 251.74px; } 67.07% { width: 264.1px; } 68.97% { width: 278px; } 100% { width: 278px; } }
-    .k33 { animation: k33 11.6s step-end infinite; } @keyframes k33 { 0% { opacity: 0; } 27.59% { opacity: 1; } }
-    .k34 { animation: k34 11.6s step-end infinite; } @keyframes k34 { 0% { width: 1.54px; } 6.03% { width: 3.09px; } 12.07% { width: 4.63px; } 18.1% { width: 6.18px; } 100% { width: 6.18px; } }
+    .k0 { animation: k0 11.6s linear infinite; } @keyframes k0 { 0% { opacity: 0; } 2.16% { opacity: 1; } 95.69% { opacity: 1; } 100% { opacity: 0; } }
+    .k1 { animation: k1 11.6s step-end infinite; } @keyframes k1 { 0% { opacity: 1; } }
+    .k2 { animation: k2 11.6s ease-out infinite; } @keyframes k2 { 0% { opacity: 0; } 6.03% { opacity: 0; } 8.62% { opacity: 1; } 100% { opacity: 1; } }
+    .k3 { animation: k3 11.6s ease-out infinite; } @keyframes k3 { 0% { opacity: 0; } 12.07% { opacity: 0; } 14.66% { opacity: 1; } 100% { opacity: 1; } }
+    .k4 { animation: k4 11.6s ease-out infinite; } @keyframes k4 { 0% { opacity: 0; } 18.1% { opacity: 0; } 20.69% { opacity: 1; } 100% { opacity: 1; } }
+    .k5 { animation: k5 11.6s ease-out infinite; } @keyframes k5 { 0% { opacity: 0; } 24.14% { opacity: 0; } 26.72% { opacity: 1; } 100% { opacity: 1; } }
+    .k6 { animation: k6 11.6s ease-out infinite; } @keyframes k6 { 0% { opacity: 0; } 30.17% { opacity: 0; } 32.76% { opacity: 1; } 100% { opacity: 1; } }
+    .k7 { animation: k7 11.6s ease-out infinite; } @keyframes k7 { 0% { opacity: 0; } 68.97% { opacity: 0; } 71.55% { opacity: 1; } 100% { opacity: 1; } }
+    .k8 { animation: k8 11.6s ease-out infinite; } @keyframes k8 { 0% { opacity: 0; } 72.41% { opacity: 0; } 75% { opacity: 1; } 100% { opacity: 1; } }
+    .k9 { animation: k9 11.6s step-end infinite; } @keyframes k9 { 0% { opacity: 1; } 6.03% { opacity: 0; } }
+    .k10 { animation: k10 11.6s step-end infinite; } @keyframes k10 { 0% { opacity: 0; } 6.03% { opacity: 1; } 12.07% { opacity: 0; } }
+    .k11 { animation: k11 11.6s step-end infinite; } @keyframes k11 { 0% { opacity: 0; } 12.07% { opacity: 1; } 18.1% { opacity: 0; } }
+    .k12 { animation: k12 11.6s step-end infinite; } @keyframes k12 { 0% { opacity: 0; } 18.1% { opacity: 1; } 24.14% { opacity: 0; } }
+    .k13 { animation: k13 11.6s step-end infinite; } @keyframes k13 { 0% { opacity: 0; } 24.14% { opacity: 1; } 30.17% { opacity: 0; } }
+    .k14 { animation: k14 11.6s step-end infinite; } @keyframes k14 { 0% { opacity: 0; } 30.17% { opacity: 1; } }
+    .k15 { animation: k15 11.6s linear infinite; } @keyframes k15 { 0% { transform: none; } 30.17% { transform: none; animation-timing-function: steps(135); } 68.97% { transform: translateY(-3240px); } 100% { transform: translateY(-3240px); } }
+    .k16 { animation: k16 11.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; } @keyframes k16 { 0% { width: 1.54px; } 6.03% { width: 1.54px; } 8.62% { width: 3.09px; } 12.07% { width: 3.09px; } 14.66% { width: 4.63px; } 18.1% { width: 4.63px; } 20.69% { width: 6.18px; } 24.14% { width: 6.18px; } 26.72% { width: 7.72px; } 30.17% { width: 7.72px; } 68.97% { width: 278px; } 100% { width: 278px; } }
+    .k17 { animation: k17 11.6s ease-out infinite; } @keyframes k17 { 0% { opacity: 0; } 27.59% { opacity: 0; } 30.17% { opacity: 1; } 100% { opacity: 1; } }
+    .k18 { animation: k18 11.6s step-end infinite; } @keyframes k18 { 0% { opacity: 0; } 18.1% { opacity: 1; } }
+    .k19 { animation: k19 11.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; } @keyframes k19 { 0% { width: 1.54px; } 6.03% { width: 1.54px; } 8.62% { width: 3.09px; } 12.07% { width: 3.09px; } 14.66% { width: 4.63px; } 18.1% { width: 4.63px; } 20.69% { width: 6.18px; } 100% { width: 6.18px; } }
   </style>
   <rect x="0.5" y="0.5" width="309" height="289" rx="6" fill="none" stroke="#ccc"/>
   <text x="16" y="28">subtract the smaller</text>
-  <text x="16" y="62" class="k0"><tspan class="num">7416</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7374</tspan></text>
-  <text x="16" y="87" class="k1"><tspan class="num">7374</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7332</tspan></text>
-  <text x="16" y="112" class="k2"><tspan class="num">7332</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7290</tspan></text>
-  <text x="16" y="137" class="k3"><tspan class="num">7290</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7248</tspan></text>
-  <text x="16" y="162" class="k4"><tspan class="num">7248</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7206</tspan></text>
-  <text x="16" y="187" class="soft k5">… 174 steps later …</text>
-  <text x="16" y="212" class="k6"><tspan class="num">12</tspan><tspan class="num"> − </tspan><tspan class="num">6</tspan><tspan class="num"> = </tspan><tspan class="num">6</tspan></text>
-  <text x="16" y="237" class="hot k7">the answer is <tspan class="num">6</tspan></text>
-  <text x="294" y="28" class="soft end k8">1 step</text>
-  <text x="294" y="28" class="soft end k9">2 steps</text>
-  <text x="294" y="28" class="soft end k10">3 steps</text>
-  <text x="294" y="28" class="soft end k11">4 steps</text>
-  <text x="294" y="28" class="soft end k12">5 steps</text>
-  <text x="294" y="28" class="soft end k13">14 steps</text>
-  <text x="294" y="28" class="soft end k14">23 steps</text>
-  <text x="294" y="28" class="soft end k15">31 steps</text>
-  <text x="294" y="28" class="soft end k16">40 steps</text>
-  <text x="294" y="28" class="soft end k17">49 steps</text>
-  <text x="294" y="28" class="soft end k18">57 steps</text>
-  <text x="294" y="28" class="soft end k19">66 steps</text>
-  <text x="294" y="28" class="soft end k20">75 steps</text>
-  <text x="294" y="28" class="soft end k21">84 steps</text>
-  <text x="294" y="28" class="soft end k22">93 steps</text>
-  <text x="294" y="28" class="soft end k23">101 steps</text>
-  <text x="294" y="28" class="soft end k24">110 steps</text>
-  <text x="294" y="28" class="soft end k25">119 steps</text>
-  <text x="294" y="28" class="soft end k26">127 steps</text>
-  <text x="294" y="28" class="soft end k27">136 steps</text>
-  <text x="294" y="28" class="soft end k28">145 steps</text>
-  <text x="294" y="28" class="soft end k29">154 steps</text>
-  <text x="294" y="28" class="soft end k30">163 steps</text>
-  <text x="294" y="28" class="soft end k31">171 steps</text>
-  <text x="294" y="28" class="soft end k6">180 steps</text>
   <rect x="16" y="264" width="278" height="8" rx="4" fill="#e2e2e2"/>
-  <rect x="16" y="264" width="278" height="8" rx="4" fill="#2f45d8" class="k32"/>
+  <g class="k0">
+  <text x="16" y="62" class="k1"><tspan class="num">7416</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7374</tspan></text>
+  <text x="16" y="87" class="k2"><tspan class="num">7374</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7332</tspan></text>
+  <text x="16" y="112" class="k3"><tspan class="num">7332</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7290</tspan></text>
+  <text x="16" y="137" class="k4"><tspan class="num">7290</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7248</tspan></text>
+  <text x="16" y="162" class="k5"><tspan class="num">7248</tspan><tspan class="num"> − </tspan><tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">7206</tspan></text>
+  <text x="16" y="187" class="soft k6">… 174 steps later …</text>
+  <text x="16" y="212" class="k7"><tspan class="num">12</tspan><tspan class="num"> − </tspan><tspan class="num">6</tspan><tspan class="num"> = </tspan><tspan class="num">6</tspan></text>
+  <text x="16" y="237" class="hot k8">the answer is <tspan class="num">6</tspan></text>
+  <text x="294" y="28" class="soft end k9">1 step</text>
+  <text x="294" y="28" class="soft end k10">2 steps</text>
+  <text x="294" y="28" class="soft end k11">3 steps</text>
+  <text x="294" y="28" class="soft end k12">4 steps</text>
+  <text x="294" y="28" class="soft end k13">5 steps</text>
+  <g class="k14">
+  <clipPath id="c18"><rect x="214" y="11" width="80" height="24"/></clipPath><g clip-path="url(#c18)"><text class="end soft k15"><tspan x="294" y="28">5 steps</tspan><tspan x="294" y="52">5 steps</tspan><tspan x="294" y="76">5 steps</tspan><tspan x="294" y="100">5 steps</tspan><tspan x="294" y="124">5 steps</tspan><tspan x="294" y="148">6 steps</tspan><tspan x="294" y="172">6 steps</tspan><tspan x="294" y="196">6 steps</tspan><tspan x="294" y="220">6 steps</tspan><tspan x="294" y="244">7 steps</tspan><tspan x="294" y="268">7 steps</tspan><tspan x="294" y="292">7 steps</tspan><tspan x="294" y="316">8 steps</tspan><tspan x="294" y="340">8 steps</tspan><tspan x="294" y="364">9 steps</tspan><tspan x="294" y="388">10 steps</tspan><tspan x="294" y="412">10 steps</tspan><tspan x="294" y="436">11 steps</tspan><tspan x="294" y="460">12 steps</tspan><tspan x="294" y="484">12 steps</tspan><tspan x="294" y="508">13 steps</tspan><tspan x="294" y="532">14 steps</tspan><tspan x="294" y="556">15 steps</tspan><tspan x="294" y="580">16 steps</tspan><tspan x="294" y="604">17 steps</tspan><tspan x="294" y="628">18 steps</tspan><tspan x="294" y="652">19 steps</tspan><tspan x="294" y="676">20 steps</tspan><tspan x="294" y="700">21 steps</tspan><tspan x="294" y="724">22 steps</tspan><tspan x="294" y="748">24 steps</tspan><tspan x="294" y="772">25 steps</tspan><tspan x="294" y="796">26 steps</tspan><tspan x="294" y="820">28 steps</tspan><tspan x="294" y="844">29 steps</tspan><tspan x="294" y="868">30 steps</tspan><tspan x="294" y="892">32 steps</tspan><tspan x="294" y="916">33 steps</tspan><tspan x="294" y="940">35 steps</tspan><tspan x="294" y="964">37 steps</tspan><tspan x="294" y="988">38 steps</tspan><tspan x="294" y="1012">40 steps</tspan><tspan x="294" y="1036">41 steps</tspan><tspan x="294" y="1060">43 steps</tspan><tspan x="294" y="1084">45 steps</tspan><tspan x="294" y="1108">47 steps</tspan><tspan x="294" y="1132">49 steps</tspan><tspan x="294" y="1156">50 steps</tspan><tspan x="294" y="1180">52 steps</tspan><tspan x="294" y="1204">54 steps</tspan><tspan x="294" y="1228">56 steps</tspan><tspan x="294" y="1252">58 steps</tspan><tspan x="294" y="1276">60 steps</tspan><tspan x="294" y="1300">62 steps</tspan><tspan x="294" y="1324">64 steps</tspan><tspan x="294" y="1348">66 steps</tspan><tspan x="294" y="1372">68 steps</tspan><tspan x="294" y="1396">70 steps</tspan><tspan x="294" y="1420">72 steps</tspan><tspan x="294" y="1444">74 steps</tspan><tspan x="294" y="1468">76 steps</tspan><tspan x="294" y="1492">79 steps</tspan><tspan x="294" y="1516">81 steps</tspan><tspan x="294" y="1540">83 steps</tspan><tspan x="294" y="1564">85 steps</tspan><tspan x="294" y="1588">87 steps</tspan><tspan x="294" y="1612">89 steps</tspan><tspan x="294" y="1636">91 steps</tspan><tspan x="294" y="1660">94 steps</tspan><tspan x="294" y="1684">96 steps</tspan><tspan x="294" y="1708">98 steps</tspan><tspan x="294" y="1732">100 steps</tspan><tspan x="294" y="1756">102 steps</tspan><tspan x="294" y="1780">104 steps</tspan><tspan x="294" y="1804">106 steps</tspan><tspan x="294" y="1828">109 steps</tspan><tspan x="294" y="1852">111 steps</tspan><tspan x="294" y="1876">113 steps</tspan><tspan x="294" y="1900">115 steps</tspan><tspan x="294" y="1924">117 steps</tspan><tspan x="294" y="1948">119 steps</tspan><tspan x="294" y="1972">121 steps</tspan><tspan x="294" y="1996">123 steps</tspan><tspan x="294" y="2020">125 steps</tspan><tspan x="294" y="2044">127 steps</tspan><tspan x="294" y="2068">129 steps</tspan><tspan x="294" y="2092">131 steps</tspan><tspan x="294" y="2116">133 steps</tspan><tspan x="294" y="2140">135 steps</tspan><tspan x="294" y="2164">136 steps</tspan><tspan x="294" y="2188">138 steps</tspan><tspan x="294" y="2212">140 steps</tspan><tspan x="294" y="2236">142 steps</tspan><tspan x="294" y="2260">144 steps</tspan><tspan x="294" y="2284">145 steps</tspan><tspan x="294" y="2308">147 steps</tspan><tspan x="294" y="2332">148 steps</tspan><tspan x="294" y="2356">150 steps</tspan><tspan x="294" y="2380">152 steps</tspan><tspan x="294" y="2404">153 steps</tspan><tspan x="294" y="2428">155 steps</tspan><tspan x="294" y="2452">156 steps</tspan><tspan x="294" y="2476">157 steps</tspan><tspan x="294" y="2500">159 steps</tspan><tspan x="294" y="2524">160 steps</tspan><tspan x="294" y="2548">161 steps</tspan><tspan x="294" y="2572">163 steps</tspan><tspan x="294" y="2596">164 steps</tspan><tspan x="294" y="2620">165 steps</tspan><tspan x="294" y="2644">166 steps</tspan><tspan x="294" y="2668">167 steps</tspan><tspan x="294" y="2692">168 steps</tspan><tspan x="294" y="2716">169 steps</tspan><tspan x="294" y="2740">170 steps</tspan><tspan x="294" y="2764">171 steps</tspan><tspan x="294" y="2788">172 steps</tspan><tspan x="294" y="2812">173 steps</tspan><tspan x="294" y="2836">173 steps</tspan><tspan x="294" y="2860">174 steps</tspan><tspan x="294" y="2884">175 steps</tspan><tspan x="294" y="2908">175 steps</tspan><tspan x="294" y="2932">176 steps</tspan><tspan x="294" y="2956">177 steps</tspan><tspan x="294" y="2980">177 steps</tspan><tspan x="294" y="3004">178 steps</tspan><tspan x="294" y="3028">178 steps</tspan><tspan x="294" y="3052">178 steps</tspan><tspan x="294" y="3076">179 steps</tspan><tspan x="294" y="3100">179 steps</tspan><tspan x="294" y="3124">179 steps</tspan><tspan x="294" y="3148">179 steps</tspan><tspan x="294" y="3172">180 steps</tspan><tspan x="294" y="3196">180 steps</tspan><tspan x="294" y="3220">180 steps</tspan><tspan x="294" y="3244">180 steps</tspan><tspan x="294" y="3268">180 steps</tspan></text></g>
+  </g>
+  <rect x="16" y="264" width="278" height="8" rx="4" fill="#2f45d8" class="k16"/>
+  </g>
   <rect x="330.5" y="0.5" width="309" height="289" rx="6" fill="none" stroke="#ccc"/>
   <text x="346" y="28">take the remainder</text>
-  <text x="346" y="62" class="k0"><tspan class="num">7416</tspan> mod <tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">24</tspan></text>
-  <text x="346" y="87" class="k1"><tspan class="num">42</tspan> mod <tspan class="num">24</tspan><tspan class="num"> = </tspan><tspan class="num">18</tspan></text>
-  <text x="346" y="112" class="k2"><tspan class="num">24</tspan> mod <tspan class="num">18</tspan><tspan class="num"> = </tspan><tspan class="num">6</tspan></text>
-  <text x="346" y="137" class="k3"><tspan class="num">18</tspan> mod <tspan class="num">6</tspan><tspan class="num"> = </tspan><tspan class="num">0</tspan></text>
-  <text x="346" y="162" class="hot k33">the answer is <tspan class="num">6</tspan></text>
-  <text x="624" y="28" class="soft end k8">1 step</text>
-  <text x="624" y="28" class="soft end k9">2 steps</text>
-  <text x="624" y="28" class="soft end k10">3 steps</text>
-  <text x="624" y="28" class="soft end k3">4 steps</text>
   <rect x="346" y="264" width="278" height="8" rx="4" fill="#e2e2e2"/>
-  <rect x="346" y="264" width="6.18" height="8" rx="3.088888888888889" fill="#2f45d8" class="k34"/>
+  <g class="k0">
+  <text x="346" y="62" class="k1"><tspan class="num">7416</tspan> mod <tspan class="num">42</tspan><tspan class="num"> = </tspan><tspan class="num">24</tspan></text>
+  <text x="346" y="87" class="k2"><tspan class="num">42</tspan> mod <tspan class="num">24</tspan><tspan class="num"> = </tspan><tspan class="num">18</tspan></text>
+  <text x="346" y="112" class="k3"><tspan class="num">24</tspan> mod <tspan class="num">18</tspan><tspan class="num"> = </tspan><tspan class="num">6</tspan></text>
+  <text x="346" y="137" class="k4"><tspan class="num">18</tspan> mod <tspan class="num">6</tspan><tspan class="num"> = </tspan><tspan class="num">0</tspan></text>
+  <text x="346" y="162" class="hot k17">the answer is <tspan class="num">6</tspan></text>
+  <text x="624" y="28" class="soft end k9">1 step</text>
+  <text x="624" y="28" class="soft end k10">2 steps</text>
+  <text x="624" y="28" class="soft end k11">3 steps</text>
+  <text x="624" y="28" class="soft end k18">4 steps</text>
+  <rect x="346" y="264" width="6.18" height="8" rx="3.088888888888889" fill="#2f45d8" class="k19"/>
+  </g>
 </svg>

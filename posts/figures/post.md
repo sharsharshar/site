@@ -50,6 +50,10 @@ can carry its numbers, as in @fig:systolic.
 
 ![Two 3 by 3 matrices multiplied on a systolic array. Rows of the first come in from the left and columns of the second from above; each cell multiplies the pair it holds and adds the result to its total.](systolic.svg){#fig:systolic}
 
+Nothing should jump. Things that appear fade in over about a quarter of a second,
+things that move speed up and slow down, numbers count instead of skipping, and the
+end fades out before the loop starts again.
+
 One moving part is enough. In @fig:flipflop it is the line that sweeps across,
 and in @fig:stepsize the two sides take their steps together.
 

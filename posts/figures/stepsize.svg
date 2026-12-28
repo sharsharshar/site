@@ -3,17 +3,18 @@
   <style>
     text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
     .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .sub { font-family: figure-math, serif; font-size: 12.5px; }
     .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
     .step { animation: 8s infinite; }
-    @keyframes s0 { 0%, 4% { opacity: 0; } 6%, 100% { opacity: 1; } }
-    @keyframes s1 { 0%, 11% { opacity: 0; } 13%, 100% { opacity: 1; } }
-    @keyframes s2 { 0%, 18% { opacity: 0; } 20%, 100% { opacity: 1; } }
-    @keyframes s3 { 0%, 25% { opacity: 0; } 27%, 100% { opacity: 1; } }
-    @keyframes s4 { 0%, 32% { opacity: 0; } 34%, 100% { opacity: 1; } }
-    @keyframes s5 { 0%, 39% { opacity: 0; } 41%, 100% { opacity: 1; } }
-    @keyframes s6 { 0%, 46% { opacity: 0; } 48%, 100% { opacity: 1; } }
-    @keyframes s7 { 0%, 53% { opacity: 0; } 55%, 100% { opacity: 1; } }
-    @keyframes s8 { 0%, 60% { opacity: 0; } 62%, 100% { opacity: 1; } }
+    @keyframes s0 { 0%, 4% { opacity: 0; } 6.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s1 { 0%, 11% { opacity: 0; } 13.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s2 { 0%, 18% { opacity: 0; } 20.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s3 { 0%, 25% { opacity: 0; } 27.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s4 { 0%, 32% { opacity: 0; } 34.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s5 { 0%, 39% { opacity: 0; } 41.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s6 { 0%, 46% { opacity: 0; } 48.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s7 { 0%, 53% { opacity: 0; } 55.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes s8 { 0%, 60% { opacity: 0; } 62.5%, 95% { opacity: 1; } 100% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .step { animation: none; } }
   </style>
   <text x="0" y="16">small steps</text><text class="soft" x="0" y="36">settles at the bottom</text>

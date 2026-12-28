@@ -4,252 +4,258 @@
   <style>
     text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
     .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .sub { font-family: figure-math, serif; font-size: 12.5px; }
     .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
     .bad { fill: #c8452f; }
-    .k0 { animation: k0 13.8s step-end infinite; } @keyframes k0 { 0% { opacity: 0; } 5.8% { opacity: 1; } }
-    .k1 { animation: k1 13.8s step-end infinite; } @keyframes k1 { 0% { opacity: 0; } 12.68% { opacity: 1; } }
-    .k2 { animation: k2 13.8s step-end infinite; } @keyframes k2 { 0% { opacity: 0; } 19.57% { opacity: 1; } }
-    .k3 { animation: k3 13.8s step-end infinite; } @keyframes k3 { 0% { opacity: 0; } 26.45% { opacity: 1; } }
-    .k4 { animation: k4 13.8s step-end infinite; } @keyframes k4 { 0% { opacity: 0; } 33.33% { opacity: 1; } }
-    .k5 { animation: k5 13.8s step-end infinite; } @keyframes k5 { 0% { opacity: 0; } 40.22% { opacity: 1; } }
-    .k6 { animation: k6 13.8s step-end infinite; } @keyframes k6 { 0% { opacity: 0; } 47.1% { opacity: 1; } }
-    .k7 { animation: k7 13.8s step-end infinite; } @keyframes k7 { 0% { opacity: 0; } 53.99% { opacity: 1; } }
-    .k8 { animation: k8 13.8s step-end infinite; } @keyframes k8 { 0% { opacity: 0; } 60.87% { opacity: 1; } }
-    .k9 { animation: k9 13.8s step-end infinite; } @keyframes k9 { 0% { opacity: 0; } 67.75% { opacity: 1; } }
-    .k10 { animation: k10 13.8s step-end infinite; } @keyframes k10 { 0% { opacity: 1; } 33.33% { opacity: 0; } }
-    .k11 { animation: k11 13.8s step-end infinite; } @keyframes k11 { 0% { opacity: 0; } 33.33% { opacity: 1; fill: #2f45d8; } 40.22% { opacity: 1; fill: #1a1a1a; } }
-    .k12 { animation: k12 13.8s step-end infinite; } @keyframes k12 { 0% { opacity: 1; } 12.68% { opacity: 0; } }
-    .k13 { animation: k13 13.8s step-end infinite; } @keyframes k13 { 0% { opacity: 0; } 12.68% { opacity: 1; fill: #2f45d8; } 19.57% { opacity: 1; fill: #1a1a1a; } }
-    .k14 { animation: k14 13.8s step-end infinite; } @keyframes k14 { 0% { opacity: 1; } 40.22% { opacity: 0; } }
-    .k15 { animation: k15 13.8s step-end infinite; } @keyframes k15 { 0% { opacity: 0; } 40.22% { opacity: 1; fill: #2f45d8; } 47.1% { opacity: 1; fill: #1a1a1a; } }
-    .k16 { animation: k16 13.8s step-end infinite; } @keyframes k16 { 0% { opacity: 1; } 19.57% { opacity: 0; } }
-    .k17 { animation: k17 13.8s step-end infinite; } @keyframes k17 { 0% { opacity: 0; } 19.57% { opacity: 1; fill: #2f45d8; } 26.45% { opacity: 1; fill: #1a1a1a; } }
-    .k18 { animation: k18 13.8s step-end infinite; } @keyframes k18 { 0% { opacity: 1; } 5.8% { opacity: 0; } }
-    .k19 { animation: k19 13.8s step-end infinite; } @keyframes k19 { 0% { opacity: 0; } 5.8% { opacity: 1; fill: #2f45d8; } 12.68% { opacity: 1; fill: #1a1a1a; } }
-    .k20 { animation: k20 13.8s step-end infinite; } @keyframes k20 { 0% { opacity: 1; } 26.45% { opacity: 0; } }
-    .k21 { animation: k21 13.8s step-end infinite; } @keyframes k21 { 0% { opacity: 0; } 26.45% { opacity: 1; fill: #2f45d8; } 33.33% { opacity: 1; fill: #1a1a1a; } }
-    .k22 { animation: k22 13.8s step-end infinite; } @keyframes k22 { 0% { opacity: 1; } 47.1% { opacity: 0; } }
-    .k23 { animation: k23 13.8s step-end infinite; } @keyframes k23 { 0% { opacity: 0; } 47.1% { opacity: 1; fill: #2f45d8; } 53.99% { opacity: 1; fill: #1a1a1a; } }
-    .k24 { animation: k24 13.8s step-end infinite; } @keyframes k24 { 0% { opacity: 1; } 53.99% { opacity: 0; } }
-    .k25 { animation: k25 13.8s step-end infinite; } @keyframes k25 { 0% { opacity: 0; } 53.99% { opacity: 1; fill: #2f45d8; } 60.87% { opacity: 1; fill: #1a1a1a; } }
-    .k26 { animation: k26 13.8s step-end infinite; } @keyframes k26 { 0% { opacity: 1; } 60.87% { opacity: 0; } }
-    .k27 { animation: k27 13.8s step-end infinite; } @keyframes k27 { 0% { opacity: 0; } 60.87% { opacity: 1; fill: #2f45d8; } 67.75% { opacity: 1; fill: #1a1a1a; } }
-    .k28 { animation: k28 13.8s step-end infinite; } @keyframes k28 { 0% { opacity: 1; } 67.75% { opacity: 0; } }
-    .k29 { animation: k29 13.8s step-end infinite; } @keyframes k29 { 0% { opacity: 0; } 67.75% { opacity: 1; fill: #2f45d8; } 74.64% { opacity: 1; fill: #1a1a1a; } }
+    .k0 { animation: k0 13.8s linear infinite; } @keyframes k0 { 0% { opacity: 0; } 1.81% { opacity: 1; } 96.38% { opacity: 1; } 100% { opacity: 0; } }
+    .k1 { animation: k1 13.8s ease-out infinite; } @keyframes k1 { 0% { opacity: 0; } 5.8% { opacity: 0; } 7.97% { opacity: 1; } 100% { opacity: 1; } }
+    .k2 { animation: k2 13.8s ease-out infinite; } @keyframes k2 { 0% { opacity: 0; } 12.68% { opacity: 0; } 14.86% { opacity: 1; } 100% { opacity: 1; } }
+    .k3 { animation: k3 13.8s ease-out infinite; } @keyframes k3 { 0% { opacity: 0; } 19.57% { opacity: 0; } 21.74% { opacity: 1; } 100% { opacity: 1; } }
+    .k4 { animation: k4 13.8s ease-out infinite; } @keyframes k4 { 0% { opacity: 0; } 26.45% { opacity: 0; } 28.62% { opacity: 1; } 100% { opacity: 1; } }
+    .k5 { animation: k5 13.8s ease-out infinite; } @keyframes k5 { 0% { opacity: 0; } 33.33% { opacity: 0; } 35.51% { opacity: 1; } 100% { opacity: 1; } }
+    .k6 { animation: k6 13.8s ease-out infinite; } @keyframes k6 { 0% { opacity: 0; } 40.22% { opacity: 0; } 42.39% { opacity: 1; } 100% { opacity: 1; } }
+    .k7 { animation: k7 13.8s ease-out infinite; } @keyframes k7 { 0% { opacity: 0; } 47.1% { opacity: 0; } 49.28% { opacity: 1; } 100% { opacity: 1; } }
+    .k8 { animation: k8 13.8s ease-out infinite; } @keyframes k8 { 0% { opacity: 0; } 53.99% { opacity: 0; } 56.16% { opacity: 1; } 100% { opacity: 1; } }
+    .k9 { animation: k9 13.8s ease-out infinite; } @keyframes k9 { 0% { opacity: 0; } 60.87% { opacity: 0; } 63.04% { opacity: 1; } 100% { opacity: 1; } }
+    .k10 { animation: k10 13.8s ease-out infinite; } @keyframes k10 { 0% { opacity: 0; } 67.75% { opacity: 0; } 69.93% { opacity: 1; } 100% { opacity: 1; } }
+    .k11 { animation: k11 13.8s ease-out infinite; } @keyframes k11 { 0% { opacity: 1; } 33.33% { opacity: 1; } 35.14% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k12 { animation: k12 13.8s ease-out infinite; } @keyframes k12 { 0% { opacity: 1; } 12.68% { opacity: 1; } 14.49% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k13 { animation: k13 13.8s ease-out infinite; } @keyframes k13 { 0% { opacity: 1; } 40.22% { opacity: 1; } 42.03% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k14 { animation: k14 13.8s ease-out infinite; } @keyframes k14 { 0% { opacity: 1; } 19.57% { opacity: 1; } 21.38% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k15 { animation: k15 13.8s ease-out infinite; } @keyframes k15 { 0% { opacity: 1; } 5.8% { opacity: 1; } 7.61% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k16 { animation: k16 13.8s ease-out infinite; } @keyframes k16 { 0% { opacity: 1; } 26.45% { opacity: 1; } 28.26% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k17 { animation: k17 13.8s ease-out infinite; } @keyframes k17 { 0% { opacity: 1; } 47.1% { opacity: 1; } 48.91% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k18 { animation: k18 13.8s ease-out infinite; } @keyframes k18 { 0% { opacity: 1; } 53.99% { opacity: 1; } 55.8% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k19 { animation: k19 13.8s ease-out infinite; } @keyframes k19 { 0% { opacity: 1; } 60.87% { opacity: 1; } 62.68% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k20 { animation: k20 13.8s ease-out infinite; } @keyframes k20 { 0% { opacity: 1; } 67.75% { opacity: 1; } 69.57% { opacity: 0; } 96.38% { opacity: 0; } 100% { opacity: 1; } }
+    .k21 { animation: k21 13.8s ease-out infinite; } @keyframes k21 { 0% { opacity: 0; fill: #2f45d8; } 33.33% { opacity: 0; fill: #2f45d8; } 35.14% { opacity: 1; fill: #2f45d8; } 40.22% { opacity: 1; fill: #2f45d8; } 43.48% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k22 { animation: k22 13.8s ease-out infinite; } @keyframes k22 { 0% { opacity: 0; fill: #2f45d8; } 12.68% { opacity: 0; fill: #2f45d8; } 14.49% { opacity: 1; fill: #2f45d8; } 19.57% { opacity: 1; fill: #2f45d8; } 22.83% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k23 { animation: k23 13.8s ease-out infinite; } @keyframes k23 { 0% { opacity: 0; fill: #2f45d8; } 40.22% { opacity: 0; fill: #2f45d8; } 42.03% { opacity: 1; fill: #2f45d8; } 47.1% { opacity: 1; fill: #2f45d8; } 50.36% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k24 { animation: k24 13.8s ease-out infinite; } @keyframes k24 { 0% { opacity: 0; fill: #2f45d8; } 19.57% { opacity: 0; fill: #2f45d8; } 21.38% { opacity: 1; fill: #2f45d8; } 26.45% { opacity: 1; fill: #2f45d8; } 29.71% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k25 { animation: k25 13.8s ease-out infinite; } @keyframes k25 { 0% { opacity: 0; fill: #2f45d8; } 5.8% { opacity: 0; fill: #2f45d8; } 7.61% { opacity: 1; fill: #2f45d8; } 12.68% { opacity: 1; fill: #2f45d8; } 15.94% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k26 { animation: k26 13.8s ease-out infinite; } @keyframes k26 { 0% { opacity: 0; fill: #2f45d8; } 26.45% { opacity: 0; fill: #2f45d8; } 28.26% { opacity: 1; fill: #2f45d8; } 33.33% { opacity: 1; fill: #2f45d8; } 36.59% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k27 { animation: k27 13.8s ease-out infinite; } @keyframes k27 { 0% { opacity: 0; fill: #2f45d8; } 47.1% { opacity: 0; fill: #2f45d8; } 48.91% { opacity: 1; fill: #2f45d8; } 53.99% { opacity: 1; fill: #2f45d8; } 57.25% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k28 { animation: k28 13.8s ease-out infinite; } @keyframes k28 { 0% { opacity: 0; fill: #2f45d8; } 53.99% { opacity: 0; fill: #2f45d8; } 55.8% { opacity: 1; fill: #2f45d8; } 60.87% { opacity: 1; fill: #2f45d8; } 64.13% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k29 { animation: k29 13.8s ease-out infinite; } @keyframes k29 { 0% { opacity: 0; fill: #2f45d8; } 60.87% { opacity: 0; fill: #2f45d8; } 62.68% { opacity: 1; fill: #2f45d8; } 67.75% { opacity: 1; fill: #2f45d8; } 71.01% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
+    .k30 { animation: k30 13.8s ease-out infinite; } @keyframes k30 { 0% { opacity: 0; fill: #2f45d8; } 67.75% { opacity: 0; fill: #2f45d8; } 69.57% { opacity: 1; fill: #2f45d8; } 74.64% { opacity: 1; fill: #2f45d8; } 77.9% { opacity: 1; fill: #1a1a1a; } 100% { opacity: 1; fill: #1a1a1a; } }
   </style>
   <text x="0" y="16">the opening of the Gettysburg Address, commonest words first</text>
-  <circle cx="499" cy="11" r="4" fill="#e2e2e2"/><circle cx="499" cy="11" r="4" fill="#2f45d8" class="k0"/>
-  <circle cx="514" cy="11" r="4" fill="#e2e2e2"/><circle cx="514" cy="11" r="4" fill="#2f45d8" class="k1"/>
-  <circle cx="529" cy="11" r="4" fill="#e2e2e2"/><circle cx="529" cy="11" r="4" fill="#2f45d8" class="k2"/>
-  <circle cx="544" cy="11" r="4" fill="#e2e2e2"/><circle cx="544" cy="11" r="4" fill="#2f45d8" class="k3"/>
-  <circle cx="559" cy="11" r="4" fill="#e2e2e2"/><circle cx="559" cy="11" r="4" fill="#2f45d8" class="k4"/>
-  <circle cx="574" cy="11" r="4" fill="#e2e2e2"/><circle cx="574" cy="11" r="4" fill="#2f45d8" class="k5"/>
-  <circle cx="589" cy="11" r="4" fill="#e2e2e2"/><circle cx="589" cy="11" r="4" fill="#2f45d8" class="k6"/>
-  <circle cx="604" cy="11" r="4" fill="#e2e2e2"/><circle cx="604" cy="11" r="4" fill="#2f45d8" class="k7"/>
-  <circle cx="619" cy="11" r="4" fill="#e2e2e2"/><circle cx="619" cy="11" r="4" fill="#2f45d8" class="k8"/>
-  <circle cx="634" cy="11" r="4" fill="#e2e2e2"/><circle cx="634" cy="11" r="4" fill="#2f45d8" class="k9"/>
-  <rect x="0" y="45" width="32.97" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="0" y="56" class="k11" textLength="33.97">Four</text>
-  <rect x="37.83" y="45" width="36.09" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="37.83" y="56" class="k11" textLength="37.09">score</text>
+  <g class="k0">
+  <circle cx="499" cy="11" r="4" fill="#e2e2e2"/><circle cx="499" cy="11" r="4" fill="#2f45d8" class="k1"/>
+  <circle cx="514" cy="11" r="4" fill="#e2e2e2"/><circle cx="514" cy="11" r="4" fill="#2f45d8" class="k2"/>
+  <circle cx="529" cy="11" r="4" fill="#e2e2e2"/><circle cx="529" cy="11" r="4" fill="#2f45d8" class="k3"/>
+  <circle cx="544" cy="11" r="4" fill="#e2e2e2"/><circle cx="544" cy="11" r="4" fill="#2f45d8" class="k4"/>
+  <circle cx="559" cy="11" r="4" fill="#e2e2e2"/><circle cx="559" cy="11" r="4" fill="#2f45d8" class="k5"/>
+  <circle cx="574" cy="11" r="4" fill="#e2e2e2"/><circle cx="574" cy="11" r="4" fill="#2f45d8" class="k6"/>
+  <circle cx="589" cy="11" r="4" fill="#e2e2e2"/><circle cx="589" cy="11" r="4" fill="#2f45d8" class="k7"/>
+  <circle cx="604" cy="11" r="4" fill="#e2e2e2"/><circle cx="604" cy="11" r="4" fill="#2f45d8" class="k8"/>
+  <circle cx="619" cy="11" r="4" fill="#e2e2e2"/><circle cx="619" cy="11" r="4" fill="#2f45d8" class="k9"/>
+  <circle cx="634" cy="11" r="4" fill="#e2e2e2"/><circle cx="634" cy="11" r="4" fill="#2f45d8" class="k10"/>
+  </g>
+  <rect x="0" y="45" width="32.97" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="37.83" y="45" width="36.09" height="11" rx="2" fill="#e2e2e2" class="k11"/>
   <rect x="78.78" y="45" width="25.7" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="78.78" y="56" class="k13" textLength="26.7">and</text>
-  <rect x="109.34" y="45" width="38.78" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="109.34" y="56" class="k11" textLength="39.78">seven</text>
-  <rect x="152.98" y="45" width="36.14" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="152.98" y="56" class="k11" textLength="37.14">years</text>
-  <rect x="193.98" y="45" width="23.84" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="193.98" y="56" class="k15" textLength="24.84">ago</text>
-  <rect x="222.68" y="45" width="23.38" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="222.68" y="56" class="k15" textLength="24.38">our</text>
-  <rect x="250.92" y="45" width="48.3" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="250.92" y="56" class="k15" textLength="49.3">fathers</text>
-  <rect x="304.09" y="45" width="55.33" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="304.09" y="56" class="k15" textLength="56.33">brought</text>
-  <rect x="364.27" y="45" width="34.22" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="364.27" y="56" class="k15" textLength="35.22">forth</text>
-  <rect x="403.35" y="45" width="17.08" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="403.35" y="56" class="k17" textLength="18.08">on</text>
-  <rect x="425.29" y="45" width="25.44" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="425.29" y="56" class="k17" textLength="26.44">this</text>
-  <rect x="455.59" y="45" width="71.03" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="455.59" y="56" class="k15" textLength="72.03">continent,</text>
-  <rect x="531.48" y="45" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="531.48" y="56" class="k19" textLength="8.06">a</text>
-  <rect x="543.4" y="45" width="27.98" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="543.4" y="56" class="k15" textLength="28.98">new</text>
+  <rect x="109.34" y="45" width="38.78" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="152.98" y="45" width="36.14" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="193.98" y="45" width="23.84" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="222.68" y="45" width="23.38" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="250.92" y="45" width="48.3" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="304.09" y="45" width="55.33" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="364.27" y="45" width="34.22" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="403.35" y="45" width="17.08" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="425.29" y="45" width="25.44" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="455.59" y="45" width="71.03" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="531.48" y="45" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="543.4" y="45" width="27.98" height="11" rx="2" fill="#e2e2e2" class="k13"/>
   <rect x="576.24" y="45" width="49.12" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="576.24" y="56" class="k13" textLength="50.12">nation,</text>
-  <rect x="0" y="70" width="68.9" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="0" y="81" class="k21" textLength="69.9">conceived</text>
-  <rect x="73.76" y="70" width="13.14" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="73.76" y="81" class="k21" textLength="14.14">in</text>
-  <rect x="91.76" y="70" width="54.3" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="91.76" y="81" class="k15" textLength="55.3">Liberty,</text>
+  <rect x="0" y="70" width="68.9" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="73.76" y="70" width="13.14" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="91.76" y="70" width="54.3" height="11" rx="2" fill="#e2e2e2" class="k13"/>
   <rect x="150.92" y="70" width="25.7" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="150.92" y="81" class="k13" textLength="26.7">and</text>
-  <rect x="181.48" y="70" width="67.57" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="181.48" y="81" class="k21" textLength="68.57">dedicated</text>
-  <rect x="253.91" y="70" width="13.15" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="253.91" y="81" class="k21" textLength="14.15">to</text>
-  <rect x="271.92" y="70" width="21.57" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="271.92" y="81" class="k15" textLength="22.57">the</text>
-  <rect x="298.35" y="70" width="80.98" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="298.35" y="81" class="k15" textLength="81.98">proposition</text>
-  <rect x="384.19" y="70" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="384.19" y="81" class="k19" textLength="28.42">that</text>
-  <rect x="416.47" y="70" width="16.22" height="11" rx="2" fill="#e2e2e2" class="k14"/>
-  <text x="416.47" y="81" class="k15" textLength="17.22">all</text>
-  <rect x="437.55" y="70" width="30.28" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="437.55" y="81" class="k23" textLength="31.28">men</text>
-  <rect x="472.69" y="70" width="21.35" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="472.69" y="81" class="k17" textLength="22.35">are</text>
-  <rect x="498.9" y="70" width="51.06" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="498.9" y="81" class="k23" textLength="52.06">created</text>
-  <rect x="554.82" y="70" width="41.84" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="554.82" y="81" class="k23" textLength="42.84">equal.</text>
-  <rect x="601.52" y="70" width="31.7" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="601.52" y="81" class="k23" textLength="32.7">Now</text>
+  <rect x="181.48" y="70" width="67.57" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="253.91" y="70" width="13.15" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="271.92" y="70" width="21.57" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="298.35" y="70" width="80.98" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="384.19" y="70" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="416.47" y="70" width="16.22" height="11" rx="2" fill="#e2e2e2" class="k13"/>
+  <rect x="437.55" y="70" width="30.28" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="472.69" y="70" width="21.35" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="498.9" y="70" width="51.06" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="554.82" y="70" width="41.84" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="601.52" y="70" width="31.7" height="11" rx="2" fill="#e2e2e2" class="k17"/>
   <rect x="0" y="95" width="18.53" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="0" y="106" class="k13" textLength="19.53">we</text>
-  <rect x="23.39" y="95" width="21.35" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="23.39" y="106" class="k17" textLength="22.35">are</text>
-  <rect x="49.6" y="95" width="57.47" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="49.6" y="106" class="k23" textLength="58.47">engaged</text>
-  <rect x="111.93" y="95" width="13.14" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="111.93" y="106" class="k21" textLength="14.14">in</text>
-  <rect x="129.93" y="95" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="129.93" y="106" class="k19" textLength="8.06">a</text>
-  <rect x="141.85" y="95" width="35.02" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="141.85" y="106" class="k21" textLength="36.02">great</text>
-  <rect x="181.73" y="95" width="28.16" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="181.73" y="106" class="k23" textLength="29.16">civil</text>
-  <rect x="214.76" y="95" width="29.73" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="214.76" y="106" class="k11" textLength="30.73">war,</text>
-  <rect x="249.34" y="95" width="46.98" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="249.34" y="106" class="k23" textLength="47.98">testing</text>
-  <rect x="301.19" y="95" width="56.97" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="301.19" y="106" class="k23" textLength="57.97">whether</text>
-  <rect x="363.02" y="95" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="363.02" y="106" class="k19" textLength="28.42">that</text>
+  <rect x="23.39" y="95" width="21.35" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="49.6" y="95" width="57.47" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="111.93" y="95" width="13.14" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="129.93" y="95" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="141.85" y="95" width="35.02" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="181.73" y="95" width="28.16" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="214.76" y="95" width="29.73" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="249.34" y="95" width="46.98" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="301.19" y="95" width="56.97" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="363.02" y="95" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k15"/>
   <rect x="395.3" y="95" width="49.12" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="395.3" y="106" class="k13" textLength="50.12">nation,</text>
-  <rect x="449.27" y="95" width="14.18" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="449.27" y="106" class="k23" textLength="15.18">or</text>
-  <rect x="468.31" y="95" width="24.39" height="11" rx="2" fill="#e2e2e2" class="k22"/>
-  <text x="468.31" y="106" class="k23" textLength="25.39">any</text>
+  <rect x="449.27" y="95" width="14.18" height="11" rx="2" fill="#e2e2e2" class="k17"/>
+  <rect x="468.31" y="95" width="24.39" height="11" rx="2" fill="#e2e2e2" class="k17"/>
   <rect x="497.56" y="95" width="44.8" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="497.56" y="106" class="k13" textLength="45.8">nation</text>
-  <rect x="547.23" y="95" width="14.54" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="547.23" y="106" class="k11" textLength="15.54">so</text>
-  <rect x="566.62" y="95" width="68.9" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="566.62" y="106" class="k21" textLength="69.9">conceived</text>
+  <rect x="547.23" y="95" width="14.54" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="566.62" y="95" width="68.9" height="11" rx="2" fill="#e2e2e2" class="k16"/>
   <rect x="0" y="120" width="25.7" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="0" y="131" class="k13" textLength="26.7">and</text>
-  <rect x="30.56" y="120" width="14.54" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="30.56" y="131" class="k11" textLength="15.54">so</text>
-  <rect x="49.96" y="120" width="71.88" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="49.96" y="131" class="k21" textLength="72.88">dedicated,</text>
-  <rect x="126.7" y="120" width="23.78" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="126.7" y="131" class="k25" textLength="24.78">can</text>
-  <rect x="155.34" y="120" width="29.8" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="155.34" y="131" class="k25" textLength="30.8">long</text>
-  <rect x="190.01" y="120" width="53.18" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="190.01" y="131" class="k25" textLength="54.18">endure.</text>
-  <rect x="248.05" y="120" width="22.34" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="248.05" y="131" class="k17" textLength="23.34">We</text>
-  <rect x="275.25" y="120" width="21.35" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="275.25" y="131" class="k17" textLength="22.35">are</text>
-  <rect x="301.46" y="120" width="26.35" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="301.46" y="131" class="k25" textLength="27.35">met</text>
-  <rect x="332.67" y="120" width="17.08" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="332.67" y="131" class="k17" textLength="18.08">on</text>
-  <rect x="354.61" y="120" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="354.61" y="131" class="k19" textLength="8.06">a</text>
-  <rect x="366.53" y="120" width="35.02" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="366.53" y="131" class="k21" textLength="36.02">great</text>
-  <rect x="406.41" y="120" width="76.76" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="406.41" y="131" class="k25" textLength="77.76">battle-field</text>
-  <rect x="488.03" y="120" width="12.83" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="488.03" y="131" class="k11" textLength="13.83">of</text>
-  <rect x="505.72" y="120" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="505.72" y="131" class="k19" textLength="28.42">that</text>
-  <rect x="538" y="120" width="29.73" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="538" y="131" class="k11" textLength="30.73">war.</text>
-  <rect x="572.59" y="120" width="22.34" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="572.59" y="131" class="k17" textLength="23.34">We</text>
-  <rect x="599.79" y="120" width="32.05" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="599.79" y="131" class="k25" textLength="33.05">have</text>
-  <rect x="0" y="145" width="36.72" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="0" y="156" class="k25" textLength="37.72">come</text>
-  <rect x="41.58" y="145" width="13.15" height="11" rx="2" fill="#e2e2e2" class="k20"/>
-  <text x="41.58" y="156" class="k21" textLength="14.15">to</text>
-  <rect x="59.59" y="145" width="58.38" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="59.59" y="156" class="k25" textLength="59.38">dedicate</text>
-  <rect x="122.83" y="145" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="122.83" y="156" class="k19" textLength="8.06">a</text>
-  <rect x="134.75" y="145" width="51.61" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="134.75" y="156" class="k25" textLength="52.61">portion</text>
-  <rect x="191.22" y="145" width="12.83" height="11" rx="2" fill="#e2e2e2" class="k10"/>
-  <text x="191.22" y="156" class="k11" textLength="13.83">of</text>
-  <rect x="208.91" y="145" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="208.91" y="156" class="k19" textLength="28.42">that</text>
-  <rect x="241.19" y="145" width="34.7" height="11" rx="2" fill="#e2e2e2" class="k24"/>
-  <text x="241.19" y="156" class="k25" textLength="35.7">field,</text>
-  <rect x="280.75" y="145" width="13.98" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="280.75" y="156" class="k27" textLength="14.98">as</text>
+  <rect x="30.56" y="120" width="14.54" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="49.96" y="120" width="71.88" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="126.7" y="120" width="23.78" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="155.34" y="120" width="29.8" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="190.01" y="120" width="53.18" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="248.05" y="120" width="22.34" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="275.25" y="120" width="21.35" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="301.46" y="120" width="26.35" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="332.67" y="120" width="17.08" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="354.61" y="120" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="366.53" y="120" width="35.02" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="406.41" y="120" width="76.76" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="488.03" y="120" width="12.83" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="505.72" y="120" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="538" y="120" width="29.73" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="572.59" y="120" width="22.34" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="599.79" y="120" width="32.05" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="0" y="145" width="36.72" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="41.58" y="145" width="13.15" height="11" rx="2" fill="#e2e2e2" class="k16"/>
+  <rect x="59.59" y="145" width="58.38" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="122.83" y="145" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="134.75" y="145" width="51.61" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="191.22" y="145" width="12.83" height="11" rx="2" fill="#e2e2e2" class="k11"/>
+  <rect x="208.91" y="145" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="241.19" y="145" width="34.7" height="11" rx="2" fill="#e2e2e2" class="k18"/>
+  <rect x="280.75" y="145" width="13.98" height="11" rx="2" fill="#e2e2e2" class="k19"/>
   <rect x="299.59" y="145" width="7.06" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="299.59" y="156" class="k13" textLength="8.06">a</text>
-  <rect x="311.51" y="145" width="30.98" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="311.51" y="156" class="k27" textLength="31.98">final</text>
-  <rect x="347.35" y="145" width="48.02" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="347.35" y="156" class="k27" textLength="49.02">resting</text>
-  <rect x="400.23" y="145" width="35.78" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="400.23" y="156" class="k27" textLength="36.78">place</text>
-  <rect x="440.87" y="145" width="19.38" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="440.87" y="156" class="k27" textLength="20.38">for</text>
-  <rect x="465.11" y="145" width="37.11" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="465.11" y="156" class="k27" textLength="38.11">those</text>
-  <rect x="507.08" y="145" width="28.73" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="507.08" y="156" class="k27" textLength="29.73">who</text>
-  <rect x="540.67" y="145" width="30.34" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="540.67" y="156" class="k27" textLength="31.34">here</text>
-  <rect x="575.87" y="145" width="30.89" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="575.87" y="156" class="k27" textLength="31.89">gave</text>
-  <rect x="0" y="170" width="32.81" height="11" rx="2" fill="#e2e2e2" class="k26"/>
-  <text x="0" y="181" class="k27" textLength="33.81">their</text>
-  <rect x="37.67" y="170" width="30.86" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="37.67" y="181" class="k29" textLength="31.86">lives</text>
-  <rect x="73.39" y="170" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="73.39" y="181" class="k19" textLength="28.42">that</text>
-  <rect x="105.67" y="170" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="105.67" y="181" class="k19" textLength="28.42">that</text>
+  <rect x="311.51" y="145" width="30.98" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="347.35" y="145" width="48.02" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="400.23" y="145" width="35.78" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="440.87" y="145" width="19.38" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="465.11" y="145" width="37.11" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="507.08" y="145" width="28.73" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="540.67" y="145" width="30.34" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="575.87" y="145" width="30.89" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="0" y="170" width="32.81" height="11" rx="2" fill="#e2e2e2" class="k19"/>
+  <rect x="37.67" y="170" width="30.86" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="73.39" y="170" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="105.67" y="170" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k15"/>
   <rect x="137.95" y="170" width="44.8" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="137.95" y="181" class="k13" textLength="45.8">nation</text>
-  <rect x="187.62" y="170" width="40.77" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="187.62" y="181" class="k29" textLength="41.77">might</text>
-  <rect x="233.24" y="170" width="28.26" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="233.24" y="181" class="k29" textLength="29.26">live.</text>
-  <rect x="266.36" y="170" width="10.76" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="266.36" y="181" class="k29" textLength="11.76">It</text>
-  <rect x="281.98" y="170" width="10.6" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="281.98" y="181" class="k29" textLength="11.6">is</text>
-  <rect x="297.44" y="170" width="70.8" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="297.44" y="181" class="k29" textLength="71.8">altogether</text>
-  <rect x="373.09" y="170" width="42.23" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="373.09" y="181" class="k29" textLength="43.23">fitting</text>
+  <rect x="187.62" y="170" width="40.77" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="233.24" y="170" width="28.26" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="266.36" y="170" width="10.76" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="281.98" y="170" width="10.6" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="297.44" y="170" width="70.8" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="373.09" y="170" width="42.23" height="11" rx="2" fill="#e2e2e2" class="k20"/>
   <rect x="420.18" y="170" width="25.7" height="11" rx="2" fill="#e2e2e2" class="k12"/>
-  <text x="420.18" y="181" class="k13" textLength="26.7">and</text>
-  <rect x="450.74" y="170" width="46.75" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="450.74" y="181" class="k29" textLength="47.75">proper</text>
-  <rect x="502.35" y="170" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k18"/>
-  <text x="502.35" y="181" class="k19" textLength="28.42">that</text>
-  <rect x="534.63" y="170" width="18.53" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="534.63" y="181" class="k17" textLength="19.53">we</text>
-  <rect x="558.02" y="170" width="46.82" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="558.02" y="181" class="k29" textLength="47.82">should</text>
-  <rect x="609.7" y="170" width="16.81" height="11" rx="2" fill="#e2e2e2" class="k28"/>
-  <text x="609.7" y="181" class="k29" textLength="17.81">do</text>
-  <rect x="0" y="195" width="29.75" height="11" rx="2" fill="#e2e2e2" class="k16"/>
-  <text x="0" y="206" class="k17" textLength="30.75">this.</text>
+  <rect x="450.74" y="170" width="46.75" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="502.35" y="170" width="27.42" height="11" rx="2" fill="#e2e2e2" class="k15"/>
+  <rect x="534.63" y="170" width="18.53" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <rect x="558.02" y="170" width="46.82" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="609.7" y="170" width="16.81" height="11" rx="2" fill="#e2e2e2" class="k20"/>
+  <rect x="0" y="195" width="29.75" height="11" rx="2" fill="#e2e2e2" class="k14"/>
+  <g class="k0">
+  <text x="0" y="56" class="k21" textLength="33.97">Four</text>
+  <text x="37.83" y="56" class="k21" textLength="37.09">score</text>
+  <text x="78.78" y="56" class="k22" textLength="26.7">and</text>
+  <text x="109.34" y="56" class="k21" textLength="39.78">seven</text>
+  <text x="152.98" y="56" class="k21" textLength="37.14">years</text>
+  <text x="193.98" y="56" class="k23" textLength="24.84">ago</text>
+  <text x="222.68" y="56" class="k23" textLength="24.38">our</text>
+  <text x="250.92" y="56" class="k23" textLength="49.3">fathers</text>
+  <text x="304.09" y="56" class="k23" textLength="56.33">brought</text>
+  <text x="364.27" y="56" class="k23" textLength="35.22">forth</text>
+  <text x="403.35" y="56" class="k24" textLength="18.08">on</text>
+  <text x="425.29" y="56" class="k24" textLength="26.44">this</text>
+  <text x="455.59" y="56" class="k23" textLength="72.03">continent,</text>
+  <text x="531.48" y="56" class="k25" textLength="8.06">a</text>
+  <text x="543.4" y="56" class="k23" textLength="28.98">new</text>
+  <text x="576.24" y="56" class="k22" textLength="50.12">nation,</text>
+  <text x="0" y="81" class="k26" textLength="69.9">conceived</text>
+  <text x="73.76" y="81" class="k26" textLength="14.14">in</text>
+  <text x="91.76" y="81" class="k23" textLength="55.3">Liberty,</text>
+  <text x="150.92" y="81" class="k22" textLength="26.7">and</text>
+  <text x="181.48" y="81" class="k26" textLength="68.57">dedicated</text>
+  <text x="253.91" y="81" class="k26" textLength="14.15">to</text>
+  <text x="271.92" y="81" class="k23" textLength="22.57">the</text>
+  <text x="298.35" y="81" class="k23" textLength="81.98">proposition</text>
+  <text x="384.19" y="81" class="k25" textLength="28.42">that</text>
+  <text x="416.47" y="81" class="k23" textLength="17.22">all</text>
+  <text x="437.55" y="81" class="k27" textLength="31.28">men</text>
+  <text x="472.69" y="81" class="k24" textLength="22.35">are</text>
+  <text x="498.9" y="81" class="k27" textLength="52.06">created</text>
+  <text x="554.82" y="81" class="k27" textLength="42.84">equal.</text>
+  <text x="601.52" y="81" class="k27" textLength="32.7">Now</text>
+  <text x="0" y="106" class="k22" textLength="19.53">we</text>
+  <text x="23.39" y="106" class="k24" textLength="22.35">are</text>
+  <text x="49.6" y="106" class="k27" textLength="58.47">engaged</text>
+  <text x="111.93" y="106" class="k26" textLength="14.14">in</text>
+  <text x="129.93" y="106" class="k25" textLength="8.06">a</text>
+  <text x="141.85" y="106" class="k26" textLength="36.02">great</text>
+  <text x="181.73" y="106" class="k27" textLength="29.16">civil</text>
+  <text x="214.76" y="106" class="k21" textLength="30.73">war,</text>
+  <text x="249.34" y="106" class="k27" textLength="47.98">testing</text>
+  <text x="301.19" y="106" class="k27" textLength="57.97">whether</text>
+  <text x="363.02" y="106" class="k25" textLength="28.42">that</text>
+  <text x="395.3" y="106" class="k22" textLength="50.12">nation,</text>
+  <text x="449.27" y="106" class="k27" textLength="15.18">or</text>
+  <text x="468.31" y="106" class="k27" textLength="25.39">any</text>
+  <text x="497.56" y="106" class="k22" textLength="45.8">nation</text>
+  <text x="547.23" y="106" class="k21" textLength="15.54">so</text>
+  <text x="566.62" y="106" class="k26" textLength="69.9">conceived</text>
+  <text x="0" y="131" class="k22" textLength="26.7">and</text>
+  <text x="30.56" y="131" class="k21" textLength="15.54">so</text>
+  <text x="49.96" y="131" class="k26" textLength="72.88">dedicated,</text>
+  <text x="126.7" y="131" class="k28" textLength="24.78">can</text>
+  <text x="155.34" y="131" class="k28" textLength="30.8">long</text>
+  <text x="190.01" y="131" class="k28" textLength="54.18">endure.</text>
+  <text x="248.05" y="131" class="k24" textLength="23.34">We</text>
+  <text x="275.25" y="131" class="k24" textLength="22.35">are</text>
+  <text x="301.46" y="131" class="k28" textLength="27.35">met</text>
+  <text x="332.67" y="131" class="k24" textLength="18.08">on</text>
+  <text x="354.61" y="131" class="k25" textLength="8.06">a</text>
+  <text x="366.53" y="131" class="k26" textLength="36.02">great</text>
+  <text x="406.41" y="131" class="k28" textLength="77.76">battle-field</text>
+  <text x="488.03" y="131" class="k21" textLength="13.83">of</text>
+  <text x="505.72" y="131" class="k25" textLength="28.42">that</text>
+  <text x="538" y="131" class="k21" textLength="30.73">war.</text>
+  <text x="572.59" y="131" class="k24" textLength="23.34">We</text>
+  <text x="599.79" y="131" class="k28" textLength="33.05">have</text>
+  <text x="0" y="156" class="k28" textLength="37.72">come</text>
+  <text x="41.58" y="156" class="k26" textLength="14.15">to</text>
+  <text x="59.59" y="156" class="k28" textLength="59.38">dedicate</text>
+  <text x="122.83" y="156" class="k25" textLength="8.06">a</text>
+  <text x="134.75" y="156" class="k28" textLength="52.61">portion</text>
+  <text x="191.22" y="156" class="k21" textLength="13.83">of</text>
+  <text x="208.91" y="156" class="k25" textLength="28.42">that</text>
+  <text x="241.19" y="156" class="k28" textLength="35.7">field,</text>
+  <text x="280.75" y="156" class="k29" textLength="14.98">as</text>
+  <text x="299.59" y="156" class="k22" textLength="8.06">a</text>
+  <text x="311.51" y="156" class="k29" textLength="31.98">final</text>
+  <text x="347.35" y="156" class="k29" textLength="49.02">resting</text>
+  <text x="400.23" y="156" class="k29" textLength="36.78">place</text>
+  <text x="440.87" y="156" class="k29" textLength="20.38">for</text>
+  <text x="465.11" y="156" class="k29" textLength="38.11">those</text>
+  <text x="507.08" y="156" class="k29" textLength="29.73">who</text>
+  <text x="540.67" y="156" class="k29" textLength="31.34">here</text>
+  <text x="575.87" y="156" class="k29" textLength="31.89">gave</text>
+  <text x="0" y="181" class="k29" textLength="33.81">their</text>
+  <text x="37.67" y="181" class="k30" textLength="31.86">lives</text>
+  <text x="73.39" y="181" class="k25" textLength="28.42">that</text>
+  <text x="105.67" y="181" class="k25" textLength="28.42">that</text>
+  <text x="137.95" y="181" class="k22" textLength="45.8">nation</text>
+  <text x="187.62" y="181" class="k30" textLength="41.77">might</text>
+  <text x="233.24" y="181" class="k30" textLength="29.26">live.</text>
+  <text x="266.36" y="181" class="k30" textLength="11.76">It</text>
+  <text x="281.98" y="181" class="k30" textLength="11.6">is</text>
+  <text x="297.44" y="181" class="k30" textLength="71.8">altogether</text>
+  <text x="373.09" y="181" class="k30" textLength="43.23">fitting</text>
+  <text x="420.18" y="181" class="k22" textLength="26.7">and</text>
+  <text x="450.74" y="181" class="k30" textLength="47.75">proper</text>
+  <text x="502.35" y="181" class="k25" textLength="28.42">that</text>
+  <text x="534.63" y="181" class="k24" textLength="19.53">we</text>
+  <text x="558.02" y="181" class="k30" textLength="47.82">should</text>
+  <text x="609.7" y="181" class="k30" textLength="17.81">do</text>
+  <text x="0" y="206" class="k24" textLength="30.75">this.</text>
+  </g>
 </svg>
