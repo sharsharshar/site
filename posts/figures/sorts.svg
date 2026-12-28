@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 118" width="640" height="118">
+  <!-- Bubble sort and insertion sort on the same six words. The outline is the pair being
+       compared; a pair in the wrong order swaps places. -->
+  <style>
+    @font-face { font-family: figure-math; font-style: normal; src: url(data:font/woff2;base64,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); }
+    text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
+    .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
+    .bad { fill: #c8452f; }
+    .k0 { animation: k0 14.3s ease-in-out infinite; } @keyframes k0 { 0% { transform: translateX(0px); } 54.55% { transform: translateX(0px); } 56.64% { transform: translateX(50px); } 100% { transform: translateX(50px); } }
+    .k1 { animation: k1 14.3s ease-in-out infinite; } @keyframes k1 { 0% { transform: translateX(50px); } 38.81% { transform: translateX(50px); } 40.91% { transform: translateX(100px); } 100% { transform: translateX(100px); } }
+    .k2 { animation: k2 14.3s ease-in-out infinite; } @keyframes k2 { 0% { transform: translateX(100px); } 17.83% { transform: translateX(100px); } 19.93% { transform: translateX(150px); } 100% { transform: translateX(150px); } }
+    .k3 { animation: k3 14.3s ease-in-out infinite; } @keyframes k3 { 0% { transform: translateX(150px); } 17.83% { transform: translateX(150px); } 19.93% { transform: translateX(100px); } 38.81% { transform: translateX(100px); } 40.91% { transform: translateX(50px); } 54.55% { transform: translateX(50px); } 56.64% { transform: translateX(0px); } 100% { transform: translateX(0px); } }
+    .k4 { animation: k4 14.3s ease-in-out infinite; } @keyframes k4 { 0% { transform: translateX(200px); } 100% { transform: translateX(200px); } }
+    .k5 { animation: k5 14.3s ease-in-out infinite; } @keyframes k5 { 0% { transform: translateX(250px); } 100% { transform: translateX(250px); } }
+    .k6 { animation: k6 14.3s step-end infinite; } @keyframes k6 { 0% { opacity: 0; transform: none; } 5.59% { opacity: 1; transform: translateX(0px); } 10.84% { opacity: 1; transform: translateX(50px); } 16.08% { opacity: 1; transform: translateX(100px); } 21.33% { opacity: 1; transform: translateX(150px); } 26.57% { opacity: 1; transform: translateX(200px); } 31.82% { opacity: 1; transform: translateX(0px); } 37.06% { opacity: 1; transform: translateX(50px); } 42.31% { opacity: 1; transform: translateX(100px); } 47.55% { opacity: 1; transform: translateX(150px); } 52.8% { opacity: 1; transform: translateX(0px); } 58.04% { opacity: 1; transform: translateX(50px); } 63.29% { opacity: 1; transform: translateX(100px); } 68.53% { opacity: 1; transform: translateX(0px); } 73.78% { opacity: 1; transform: translateX(50px); } 79.02% { opacity: 0; } }
+    .k7 { animation: k7 14.3s step-end infinite; } @keyframes k7 { 0% { opacity: 1; } 5.59% { opacity: 0; } }
+    .k8 { animation: k8 14.3s step-end infinite; } @keyframes k8 { 0% { opacity: 0; } 5.59% { opacity: 1; } 10.84% { opacity: 0; } }
+    .k9 { animation: k9 14.3s step-end infinite; } @keyframes k9 { 0% { opacity: 0; } 10.84% { opacity: 1; } 16.08% { opacity: 0; } }
+    .k10 { animation: k10 14.3s step-end infinite; } @keyframes k10 { 0% { opacity: 0; } 16.08% { opacity: 1; } 21.33% { opacity: 0; } }
+    .k11 { animation: k11 14.3s step-end infinite; } @keyframes k11 { 0% { opacity: 0; } 21.33% { opacity: 1; } 26.57% { opacity: 0; } }
+    .k12 { animation: k12 14.3s step-end infinite; } @keyframes k12 { 0% { opacity: 0; } 26.57% { opacity: 1; } 31.82% { opacity: 0; } }
+    .k13 { animation: k13 14.3s step-end infinite; } @keyframes k13 { 0% { opacity: 0; } 31.82% { opacity: 1; } 37.06% { opacity: 0; } }
+    .k14 { animation: k14 14.3s step-end infinite; } @keyframes k14 { 0% { opacity: 0; } 37.06% { opacity: 1; } 42.31% { opacity: 0; } }
+    .k15 { animation: k15 14.3s step-end infinite; } @keyframes k15 { 0% { opacity: 0; } 42.31% { opacity: 1; } 47.55% { opacity: 0; } }
+    .k16 { animation: k16 14.3s step-end infinite; } @keyframes k16 { 0% { opacity: 0; } 47.55% { opacity: 1; } 52.8% { opacity: 0; } }
+    .k17 { animation: k17 14.3s step-end infinite; } @keyframes k17 { 0% { opacity: 0; } 52.8% { opacity: 1; } 58.04% { opacity: 0; } }
+    .k18 { animation: k18 14.3s step-end infinite; } @keyframes k18 { 0% { opacity: 0; } 58.04% { opacity: 1; } 63.29% { opacity: 0; } }
+    .k19 { animation: k19 14.3s step-end infinite; } @keyframes k19 { 0% { opacity: 0; } 63.29% { opacity: 1; } 68.53% { opacity: 0; } }
+    .k20 { animation: k20 14.3s step-end infinite; } @keyframes k20 { 0% { opacity: 0; } 68.53% { opacity: 1; } 73.78% { opacity: 0; } }
+    .k21 { animation: k21 14.3s step-end infinite; } @keyframes k21 { 0% { opacity: 0; } 73.78% { opacity: 1; } }
+    .k22 { animation: k22 14.3s ease-in-out infinite; } @keyframes k22 { 0% { transform: translateX(343px); } 28.32% { transform: translateX(343px); } 30.42% { transform: translateX(393px); } 100% { transform: translateX(393px); } }
+    .k23 { animation: k23 14.3s ease-in-out infinite; } @keyframes k23 { 0% { transform: translateX(393px); } 23.08% { transform: translateX(393px); } 25.17% { transform: translateX(443px); } 100% { transform: translateX(443px); } }
+    .k24 { animation: k24 14.3s ease-in-out infinite; } @keyframes k24 { 0% { transform: translateX(443px); } 17.83% { transform: translateX(443px); } 19.93% { transform: translateX(493px); } 100% { transform: translateX(493px); } }
+    .k25 { animation: k25 14.3s ease-in-out infinite; } @keyframes k25 { 0% { transform: translateX(493px); } 17.83% { transform: translateX(493px); } 19.93% { transform: translateX(443px); } 23.08% { transform: translateX(443px); } 25.17% { transform: translateX(393px); } 28.32% { transform: translateX(393px); } 30.42% { transform: translateX(343px); } 100% { transform: translateX(343px); } }
+    .k26 { animation: k26 14.3s ease-in-out infinite; } @keyframes k26 { 0% { transform: translateX(543px); } 100% { transform: translateX(543px); } }
+    .k27 { animation: k27 14.3s ease-in-out infinite; } @keyframes k27 { 0% { transform: translateX(593px); } 100% { transform: translateX(593px); } }
+    .k28 { animation: k28 14.3s step-end infinite; } @keyframes k28 { 0% { opacity: 0; transform: none; } 5.59% { opacity: 1; transform: translateX(0px); } 10.84% { opacity: 1; transform: translateX(50px); } 16.08% { opacity: 1; transform: translateX(100px); } 21.33% { opacity: 1; transform: translateX(50px); } 26.57% { opacity: 1; transform: translateX(0px); } 31.82% { opacity: 1; transform: translateX(150px); } 37.06% { opacity: 1; transform: translateX(200px); } 42.31% { opacity: 0; } }
+    .k29 { animation: k29 14.3s step-end infinite; } @keyframes k29 { 0% { opacity: 0; } 37.06% { opacity: 1; } }
+  </style>
+  <path d="M320 4V114" stroke="#ccc"/>
+  <text x="147" y="16" class="mid">bubble sort</text>
+  <g class="k0"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">chip</text></g>
+  <g class="k1"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">fuse</text></g>
+  <g class="k2"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">gate</text></g>
+  <g class="k3"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">bond</text></g>
+  <g class="k4"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">node</text></g>
+  <g class="k5"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">wire</text></g>
+  <rect x="-2" y="32" width="98" height="38" rx="6" fill="none" stroke="#2f45d8" stroke-width="2" class="k6"/>
+  <text x="147" y="98" class="soft mid k7"><tspan class="num">0</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k8"><tspan class="num">1</tspan> comparison</text>
+  <text x="147" y="98" class="soft mid k9"><tspan class="num">2</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k10"><tspan class="num">3</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k11"><tspan class="num">4</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k12"><tspan class="num">5</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k13"><tspan class="num">6</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k14"><tspan class="num">7</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k15"><tspan class="num">8</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k16"><tspan class="num">9</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k17"><tspan class="num">10</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k18"><tspan class="num">11</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k19"><tspan class="num">12</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k20"><tspan class="num">13</tspan> comparisons</text>
+  <text x="147" y="98" class="soft mid k21"><tspan class="num">14</tspan> comparisons</text>
+  <text x="490" y="16" class="mid">insertion sort</text>
+  <g class="k22"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">chip</text></g>
+  <g class="k23"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">fuse</text></g>
+  <g class="k24"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">gate</text></g>
+  <g class="k25"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">bond</text></g>
+  <g class="k26"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">node</text></g>
+  <g class="k27"><rect y="34" width="44" height="34" rx="4" fill="#e4e8fb"/><text class="mid" x="22" y="56">wire</text></g>
+  <rect x="341" y="32" width="98" height="38" rx="6" fill="none" stroke="#2f45d8" stroke-width="2" class="k28"/>
+  <text x="490" y="98" class="soft mid k7"><tspan class="num">0</tspan> comparisons</text>
+  <text x="490" y="98" class="soft mid k8"><tspan class="num">1</tspan> comparison</text>
+  <text x="490" y="98" class="soft mid k9"><tspan class="num">2</tspan> comparisons</text>
+  <text x="490" y="98" class="soft mid k10"><tspan class="num">3</tspan> comparisons</text>
+  <text x="490" y="98" class="soft mid k11"><tspan class="num">4</tspan> comparisons</text>
+  <text x="490" y="98" class="soft mid k12"><tspan class="num">5</tspan> comparisons</text>
+  <text x="490" y="98" class="soft mid k13"><tspan class="num">6</tspan> comparisons</text>
+  <text x="490" y="98" class="soft mid k29"><tspan class="num">7</tspan> comparisons</text>
+</svg>

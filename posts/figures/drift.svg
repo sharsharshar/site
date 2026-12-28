@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 236" width="640" height="236">
+  <!-- 0.1 and 0.125 each added up 10,000 times. 0.1 has no exact binary form, 0.125 does.
+       Digits that differ from the true total are red. -->
+  <style>
+    @font-face { font-family: figure-math; font-style: normal; src: url(data:font/woff2;base64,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); }
+    text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
+    .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
+    .bad { fill: #c8452f; }
+    .k0 { animation: k0 11.5s step-end infinite; } @keyframes k0 { 0% { opacity: 1; } 2.61% { opacity: 0; } }
+    .k1 { animation: k1 11.5s step-end infinite; } @keyframes k1 { 0% { opacity: 0; } 2.61% { opacity: 1; } 5.22% { opacity: 0; } }
+    .k2 { animation: k2 11.5s step-end infinite; } @keyframes k2 { 0% { opacity: 0; } 5.22% { opacity: 1; } 7.83% { opacity: 0; } }
+    .k3 { animation: k3 11.5s step-end infinite; } @keyframes k3 { 0% { opacity: 0; } 7.83% { opacity: 1; } 10.43% { opacity: 0; } }
+    .k4 { animation: k4 11.5s step-end infinite; } @keyframes k4 { 0% { opacity: 0; } 10.43% { opacity: 1; } 13.04% { opacity: 0; } }
+    .k5 { animation: k5 11.5s step-end infinite; } @keyframes k5 { 0% { opacity: 0; } 13.04% { opacity: 1; } 15.65% { opacity: 0; } }
+    .k6 { animation: k6 11.5s step-end infinite; } @keyframes k6 { 0% { opacity: 0; } 15.65% { opacity: 1; } 18.26% { opacity: 0; } }
+    .k7 { animation: k7 11.5s step-end infinite; } @keyframes k7 { 0% { opacity: 0; } 18.26% { opacity: 1; } 20.87% { opacity: 0; } }
+    .k8 { animation: k8 11.5s step-end infinite; } @keyframes k8 { 0% { opacity: 0; } 20.87% { opacity: 1; } 23.48% { opacity: 0; } }
+    .k9 { animation: k9 11.5s step-end infinite; } @keyframes k9 { 0% { opacity: 0; } 23.48% { opacity: 1; } 26.09% { opacity: 0; } }
+    .k10 { animation: k10 11.5s step-end infinite; } @keyframes k10 { 0% { opacity: 0; } 26.09% { opacity: 1; } 28.7% { opacity: 0; } }
+    .k11 { animation: k11 11.5s step-end infinite; } @keyframes k11 { 0% { opacity: 0; } 28.7% { opacity: 1; } 31.3% { opacity: 0; } }
+    .k12 { animation: k12 11.5s step-end infinite; } @keyframes k12 { 0% { opacity: 0; } 31.3% { opacity: 1; } 33.91% { opacity: 0; } }
+    .k13 { animation: k13 11.5s step-end infinite; } @keyframes k13 { 0% { opacity: 0; } 33.91% { opacity: 1; } 36.52% { opacity: 0; } }
+    .k14 { animation: k14 11.5s step-end infinite; } @keyframes k14 { 0% { opacity: 0; } 36.52% { opacity: 1; } 39.13% { opacity: 0; } }
+    .k15 { animation: k15 11.5s step-end infinite; } @keyframes k15 { 0% { opacity: 0; } 39.13% { opacity: 1; } 41.74% { opacity: 0; } }
+    .k16 { animation: k16 11.5s step-end infinite; } @keyframes k16 { 0% { opacity: 0; } 41.74% { opacity: 1; } 44.35% { opacity: 0; } }
+    .k17 { animation: k17 11.5s step-end infinite; } @keyframes k17 { 0% { opacity: 0; } 44.35% { opacity: 1; } 46.96% { opacity: 0; } }
+    .k18 { animation: k18 11.5s step-end infinite; } @keyframes k18 { 0% { opacity: 0; } 46.96% { opacity: 1; } 49.57% { opacity: 0; } }
+    .k19 { animation: k19 11.5s step-end infinite; } @keyframes k19 { 0% { opacity: 0; } 49.57% { opacity: 1; } 52.17% { opacity: 0; } }
+    .k20 { animation: k20 11.5s step-end infinite; } @keyframes k20 { 0% { opacity: 0; } 52.17% { opacity: 1; } 54.78% { opacity: 0; } }
+    .k21 { animation: k21 11.5s step-end infinite; } @keyframes k21 { 0% { opacity: 0; } 54.78% { opacity: 1; } 57.39% { opacity: 0; } }
+    .k22 { animation: k22 11.5s step-end infinite; } @keyframes k22 { 0% { opacity: 0; } 57.39% { opacity: 1; } 60% { opacity: 0; } }
+    .k23 { animation: k23 11.5s step-end infinite; } @keyframes k23 { 0% { opacity: 0; } 60% { opacity: 1; } 62.61% { opacity: 0; } }
+    .k24 { animation: k24 11.5s step-end infinite; } @keyframes k24 { 0% { opacity: 0; } 62.61% { opacity: 1; } 65.22% { opacity: 0; } }
+    .k25 { animation: k25 11.5s step-end infinite; } @keyframes k25 { 0% { opacity: 0; } 65.22% { opacity: 1; } }
+    .k26 { animation: k26 11.5s linear infinite; } @keyframes k26 { 0% { transform: scaleX(0); } 65.22% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
+  </style>
+  <text x="0" y="16">one number added to a total, 10,000 times</text>
+  <text x="640" y="16" class="soft end k0">0 added</text>
+  <text x="640" y="16" class="soft end k1">400 added</text>
+  <text x="640" y="16" class="soft end k2">800 added</text>
+  <text x="640" y="16" class="soft end k3">1,200 added</text>
+  <text x="640" y="16" class="soft end k4">1,600 added</text>
+  <text x="640" y="16" class="soft end k5">2,000 added</text>
+  <text x="640" y="16" class="soft end k6">2,400 added</text>
+  <text x="640" y="16" class="soft end k7">2,800 added</text>
+  <text x="640" y="16" class="soft end k8">3,200 added</text>
+  <text x="640" y="16" class="soft end k9">3,600 added</text>
+  <text x="640" y="16" class="soft end k10">4,000 added</text>
+  <text x="640" y="16" class="soft end k11">4,400 added</text>
+  <text x="640" y="16" class="soft end k12">4,800 added</text>
+  <text x="640" y="16" class="soft end k13">5,200 added</text>
+  <text x="640" y="16" class="soft end k14">5,600 added</text>
+  <text x="640" y="16" class="soft end k15">6,000 added</text>
+  <text x="640" y="16" class="soft end k16">6,400 added</text>
+  <text x="640" y="16" class="soft end k17">6,800 added</text>
+  <text x="640" y="16" class="soft end k18">7,200 added</text>
+  <text x="640" y="16" class="soft end k19">7,600 added</text>
+  <text x="640" y="16" class="soft end k20">8,000 added</text>
+  <text x="640" y="16" class="soft end k21">8,400 added</text>
+  <text x="640" y="16" class="soft end k22">8,800 added</text>
+  <text x="640" y="16" class="soft end k23">9,200 added</text>
+  <text x="640" y="16" class="soft end k24">9,600 added</text>
+  <text x="640" y="16" class="soft end k25">10,000 added</text>
+  <text x="0" y="58"><tspan class="num">0.1</tspan></text>
+  <text x="56" y="58" class="bad k25">drifts</text>
+  <text x="0" y="86" class="soft">32-bit floats</text>
+  <rect x="112" y="73" width="340" height="16" rx="2" fill="#eee"/>
+  <rect x="112" y="73" width="340" height="16" rx="2" fill="#c8452f" class="k26" style="transform-origin: 112px 0" opacity="0.75"/>
+  <text x="640" y="86" class="num end k0">0.000000</text>
+  <text x="640" y="86" class="num end k1"><tspan class="bad">39.999962</tspan></text>
+  <text x="640" y="86" class="num end k2"><tspan class="bad">79.999352</tspan></text>
+  <text x="640" y="86" class="num end k3">1<tspan class="bad">19.998741</tspan></text>
+  <text x="640" y="86" class="num end k4">160.000<tspan class="bad">565</tspan></text>
+  <text x="640" y="86" class="num end k5">200.00<tspan class="bad">3006</tspan></text>
+  <text x="640" y="86" class="num end k6">240.00<tspan class="bad">5447</tspan></text>
+  <text x="640" y="86" class="num end k7">280.00<tspan class="bad">7874</tspan></text>
+  <text x="640" y="86" class="num end k8">320.0<tspan class="bad">10315</tspan></text>
+  <text x="640" y="86" class="num end k9">360.0<tspan class="bad">12756</tspan></text>
+  <text x="640" y="86" class="num end k10">400.0<tspan class="bad">15198</tspan></text>
+  <text x="640" y="86" class="num end k11">440.0<tspan class="bad">17639</tspan></text>
+  <text x="640" y="86" class="num end k12">480.0<tspan class="bad">20081</tspan></text>
+  <text x="640" y="86" class="num end k13">520.0<tspan class="bad">20081</tspan></text>
+  <text x="640" y="86" class="num end k14">560.0<tspan class="bad">10315</tspan></text>
+  <text x="640" y="86" class="num end k15">600.000<tspan class="bad">549</tspan></text>
+  <text x="640" y="86" class="num end k16">6<tspan class="bad">39.990784</tspan></text>
+  <text x="640" y="86" class="num end k17">6<tspan class="bad">79.981018</tspan></text>
+  <text x="640" y="86" class="num end k18">7<tspan class="bad">19.971252</tspan></text>
+  <text x="640" y="86" class="num end k19">7<tspan class="bad">59.961487</tspan></text>
+  <text x="640" y="86" class="num end k20"><tspan class="bad">799.951721</tspan></text>
+  <text x="640" y="86" class="num end k21">8<tspan class="bad">39.941956</tspan></text>
+  <text x="640" y="86" class="num end k22">8<tspan class="bad">79.932190</tspan></text>
+  <text x="640" y="86" class="num end k23">9<tspan class="bad">19.922424</tspan></text>
+  <text x="640" y="86" class="num end k24">9<tspan class="bad">59.912659</tspan></text>
+  <text x="640" y="86" class="num end k25"><tspan class="bad">999.902893</tspan></text>
+  <text x="0" y="113" class="soft">64-bit floats</text>
+  <rect x="112" y="100" width="340" height="16" rx="2" fill="#eee"/>
+  <rect x="112" y="100" width="340" height="16" rx="2" fill="#c8452f" class="k26" style="transform-origin: 112px 0" opacity="0.75"/>
+  <text x="640" y="113" class="num end k0">0.000000000000</text>
+  <text x="640" y="113" class="num end k1">40.000000000000</text>
+  <text x="640" y="113" class="num end k2">80.000000000000</text>
+  <text x="640" y="113" class="num end k3">1<tspan class="bad">19.999999999997</tspan></text>
+  <text x="640" y="113" class="num end k4">1<tspan class="bad">59.999999999995</tspan></text>
+  <text x="640" y="113" class="num end k5"><tspan class="bad">199.999999999993</tspan></text>
+  <text x="640" y="113" class="num end k6">2<tspan class="bad">39.999999999991</tspan></text>
+  <text x="640" y="113" class="num end k7">2<tspan class="bad">79.999999999995</tspan></text>
+  <text x="640" y="113" class="num end k8">320.00000000000<tspan class="bad">4</tspan></text>
+  <text x="640" y="113" class="num end k9">360.0000000000<tspan class="bad">13</tspan></text>
+  <text x="640" y="113" class="num end k10">400.0000000000<tspan class="bad">22</tspan></text>
+  <text x="640" y="113" class="num end k11">440.0000000000<tspan class="bad">32</tspan></text>
+  <text x="640" y="113" class="num end k12">480.0000000000<tspan class="bad">41</tspan></text>
+  <text x="640" y="113" class="num end k13">520.0000000000<tspan class="bad">50</tspan></text>
+  <text x="640" y="113" class="num end k14">560.0000000000<tspan class="bad">59</tspan></text>
+  <text x="640" y="113" class="num end k15">600.0000000000<tspan class="bad">68</tspan></text>
+  <text x="640" y="113" class="num end k16">640.0000000000<tspan class="bad">77</tspan></text>
+  <text x="640" y="113" class="num end k17">680.0000000000<tspan class="bad">86</tspan></text>
+  <text x="640" y="113" class="num end k18">720.0000000000<tspan class="bad">95</tspan></text>
+  <text x="640" y="113" class="num end k19">760.000000000<tspan class="bad">104</tspan></text>
+  <text x="640" y="113" class="num end k20">800.000000000<tspan class="bad">113</tspan></text>
+  <text x="640" y="113" class="num end k21">840.000000000<tspan class="bad">122</tspan></text>
+  <text x="640" y="113" class="num end k22">880.000000000<tspan class="bad">132</tspan></text>
+  <text x="640" y="113" class="num end k23">920.000000000<tspan class="bad">141</tspan></text>
+  <text x="640" y="113" class="num end k24">960.000000000<tspan class="bad">150</tspan></text>
+  <text x="640" y="113" class="num end k25">1000.000000000<tspan class="bad">159</tspan></text>
+  <text x="0" y="156"><tspan class="num">0.125</tspan></text>
+  <text x="56" y="156" class="hot k25">exact</text>
+  <text x="0" y="184" class="soft">32-bit floats</text>
+  <rect x="112" y="171" width="340" height="16" rx="2" fill="#eee"/>
+  <rect x="112" y="171" width="340" height="16" rx="2" fill="#2f45d8" class="k26" style="transform-origin: 112px 0" opacity="0.75"/>
+  <text x="640" y="184" class="num end k0">0.000000</text>
+  <text x="640" y="184" class="num end k1">50.000000</text>
+  <text x="640" y="184" class="num end k2">100.000000</text>
+  <text x="640" y="184" class="num end k3">150.000000</text>
+  <text x="640" y="184" class="num end k4">200.000000</text>
+  <text x="640" y="184" class="num end k5">250.000000</text>
+  <text x="640" y="184" class="num end k6">300.000000</text>
+  <text x="640" y="184" class="num end k7">350.000000</text>
+  <text x="640" y="184" class="num end k8">400.000000</text>
+  <text x="640" y="184" class="num end k9">450.000000</text>
+  <text x="640" y="184" class="num end k10">500.000000</text>
+  <text x="640" y="184" class="num end k11">550.000000</text>
+  <text x="640" y="184" class="num end k12">600.000000</text>
+  <text x="640" y="184" class="num end k13">650.000000</text>
+  <text x="640" y="184" class="num end k14">700.000000</text>
+  <text x="640" y="184" class="num end k15">750.000000</text>
+  <text x="640" y="184" class="num end k16">800.000000</text>
+  <text x="640" y="184" class="num end k17">850.000000</text>
+  <text x="640" y="184" class="num end k18">900.000000</text>
+  <text x="640" y="184" class="num end k19">950.000000</text>
+  <text x="640" y="184" class="num end k20">1000.000000</text>
+  <text x="640" y="184" class="num end k21">1050.000000</text>
+  <text x="640" y="184" class="num end k22">1100.000000</text>
+  <text x="640" y="184" class="num end k23">1150.000000</text>
+  <text x="640" y="184" class="num end k24">1200.000000</text>
+  <text x="640" y="184" class="num end k25">1250.000000</text>
+  <text x="0" y="211" class="soft">64-bit floats</text>
+  <rect x="112" y="198" width="340" height="16" rx="2" fill="#eee"/>
+  <rect x="112" y="198" width="340" height="16" rx="2" fill="#2f45d8" class="k26" style="transform-origin: 112px 0" opacity="0.75"/>
+  <text x="640" y="211" class="num end k0">0.000000000000</text>
+  <text x="640" y="211" class="num end k1">50.000000000000</text>
+  <text x="640" y="211" class="num end k2">100.000000000000</text>
+  <text x="640" y="211" class="num end k3">150.000000000000</text>
+  <text x="640" y="211" class="num end k4">200.000000000000</text>
+  <text x="640" y="211" class="num end k5">250.000000000000</text>
+  <text x="640" y="211" class="num end k6">300.000000000000</text>
+  <text x="640" y="211" class="num end k7">350.000000000000</text>
+  <text x="640" y="211" class="num end k8">400.000000000000</text>
+  <text x="640" y="211" class="num end k9">450.000000000000</text>
+  <text x="640" y="211" class="num end k10">500.000000000000</text>
+  <text x="640" y="211" class="num end k11">550.000000000000</text>
+  <text x="640" y="211" class="num end k12">600.000000000000</text>
+  <text x="640" y="211" class="num end k13">650.000000000000</text>
+  <text x="640" y="211" class="num end k14">700.000000000000</text>
+  <text x="640" y="211" class="num end k15">750.000000000000</text>
+  <text x="640" y="211" class="num end k16">800.000000000000</text>
+  <text x="640" y="211" class="num end k17">850.000000000000</text>
+  <text x="640" y="211" class="num end k18">900.000000000000</text>
+  <text x="640" y="211" class="num end k19">950.000000000000</text>
+  <text x="640" y="211" class="num end k20">1000.000000000000</text>
+  <text x="640" y="211" class="num end k21">1050.000000000000</text>
+  <text x="640" y="211" class="num end k22">1100.000000000000</text>
+  <text x="640" y="211" class="num end k23">1150.000000000000</text>
+  <text x="640" y="211" class="num end k24">1200.000000000000</text>
+  <text x="640" y="211" class="num end k25">1250.000000000000</text>
+</svg>

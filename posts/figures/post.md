@@ -57,6 +57,35 @@ and in @fig:stepsize the two sides take their steps together.
 
 ![Gradient descent on $x^2$, eight steps each. The step size is 0.15 on the left and 1.05 on the right.](stepsize.svg){#fig:stepsize}
 
+### Made of words and numbers
+
+Often the thing worth watching is text. These five are layouts to reuse, and any of
+them could open a post. New words come in blue and turn black, so the eye follows
+the newest one.
+
+**One source, two results.** For when the same input goes well one way and badly the
+other. The verdict only appears at the end.
+
+![One message sent twice over a wire that flips 1% of its bits, marked by the ticks. Sent bare, every flip is a wrong letter. A Hamming code adds three bits to every four and can undo one flip in each group. At this rate it repairs the whole message about 7 times in 10; this is one of those.](noise.svg){#fig:noise}
+
+**Racing bars.** For when the runs look alike and the difference is in the result.
+
+![Adding 0.1 ten thousand times drifts, because 0.1 has no exact form in binary. Adding 0.125 does not, because it is exactly one eighth. Digits that differ from the true total are red.](drift.svg){#fig:drift}
+
+**Side by side logs.** For when two methods agree but one takes much longer. The dull
+middle is skipped and the bar shows how much of it there was.
+
+![The greatest common divisor of 7416 and 42, found by subtracting and by taking remainders.](gcd.svg){#fig:gcd}
+
+**Filling in.** For text that arrives out of order, with the dots counting the steps.
+
+![The opening of the Gettysburg Address, filled in over ten steps, starting with the words that occur most often in it.](fill.svg){#fig:fill}
+
+**Tiles.** For small things that move or get swapped, with an outline on the pair in
+question.
+
+![Two ways to sort six words. The list starts out nearly in order, which is where insertion sort does best.](sorts.svg){#fig:sorts}
+
 ## Figures that stay still
 
 A **method diagram** names things by their symbols, the same ones the text uses,

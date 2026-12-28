@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 268" width="720" height="268">
+  <!-- One message sent twice over a wire that flips 1% of its bits. Letters are five bits;
+       the second copy is sent in a Hamming(7,4) code. The ticks are the bits that flipped. -->
+  <style>
+    text { font: 16px Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif; fill: #1a1a1a; }
+    .num { font-family: figure-math, serif; font-size: 18px; } .var { font-family: figure-math, serif; font-style: italic; font-size: 18px; }
+    .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
+    .bad { fill: #c8452f; }
+    .k0 { animation: k0 11.1s step-end infinite; } @keyframes k0 { 0% { opacity: 0; } 62.16% { opacity: 1; } }
+    .k1 { animation: k1 11.1s step-end infinite; } @keyframes k1 { 0% { opacity: 0; } 0% { opacity: 1; fill: #2f45d8; } 2.7% { opacity: 1; fill: #1a1a1a; } }
+    .k2 { animation: k2 11.1s step-end infinite; } @keyframes k2 { 0% { opacity: 0; } 2.7% { opacity: 1; fill: #2f45d8; } 5.41% { opacity: 1; fill: #1a1a1a; } }
+    .k3 { animation: k3 11.1s step-end infinite; } @keyframes k3 { 0% { opacity: 0; } 5.41% { opacity: 1; fill: #2f45d8; } 8.11% { opacity: 1; fill: #1a1a1a; } }
+    .k4 { animation: k4 11.1s step-end infinite; } @keyframes k4 { 0% { opacity: 0; } 8.11% { opacity: 1; fill: #2f45d8; } 10.81% { opacity: 1; fill: #1a1a1a; } }
+    .k5 { animation: k5 11.1s step-end infinite; } @keyframes k5 { 0% { opacity: 0; } 10.81% { opacity: 1; fill: #2f45d8; } 13.51% { opacity: 1; fill: #1a1a1a; } }
+    .k6 { animation: k6 11.1s step-end infinite; } @keyframes k6 { 0% { opacity: 0; } 13.51% { opacity: 1; fill: #2f45d8; } 16.22% { opacity: 1; fill: #1a1a1a; } }
+    .k7 { animation: k7 11.1s step-end infinite; } @keyframes k7 { 0% { opacity: 0; } 16.22% { opacity: 1; fill: #2f45d8; } 18.92% { opacity: 1; fill: #1a1a1a; } }
+    .k8 { animation: k8 11.1s step-end infinite; } @keyframes k8 { 0% { opacity: 0; } 18.92% { opacity: 1; fill: #2f45d8; } 21.62% { opacity: 1; fill: #1a1a1a; } }
+    .k9 { animation: k9 11.1s step-end infinite; } @keyframes k9 { 0% { opacity: 0; } 21.62% { opacity: 1; fill: #2f45d8; } 24.32% { opacity: 1; fill: #1a1a1a; } }
+    .k10 { animation: k10 11.1s step-end infinite; } @keyframes k10 { 0% { opacity: 0; } 24.32% { opacity: 1; fill: #2f45d8; } 27.03% { opacity: 1; fill: #1a1a1a; } }
+    .k11 { animation: k11 11.1s step-end infinite; } @keyframes k11 { 0% { opacity: 0; } 27.03% { opacity: 1; fill: #2f45d8; } 29.73% { opacity: 1; fill: #1a1a1a; } }
+    .k12 { animation: k12 11.1s step-end infinite; } @keyframes k12 { 0% { opacity: 0; } 29.73% { opacity: 1; fill: #2f45d8; } 32.43% { opacity: 1; fill: #1a1a1a; } }
+    .k13 { animation: k13 11.1s step-end infinite; } @keyframes k13 { 0% { opacity: 0; } 32.43% { opacity: 1; fill: #2f45d8; } 35.14% { opacity: 1; fill: #1a1a1a; } }
+    .k14 { animation: k14 11.1s step-end infinite; } @keyframes k14 { 0% { opacity: 0; } 35.14% { opacity: 1; fill: #2f45d8; } 37.84% { opacity: 1; fill: #1a1a1a; } }
+    .k15 { animation: k15 11.1s step-end infinite; } @keyframes k15 { 0% { opacity: 0; } 37.84% { opacity: 1; fill: #2f45d8; } 40.54% { opacity: 1; fill: #1a1a1a; } }
+    .k16 { animation: k16 11.1s step-end infinite; } @keyframes k16 { 0% { opacity: 0; } 40.54% { opacity: 1; fill: #2f45d8; } 43.24% { opacity: 1; fill: #1a1a1a; } }
+    .k17 { animation: k17 11.1s step-end infinite; } @keyframes k17 { 0% { opacity: 0; } 43.24% { opacity: 1; fill: #2f45d8; } 45.95% { opacity: 1; fill: #1a1a1a; } }
+    .k18 { animation: k18 11.1s step-end infinite; } @keyframes k18 { 0% { opacity: 0; } 45.95% { opacity: 1; fill: #2f45d8; } 48.65% { opacity: 1; fill: #1a1a1a; } }
+    .k19 { animation: k19 11.1s step-end infinite; } @keyframes k19 { 0% { opacity: 0; } 48.65% { opacity: 1; fill: #2f45d8; } 51.35% { opacity: 1; fill: #1a1a1a; } }
+    .k20 { animation: k20 11.1s step-end infinite; } @keyframes k20 { 0% { opacity: 0; } 51.35% { opacity: 1; fill: #2f45d8; } 54.05% { opacity: 1; fill: #1a1a1a; } }
+    .k21 { animation: k21 11.1s step-end infinite; } @keyframes k21 { 0% { opacity: 0; } 54.05% { opacity: 1; fill: #2f45d8; } 56.76% { opacity: 1; fill: #1a1a1a; } }
+    .k22 { animation: k22 11.1s step-end infinite; } @keyframes k22 { 0% { opacity: 0; } 56.76% { opacity: 1; fill: #2f45d8; } 59.46% { opacity: 1; fill: #1a1a1a; } }
+    .k23 { animation: k23 11.1s step-end infinite; } @keyframes k23 { 0% { opacity: 0; } 59.46% { opacity: 1; fill: #2f45d8; } 62.16% { opacity: 1; fill: #1a1a1a; } }
+    .k24 { animation: k24 11.1s step-end infinite; } @keyframes k24 { 0% { opacity: 0; } 65.77% { opacity: 1; } }
+    .k25 { animation: k25 11.1s step-end infinite; } @keyframes k25 { 0% { opacity: 0; } 3.6% { opacity: 1; fill: #2f45d8; } 6.31% { opacity: 1; fill: #1a1a1a; } }
+    .k26 { animation: k26 11.1s step-end infinite; } @keyframes k26 { 0% { opacity: 0; } 6.31% { opacity: 1; fill: #2f45d8; } 9.01% { opacity: 1; fill: #1a1a1a; } }
+    .k27 { animation: k27 11.1s step-end infinite; } @keyframes k27 { 0% { opacity: 0; } 9.01% { opacity: 1; fill: #2f45d8; } 11.71% { opacity: 1; fill: #1a1a1a; } }
+    .k28 { animation: k28 11.1s step-end infinite; } @keyframes k28 { 0% { opacity: 0; } 11.71% { opacity: 1; fill: #2f45d8; } 14.41% { opacity: 1; fill: #1a1a1a; } }
+    .k29 { animation: k29 11.1s step-end infinite; } @keyframes k29 { 0% { opacity: 0; } 14.41% { opacity: 1; fill: #2f45d8; } 17.12% { opacity: 1; fill: #1a1a1a; } }
+    .k30 { animation: k30 11.1s step-end infinite; } @keyframes k30 { 0% { opacity: 0; } 17.12% { opacity: 1; fill: #2f45d8; } 19.82% { opacity: 1; fill: #1a1a1a; } }
+    .k31 { animation: k31 11.1s step-end infinite; } @keyframes k31 { 0% { opacity: 0; } 19.82% { opacity: 1; fill: #2f45d8; } 22.52% { opacity: 1; fill: #1a1a1a; } }
+    .k32 { animation: k32 11.1s step-end infinite; } @keyframes k32 { 0% { opacity: 0; } 22.52% { opacity: 1; fill: #2f45d8; } 25.23% { opacity: 1; fill: #1a1a1a; } }
+    .k33 { animation: k33 11.1s step-end infinite; } @keyframes k33 { 0% { opacity: 0; } 25.23% { opacity: 1; fill: #2f45d8; } 27.93% { opacity: 1; fill: #1a1a1a; } }
+    .k34 { animation: k34 11.1s step-end infinite; } @keyframes k34 { 0% { opacity: 0; } 27.93% { opacity: 1; fill: #2f45d8; } 30.63% { opacity: 1; fill: #1a1a1a; } }
+    .k35 { animation: k35 11.1s step-end infinite; } @keyframes k35 { 0% { opacity: 0; } 30.63% { opacity: 1; fill: #2f45d8; } 33.33% { opacity: 1; fill: #1a1a1a; } }
+    .k36 { animation: k36 11.1s step-end infinite; } @keyframes k36 { 0% { opacity: 0; } 33.33% { opacity: 1; fill: #2f45d8; } 36.04% { opacity: 1; fill: #1a1a1a; } }
+    .k37 { animation: k37 11.1s step-end infinite; } @keyframes k37 { 0% { opacity: 0; } 36.04% { opacity: 1; fill: #2f45d8; } 38.74% { opacity: 1; fill: #1a1a1a; } }
+    .k38 { animation: k38 11.1s step-end infinite; } @keyframes k38 { 0% { opacity: 0; } 38.74% { opacity: 1; fill: #2f45d8; } 41.44% { opacity: 1; fill: #1a1a1a; } }
+    .k39 { animation: k39 11.1s step-end infinite; } @keyframes k39 { 0% { opacity: 0; } 41.44% { opacity: 1; fill: #2f45d8; } 44.14% { opacity: 1; fill: #1a1a1a; } }
+    .k40 { animation: k40 11.1s step-end infinite; } @keyframes k40 { 0% { opacity: 0; } 44.14% { opacity: 1; fill: #2f45d8; } 46.85% { opacity: 1; fill: #1a1a1a; } }
+    .k41 { animation: k41 11.1s step-end infinite; } @keyframes k41 { 0% { opacity: 0; } 46.85% { opacity: 1; fill: #2f45d8; } 49.55% { opacity: 1; fill: #1a1a1a; } }
+    .k42 { animation: k42 11.1s step-end infinite; } @keyframes k42 { 0% { opacity: 0; } 49.55% { opacity: 1; fill: #2f45d8; } 52.25% { opacity: 1; fill: #1a1a1a; } }
+    .k43 { animation: k43 11.1s step-end infinite; } @keyframes k43 { 0% { opacity: 0; } 52.25% { opacity: 1; fill: #2f45d8; } 54.95% { opacity: 1; fill: #1a1a1a; } }
+    .k44 { animation: k44 11.1s step-end infinite; } @keyframes k44 { 0% { opacity: 0; } 54.95% { opacity: 1; fill: #2f45d8; } 57.66% { opacity: 1; fill: #1a1a1a; } }
+    .k45 { animation: k45 11.1s step-end infinite; } @keyframes k45 { 0% { opacity: 0; } 57.66% { opacity: 1; fill: #2f45d8; } 60.36% { opacity: 1; fill: #1a1a1a; } }
+    .k46 { animation: k46 11.1s step-end infinite; } @keyframes k46 { 0% { opacity: 0; } 60.36% { opacity: 1; fill: #2f45d8; } 63.06% { opacity: 1; fill: #1a1a1a; } }
+    .k47 { animation: k47 11.1s step-end infinite; } @keyframes k47 { 0% { opacity: 0; } 63.06% { opacity: 1; fill: #2f45d8; } 65.77% { opacity: 1; fill: #1a1a1a; } }
+    .k48 { animation: k48 11.1s linear infinite; } @keyframes k48 { 0% { transform: scaleX(0); } 3.6% { transform: scaleX(0); } 65.77% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
+    .k49 { animation: k49 11.1s step-end infinite; } @keyframes k49 { 0% { opacity: 0; } 4.59% { opacity: 1; } }
+    .k50 { animation: k50 11.1s step-end infinite; } @keyframes k50 { 0% { opacity: 0; } 19.73% { opacity: 1; } }
+    .k51 { animation: k51 11.1s step-end infinite; } @keyframes k51 { 0% { opacity: 0; } 27.21% { opacity: 1; } }
+    .k52 { animation: k52 11.1s step-end infinite; } @keyframes k52 { 0% { opacity: 0; } 31.98% { opacity: 1; } }
+    .k53 { animation: k53 11.1s step-end infinite; } @keyframes k53 { 0% { opacity: 0; } 45.68% { opacity: 1; } }
+    .k54 { animation: k54 11.1s step-end infinite; } @keyframes k54 { 0% { opacity: 0; } 56.04% { opacity: 1; } }
+    .k55 { animation: k55 11.1s step-end infinite; } @keyframes k55 { 0% { opacity: 0; } 9.28% { opacity: 1; } }
+    .k56 { animation: k56 11.1s step-end infinite; } @keyframes k56 { 0% { opacity: 0; } 11.53% { opacity: 1; } }
+    .k57 { animation: k57 11.1s step-end infinite; } @keyframes k57 { 0% { opacity: 0; } 20.99% { opacity: 1; } }
+    .k58 { animation: k58 11.1s step-end infinite; } @keyframes k58 { 0% { opacity: 0; } 30.63% { opacity: 1; } }
+    .k59 { animation: k59 11.1s step-end infinite; } @keyframes k59 { 0% { opacity: 0; } 40.9% { opacity: 1; } }
+    .k60 { animation: k60 11.1s step-end infinite; } @keyframes k60 { 0% { opacity: 0; } 49.19% { opacity: 1; } }
+    .k61 { animation: k61 11.1s step-end infinite; } @keyframes k61 { 0% { opacity: 0; } 54.59% { opacity: 1; } }
+    .k62 { animation: k62 11.1s step-end infinite; } @keyframes k62 { 0% { opacity: 0; } 56.58% { opacity: 1; } }
+    .k63 { animation: k63 11.1s step-end infinite; } @keyframes k63 { 0% { opacity: 0; } 56.85% { opacity: 1; } }
+    .k64 { animation: k64 11.1s step-end infinite; } @keyframes k64 { 0% { opacity: 0; } 62.61% { opacity: 1; } }
+    .k65 { animation: k65 11.1s step-end infinite; } @keyframes k65 { 0% { opacity: 0; } 64.41% { opacity: 1; } }
+  </style>
+  <text x="0" y="71">sender</text>
+  <text x="290" y="71" class="soft end k0">done</text>
+  <rect x="0" y="82" width="290" height="112" rx="2" fill="#f5f5f5"/>
+  <text x="12" y="106" class="k1" textLength="8.06">a</text>
+  <text x="23.92" y="106" class="k2" textLength="59.6">message</text>
+  <text x="87.38" y="106" class="k3" textLength="29.62">sent</text>
+  <text x="120.87" y="106" class="k4" textLength="30.86">over</text>
+  <text x="155.59" y="106" class="k5" textLength="8.06">a</text>
+  <text x="167.51" y="106" class="k6" textLength="37.55">noisy</text>
+  <text x="208.92" y="106" class="k7" textLength="30.77">wire</text>
+  <text x="12" y="130" class="k8" textLength="48.45">arrives</text>
+  <text x="64.31" y="130" class="k9" textLength="31.32">with</text>
+  <text x="99.49" y="130" class="k10" textLength="37.37">some</text>
+  <text x="140.72" y="130" class="k11" textLength="13.83">of</text>
+  <text x="158.41" y="130" class="k12" textLength="17.12">its</text>
+  <text x="179.39" y="130" class="k13" textLength="44.56">letters</text>
+  <text x="12" y="154" class="k14" textLength="63.48">changed,</text>
+  <text x="79.34" y="154" class="k15" textLength="44.8">unless</text>
+  <text x="127.99" y="154" class="k16" textLength="10.21">it</text>
+  <text x="142.06" y="154" class="k17" textLength="47.77">carries</text>
+  <text x="193.7" y="154" class="k18" textLength="52.48">enough</text>
+  <text x="12" y="178" class="k19" textLength="35.95">extra</text>
+  <text x="51.81" y="178" class="k20" textLength="26.09">bits</text>
+  <text x="81.76" y="178" class="k21" textLength="14.15">to</text>
+  <text x="99.77" y="178" class="k22" textLength="42.73">repair</text>
+  <text x="146.36" y="178" class="k23" textLength="38.95">itself.</text>
+  <path d="M302 138H330" stroke="#666" stroke-width="1.5"/><path d="M338 138l-10 -5v10z" fill="#666"/>
+  <text x="320" y="162" class="soft mid">noise</text>
+  <text x="350" y="16">received, letters sent bare</text>
+  <text x="720" y="16" class="bad end k24">6 letters wrong</text>
+  <rect x="350" y="26" width="370" height="82" rx="2" fill="#f5f5f5"/>
+  <text x="362" y="49" class="k25" textLength="8.06">a</text>
+  <text x="373.92" y="49" class="k26" textLength="49.82"><tspan class="bad">.</tspan>essage</text>
+  <text x="427.6" y="49" class="k27" textLength="29.62">sent</text>
+  <text x="461.09" y="49" class="k28" textLength="30.86">over</text>
+  <text x="495.8" y="49" class="k29" textLength="8.06">a</text>
+  <text x="507.73" y="49" class="k30" textLength="37.55">noisy</text>
+  <text x="549.14" y="49" class="k31" textLength="30.77">wire</text>
+  <text x="583.77" y="49" class="k32" textLength="45.08"><tspan class="bad">i</tspan>rrives</text>
+  <text x="632.71" y="49" class="k33" textLength="31.32">with</text>
+  <text x="667.89" y="49" class="k34" textLength="31.9">so<tspan class="bad">o</tspan>e</text>
+  <text x="362" y="73" class="k35" textLength="13.83">of</text>
+  <text x="379.69" y="73" class="k36" textLength="17.12">its</text>
+  <text x="400.67" y="73" class="k37" textLength="49.12"><tspan class="bad">p</tspan>etters</text>
+  <text x="453.66" y="73" class="k38" textLength="63.48">changed,</text>
+  <text x="520.99" y="73" class="k39" textLength="44.8">unless</text>
+  <text x="569.65" y="73" class="k40" textLength="10.21">it</text>
+  <text x="583.72" y="73" class="k41" textLength="46.98">c<tspan class="bad">c</tspan>rries</text>
+  <text x="634.55" y="73" class="k42" textLength="52.48">enough</text>
+  <text x="362" y="97" class="k43" textLength="35.95">extra</text>
+  <text x="401.81" y="97" class="k44" textLength="29.75">bi<tspan class="bad">d</tspan>s</text>
+  <text x="435.42" y="97" class="k45" textLength="14.15">to</text>
+  <text x="453.43" y="97" class="k46" textLength="42.73">repair</text>
+  <text x="500.02" y="97" class="k47" textLength="38.95">itself.</text>
+  <rect x="350" y="113" width="370" height="7" rx="2" fill="#e2e2e2"/>
+  <rect x="350" y="113" width="370" height="7" rx="2" fill="#bbb" class="k48" style="transform-origin: 350px 0"/>
+  <rect x="354.78" y="111" width="2.5" height="11" rx="0" fill="#c8452f" class="k49"/>
+  <rect x="444.97" y="111" width="2.5" height="11" rx="0" fill="#c8452f" class="k50"/>
+  <rect x="489.48" y="111" width="2.5" height="11" rx="0" fill="#c8452f" class="k51"/>
+  <rect x="517.81" y="111" width="2.5" height="11" rx="0" fill="#c8452f" class="k52"/>
+  <rect x="599.33" y="111" width="2.5" height="11" rx="0" fill="#c8452f" class="k53"/>
+  <rect x="661.19" y="111" width="2.5" height="11" rx="0" fill="#c8452f" class="k54"/>
+  <text x="350" y="158">received, with a Hamming code</text>
+  <text x="720" y="158" class="hot end k24">all repaired</text>
+  <rect x="350" y="168" width="370" height="82" rx="2" fill="#f5f5f5"/>
+  <text x="362" y="191" class="k25" textLength="8.06">a</text>
+  <text x="373.92" y="191" class="k26" textLength="59.6">message</text>
+  <text x="437.38" y="191" class="k27" textLength="29.62">sent</text>
+  <text x="470.87" y="191" class="k28" textLength="30.86">over</text>
+  <text x="505.59" y="191" class="k29" textLength="8.06">a</text>
+  <text x="517.51" y="191" class="k30" textLength="37.55">noisy</text>
+  <text x="558.92" y="191" class="k31" textLength="30.77">wire</text>
+  <text x="593.55" y="191" class="k32" textLength="48.45">arrives</text>
+  <text x="645.87" y="191" class="k33" textLength="31.32">with</text>
+  <text x="362" y="215" class="k34" textLength="37.37">some</text>
+  <text x="403.23" y="215" class="k35" textLength="13.83">of</text>
+  <text x="420.91" y="215" class="k36" textLength="17.12">its</text>
+  <text x="441.9" y="215" class="k37" textLength="44.56">letters</text>
+  <text x="490.32" y="215" class="k38" textLength="63.48">changed,</text>
+  <text x="557.66" y="215" class="k39" textLength="44.8">unless</text>
+  <text x="606.31" y="215" class="k40" textLength="10.21">it</text>
+  <text x="620.38" y="215" class="k41" textLength="47.77">carries</text>
+  <text x="362" y="239" class="k42" textLength="52.48">enough</text>
+  <text x="418.34" y="239" class="k43" textLength="35.95">extra</text>
+  <text x="458.15" y="239" class="k44" textLength="26.09">bits</text>
+  <text x="488.09" y="239" class="k45" textLength="14.15">to</text>
+  <text x="506.1" y="239" class="k46" textLength="42.73">repair</text>
+  <text x="552.7" y="239" class="k47" textLength="38.95">itself.</text>
+  <rect x="350" y="255" width="370" height="7" rx="2" fill="#e2e2e2"/>
+  <rect x="350" y="255" width="370" height="7" rx="2" fill="#bbb" class="k48" style="transform-origin: 350px 0"/>
+  <rect x="383.03" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k55"/>
+  <rect x="396.24" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k56"/>
+  <rect x="452.4" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k57"/>
+  <rect x="509.88" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k58"/>
+  <rect x="571" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k59"/>
+  <rect x="620.55" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k60"/>
+  <rect x="652.27" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k61"/>
+  <rect x="664.49" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k62"/>
+  <rect x="666.14" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k63"/>
+  <rect x="700.17" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k64"/>
+  <rect x="710.74" y="253" width="2.5" height="11" rx="0" fill="#2f45d8" class="k65"/>
+</svg>
