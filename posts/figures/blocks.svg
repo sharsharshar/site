@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 216" width="560" height="216">
+  <!-- A block diagram: plain boxes, one of them in blue because it is the part being discussed. -->
+  <style>
+    text { font: 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1a1a1a; }
+    .soft { fill: #666; } .strong { font-weight: 600; } .mid { text-anchor: middle; } .end { text-anchor: end; }
+    .num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+  <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#666"/></marker></defs>
+  <rect x="200" y="1" width="160" height="46" rx="3" fill="#fff" stroke="#1a1a1a"/><text class="mid" x="280" y="29">weights</text>
+  <rect x="1" y="91" width="130" height="60" rx="3" fill="#fff" stroke="#1a1a1a"/><text class="mid" x="66" y="118">inputs</text><text class="mid soft" x="66" y="137">from the host</text>
+  <rect x="200" y="91" width="160" height="60" rx="3" fill="#e4e8fb" stroke="#2f45d8"/><text class="mid" x="280" y="118">multiply array</text><text class="mid soft" x="280" y="137">3 by 3 cells</text>
+  <rect x="429" y="91" width="130" height="60" rx="3" fill="#fff" stroke="#1a1a1a"/><text class="mid" x="494" y="118">totals</text><text class="mid soft" x="494" y="137">one per cell</text>
+  <path d="M280 47V89" fill="none" stroke="#666" stroke-width="1.5" marker-end="url(#tip)"/>
+  <path d="M131 121H198" fill="none" stroke="#666" stroke-width="1.5" marker-end="url(#tip)"/>
+  <path d="M360 121H427" fill="none" stroke="#666" stroke-width="1.5" marker-end="url(#tip)"/>
+  <path d="M494 151V190H66V153" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#tip)"/>
+  <text class="soft mid" x="280" y="209">the next layer starts from these totals</text>
+</svg>
