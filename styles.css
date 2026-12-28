@@ -97,12 +97,14 @@ blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(-
 .csl-entry { margin-bottom: 0.6rem; padding-left: 1.5rem; text-indent: -1.5rem; }
 
 /* the home page's sections and its dated list of posts: a <dl> with the
-   date as the term. Posts keep ordinary definition lists. */
+   date as the term, and the kind of post flush right if the post names one.
+   Posts keep ordinary definition lists. */
 body:not(.paper) h2 { font-size: 1.3rem; }
-body:not(.paper) dl { display: grid; grid-template-columns: 7rem 1fr; gap: 0.5rem 1rem; align-items: baseline; }
+body:not(.paper) dl { display: grid; grid-template-columns: 7rem 1fr auto; gap: 0.5rem 1rem; align-items: baseline; }
 body:not(.paper) dt { grid-column: 1; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
 body:not(.paper) dd { grid-column: 2; margin: 0; }
 body:not(.paper) dd p { margin: 0; }
+body:not(.paper) .kind { grid-column: 3; font-size: 0.9rem; color: var(--muted); white-space: nowrap; text-align: right; }
 
 
 /* sidenotes. Markdown footnotes land here: in the margin when there is one,

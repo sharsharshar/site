@@ -27,6 +27,7 @@ ROOT = HERE.parents[1]
 POSTS = ROOT / "posts"
 OUT = ROOT / "_site"
 AUTHOR = "Vikshar Rajesh"  # the byline of a post that names no author
+KINDS = ("prose", "writeup")  # what a post's `type:` can be; the home page shows it beside the title
 KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/"
 LISTING = re.compile(r"(<!-- posts\b.*?-->\n).*?(<!-- /posts -->)", re.S)  # where index.html lists the posts
 
@@ -55,6 +56,8 @@ def read_post(folder):
         date = datetime.date.fromisoformat(str(meta["date"]))
     except ValueError:
         sys.exit(f"{name}/{sources[0].name}: write the date as YYYY-MM-DD")
+    if "type" in meta and meta["type"] not in KINDS:
+        sys.exit(f"{name}/{sources[0].name}: `type:` is {meta['type']!r}, and it can be {' or '.join(KINDS)}")
     return sources[0], meta, date
 
 
@@ -89,7 +92,8 @@ def build(drafts):
         title = meta["title"] + (" (draft)" if meta.get("draft") else "")
         entries.append((date, folder.name,
                         f'<dt><time datetime="{date}">{date:%B} {date.year}</time></dt>\n'
-                        f'<dd><a href="posts/{folder.name}/">{title}</a></dd>\n'))
+                        f'<dd><a href="posts/{folder.name}/">{title}</a></dd>\n'
+                        + (f'<dd class="kind">[{meta["type"]}]</dd>\n' if "type" in meta else "")))
 
     # the home page, with the posts listed newest first
     home = (ROOT / "index.html").read_text("utf-8")

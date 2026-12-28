@@ -1,6 +1,7 @@
 ---
 title: "Example: everything a post can do"
 date: 2026-12-20
+type: writeup
 author:
   - Vikshar Rajesh
   - "[A. Coauthor](https://example.com)"
@@ -26,7 +27,8 @@ Only `title` and `date` are required in the block at the top of the file;
 everything else there is optional. `hero` names an opening graphic shown under
 the title, which can be an image, a gif, or an `.mp4` or `.webm` video that
 plays on a loop. `links` is a list of buttons, such as a paper, a poster and
-the code, shown in the order they are written.
+the code, shown in the order they are written. `type` says what kind of post
+this is, `prose` or `writeup`, and the home page shows it beside the title.
 
 [^margin]: Like this one. On a wide screen it sits in the margin beside the
     line that refers to it; on a phone it stays hidden until its number is

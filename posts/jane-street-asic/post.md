@@ -1,6 +1,7 @@
 ---
 title: Jane Street ASIC Challenge
 date: 2026-08-30
+type: writeup
 screenshots: true
 ---
 
