@@ -58,6 +58,178 @@ local function read_footnotes()
   file:close()
 end
 
+-- Math on a line of an algorithm needs no dollar signs. plain_math finds it and
+-- puts them in: single letters with their subscripts (X, h_i, x^2), \commands,
+-- and the symbols below. Longer words, such as SelectSeed, are left alone.
+local symbols = { -- what is typed, what it becomes, longest first
+  { "...", "\\ldots" }, { "<-", "\\gets" }, { "->", "\\to" }, { "<=", "\\le" }, { ">=", "\\ge" },
+  { "!=", "\\ne" }, { "==", "\\mathrel{==}" }, { ":=", ":=" }, { "..", "\\ldots" },
+  { "<", "<" }, { ">", ">" }, { "=", "=" }, { "*", "\\cdot" }, { "+", "+" }, { "-", "-" }, { "/", "/" },
+}
+local brackets = { ["("] = "(", [")"] = ")", ["["] = "[", ["]"] = "]", ["{"] = "\\{", ["}"] = "\\}", ["|"] = "|", [","] = "," }
+local weak = { ["+"] = true, ["-"] = true, ["/"] = true, [".."] = true, ["..."] = true } -- also punctuation, so math only beside math
+
+-- Splits a line into tokens. One with `tex` can be part of a formula.
+local function tokens(line)
+  local out, at = pandoc.List(), 1
+  local function take(pattern) return line:match("^" .. pattern, at) end
+  local function add(src, kind, tex)
+    out:insert { src = src, kind = kind, tex = tex }
+    at = at + #src
+  end
+  while at <= #line do
+    local before = at == 1 and " " or line:sub(at - 1, at - 1)
+    local s = take("%s+")
+    if s then add(s, "space") goto next end
+    s = take("%$%S%$") or take("%$%S[^$]-%S%$")
+    if s then add(s, "atom", s:sub(2, -2)) goto next end
+    -- markdown that is not to be touched: code, notes, links, addresses, citations, emphasis, e.g.
+    s = take("`[^`]*`") or take("%[%^[^%]]+%]") or take("%[[^%]]*%]%([^%s)]*[/#.][^%s)]*%)") or take("%[@[^%]]+%]")
+      or take("%a+://%S+") or take("@%a[%w:_-]*") or take("//") or take("%a%.%a%.")
+      or (before:match("[%s(]") and (take("%*%*%S[^*]*%*%*") or take("%*[^%s*][^*]*%*")))
+    if s then add(s, "text") goto next end
+    s = take("\\%a+")
+    if s then
+      while true do -- its arguments
+        local more = line:match("^%b{}", at + #s) or (line:sub(at + #s, at + #s) == "[" and line:match("^%b[]%b{}", at + #s))
+        if not more then break end
+        s = s .. more
+      end
+      add(s, "command", s)
+      goto next
+    end
+    s = take("\\.")
+    if s then add(s, "text") goto next end
+    if take("%$") then
+      out:insert { src = "\\$", kind = "text" }
+      at = at + 1
+      goto next
+    end
+    s = take("%d+%.?%d+") or take("%d+")
+    if s then
+      local unit = line:match("^%a%a+", at + #s) -- 32kb
+      if unit then add(s .. unit, "text") else add(s, "number", s) end
+      goto next
+    end
+    s = take("[%a\128-\255][%w\128-\255]*")
+    if s and #s == 1 and (before == "'" or line:match("^'%a%a", at + 1)) then -- x's, d'accord
+      add(s, "word")
+      goto next
+    elseif s and #s == 1 then
+      local src, tex = s, s
+      while true do -- subscripts and superscripts
+        local mark, sub = line:match("^([_^])(%b{})", at + #src)
+        if not mark then mark, sub = line:match("^([_^])(%w+)", at + #src) end
+        if not mark then break end
+        src = src .. mark .. sub
+        if sub:match("^%a%a%a+$") then sub = "{\\mathrm{" .. sub .. "}}" elseif sub:sub(1, 1) ~= "{" then sub = "{" .. sub .. "}" end
+        tex = tex .. mark .. sub
+      end
+      local prime = line:match("^'+", at + #src)
+      if prime and not line:match("^%a", at + #src + #prime) then src, tex = src .. prime, tex .. prime end
+      add(src, "letter", tex)
+      s = take("%-%a%a+") -- the rest of "i-th"
+      if s then add(s, "text") end
+      goto next
+    elseif s then
+      while true do -- the rest of "non-null", "don't", "total_area"
+        local more = line:match("^[-'_][%w\128-\255]+", at + #s)
+        if not more then break end
+        s = s .. more
+      end
+      add(s, "word")
+      goto next
+    end
+    s = take("%^%b{}") or take("%^%w+") -- (X + 1)^2
+    if s then add(s, "command", s:sub(2, 2) == "{" and s or "^{" .. s:sub(2) .. "}") goto next end
+    for _, symbol in ipairs(symbols) do
+      if line:sub(at, at + #symbol[1] - 1) == symbol[1] then
+        add(symbol[1], "symbol", symbol[2])
+        goto next
+      end
+    end
+    s = line:sub(at, at)
+    add(s, brackets[s] and "bracket" or "text", brackets[s])
+    ::next::
+  end
+  return out
+end
+
+local after_variable = pandoc.List { "then", "do", "and", "or", "to", "in", "is", "by" }
+
+local function plain_math(line)
+  local all = tokens(line)
+  -- "a" and "I" with a word after them are English
+  for i, t in ipairs(all) do
+    local space, word = all[i + 1], all[i + 2]
+    if (t.src == "a" or t.src == "I") and space and space.kind == "space" and word
+      and (word.kind == "word" and not after_variable:includes(word.src) or word.kind == "letter" or word.kind == "text" and word.src ~= "//") then
+      t.kind, t.tex = "word", nil
+    end
+  end
+
+  local out, i = {}, 1
+  local function write(from, to)
+    for k = from, to do out[#out + 1] = all[k].src end
+  end
+  while i <= #all do
+    if not all[i].tex then
+      write(i, i)
+      i = i + 1
+    else
+      -- the longest run of math from here
+      local first, last = i, i
+      for k = i + 1, #all do
+        if all[k].tex then last = k elseif all[k].kind ~= "space" then break end
+      end
+      i = last + 1
+      -- less the commas and unmatched brackets at its ends, which belong to the sentence
+      local from, to = first, last
+      local function depth()
+        local n = 0
+        for k = from, to do n = n + (all[k].src:match("^[(%[{]$") and 1 or all[k].src:match("^[)%]}]$") and -1 or 0) end
+        return n
+      end
+      local function loose(k, open)
+        return all[k].kind == "space" or all[k].src == ","
+          or all[k].src:match(open and "^[(%[{]$" or "^[)%]}]$") and (open and depth() > 0 or not open and depth() < 0)
+      end
+      while from <= to and loose(from, true) do from = from + 1 end
+      while to >= from and loose(to, false) do to = to - 1 end
+
+      local certain, number, sign = false, false, false
+      for k = from, to do
+        local t = all[k]
+        if t.kind == "number" then number = true
+        elseif t.kind == "symbol" and weak[t.src] then sign = true
+        elseif t.kind ~= "space" and t.kind ~= "bracket" then certain = true end
+      end
+      if certain or number and sign then
+        write(first, from - 1)
+        local tex = {}
+        for k = from, to do
+          local t, b = all[k], all[k - 1]
+          if t.kind == "space" then
+            local next = all[k + 1]
+            local plain = { atom = true, letter = true, number = true }
+            tex[#tex + 1] = plain[b.kind] and plain[next.kind] and not b.tex:match("\\%a+$") and "\\ " or " "
+          else
+            -- a + or a · with nothing on one side of it loses its space there
+            local sum = t.kind == "symbol" and (t.src == "+" or t.src == "-" or t.src == "*") and from < to
+            if k > from and b.tex and b.tex:match("\\%a+$") then tex[#tex + 1] = " " end -- \cdot Y, not \cdotY
+            tex[#tex + 1] = (sum and k == to and "\\:" or "") .. t.tex .. (sum and k == from and all[k + 1].kind == "space" and "\\:" or "")
+          end
+        end
+        out[#out + 1] = "$" .. table.concat(tex) .. "$"
+        write(to + 1, last)
+      else
+        write(first, last)
+      end
+    end
+  end
+  return table.concat(out)
+end
+
 local opens = pandoc.List { "if", "else", "for", "while", "repeat", "until", "return" }
 local joins = pandoc.List { "then", "do" }
 
@@ -69,7 +241,7 @@ local function read_line(line)
     if footnotes[key] then notes = notes .. "\n\n" .. footnotes[key] end
   end
   -- the x keeps a line that starts with, say, a dash from being read as a list
-  local text = pandoc.read("x " .. line .. notes, "markdown").blocks[1].content
+  local text = pandoc.read("x " .. plain_math(line) .. notes, "markdown").blocks[1].content
   text:remove(1)
   text:remove(1)
 

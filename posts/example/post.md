@@ -108,26 +108,28 @@ endmodule
 
 A fenced block marked `algorithm` is pseudocode, as in @alg:floorplan. Each
 line is a numbered step, indenting a line nests it, and a blank line leaves a
-gap. A line is ordinary markdown, so it can hold math; words like `if` and
-`while` at the start of one turn bold. `//` starts a short comment, which stays
-on the line, and a footnote on a line becomes a sidenote beside it. The caption
-goes underneath, written like a table's.
+gap. Words like `if` and `while` at the start of a line turn bold. Math needs no
+dollar signs here: single letters, `h_i`, `<-`, `<=`, `!=` and `*` are typed
+plainly, and so is LaTeX such as `\sqrt{A}`. Longer words are left as they are.
+`//` starts a short comment, which stays on the line, and a footnote on a line
+becomes a sidenote beside it. The caption goes underneath, written like a
+table's.
 
 ```algorithm
-input: $B$, a set of $n$ modules $(h_i, w_i, r_i, p_i)$
-output: $B$, with every position $p_i$ filled in
+input: B, a set of n modules (h_i, w_i, r_i, p_i)
+output: B, with every position p_i filled in
 
-$A \gets$ total area of the modules
-$X, Y \gets \operatorname{round}(\sqrt{A})$  // start from a square
-while $XY < A$
-    if $X < Y$ then $X \gets X + 1$
-    else $Y \gets Y + 1$
-$h \gets$ SelectSeed$(X, Y)$[^seed]
+A <- total area of the modules
+X, Y <- round(\sqrt{A})  // start from a square
+while X*Y < A
+    if X < Y then X <- X + 1
+    else Y <- Y + 1
+h <- SelectSeed(X, Y)[^seed]
 
 while some module is unplaced
-    *full* $\gets$ SortingProcess$(h, X, Y)$
-    if *full* then $h \gets$ FullProcess$()$
-    else $h \gets$ ExtensionProcess$()$  // no room left, so grow the frame
+    *full* <- SortingProcess(h, X, Y)
+    if *full* then h <- FullProcess()
+    else h <- ExtensionProcess()  // no room left, so grow the frame
 ```
 : the main loop {#alg:floorplan}
 
