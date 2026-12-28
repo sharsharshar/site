@@ -116,9 +116,20 @@ white printer.
 
 ## Making one
 
-The still figures come from `stills.py`, in this post's folder. The block of
-settings at the top of it is what makes a plot look like a paper's; paste it at
-the top of any matplotlib script and save as `.svg`.
+The moving figures are drawn by `moving.py`, in this post's folder. It needs only
+Python, and naming figures redraws just those:
+
+```
+python3 moving.py gcd sorts
+```
+
+To make a new one, copy the function whose layout is closest and change what it
+shows. If the figure lives in another post's folder, take `math.woff2` and
+`math-italic.woff2` along with the script.
+
+The still figures come from `stills.py`, which needs matplotlib. The block of settings
+at the top of it is what makes a plot look like a paper's; paste it at the top of any
+matplotlib script and save as `.svg`.
 
 A figure that was made for a paper is already in the right style. If it is a PDF,
 this turns it into an SVG:
