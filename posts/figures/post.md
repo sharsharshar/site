@@ -2,75 +2,79 @@
 title: "Figures: a style guide"
 date: 2026-12-28
 type: writeup
-description: How the moving and still figures on this site are drawn, with one of each kind to copy.
-hero: systolic.svg
-hero-alt: A 3 by 3 grid of cells. Blue numbers step in from the left and black numbers from above, and each cell adds the products of the pairs that meet in it. A bar chart counts the busy cells in each cycle, from 1 up to 7 and back down to 1.
+description: How the moving and still figures on this site are drawn, with some of each kind to copy.
+hero: array.svg
+hero-alt: A 3 by 3 grid of squares. Blue dots step in from the left and black dots from above. Squares turn blue while the dots cross them, then settle to different greys.
 draft: true
 ---
 
-This draft exists to be copied. There are two kinds of figure here: ones that
-move, for things that happen over time, and ones that stay still, for
-everything else. Both are SVG files that sit in the post's folder and go in the
-same way as a picture:
+This draft exists to be copied. There are two kinds of figure here. Ones that
+move are sketches: a few plain shapes that give the idea. Ones that stay still
+are done the way a paper would do them, with axes, symbols and lettered panels.
+
+Both are SVG files that sit in the post's folder and go in like any picture:
 
 ```
-![What the reader should notice.](flipflop.svg){#fig:flipflop}
+![What the reader should notice.](method.svg){#fig:method}
 ```
-
-An SVG is text, so it stays sharp at any size and the file is small: the graphic
-at the top of this page is about 10 KB. A `.gif` works in the same places, for
-something recorded off a screen.
 
 ## What they share
 
-- **One blue thing.** Blue (`#2f45d8`) marks the part to look at. The rest is
-  black, grey or white. Red (`#c8452f`) only ever means that something went wrong.
-- **Labels on the thing itself,** not in a key off to the side. They are plain,
-  lowercase and set in the system's sans-serif, so they read as part of the
-  picture and not of the text.
-- **No title in the picture.** The caption does that job, and says what to notice.
-- **Drawn about 560 wide, with text at 15.** Figures shrink to fit a phone, and
-  smaller text stops being readable there.
-- **Real numbers** where there are numbers. If they are made up, the caption
-  says so.
+- **Blue is the part to look at.** The rest is black, grey or white. Red is for
+  what goes wrong.
+- **The caption carries the explanation.** It says what is plotted and what to
+  notice, so the picture needs no title.
+- **Real numbers.** Where they are made up, the caption says so.
 
 ## Figures that move
 
-The one at the top opens the page, named by `hero:` in the front matter. It
-multiplies two small matrices the way a systolic array does, and it works as an
-opener because it shows the whole idea before any of it is explained.
+The opener is named by `hero:` at the top of the file. It works best with no
+words at all: grey shapes, one blue thing, and one motion that repeats. The one
+above is a systolic array, a grid of small multipliers that pass numbers along to
+each other.
 
-Inside a post, one moving part is enough. In @fig:flipflop it is the line that
-sweeps across.
+Further down, once the reader knows what they are looking at, the same picture
+can carry labels. @fig:systolic is the opener with its numbers showing.
+
+![Two 3 by 3 matrices multiplied on a systolic array. Rows of the first come in from the left and columns of the second from above; each cell multiplies the pair it holds and adds the result to its total.](systolic.svg){#fig:systolic}
+
+One moving part is enough. In @fig:flipflop it is the line that sweeps across,
+and in @fig:stepsize the two sides take their steps together.
 
 ![A flip-flop copies d at each rising edge of the clock, marked by the dots, and ignores it the rest of the time. Both short blips fall between edges, so q never shows them.](flipflop.svg){#fig:flipflop}
 
-Two panels running side by side make a comparison, as in @fig:stepsize. This is
-the place for red.
-
 ![Gradient descent on $x^2$, eight steps each. The step size is 0.15 on the left and 1.05 on the right.](stepsize.svg){#fig:stepsize}
-
-Each one plays by itself, holds still at the end long enough to be read, and
-starts again. The ending has to make sense to someone who looks up only then.
 
 ## Figures that stay still
 
-A **diagram** is boxes and arrows, with the part under discussion in blue. A
-dashed arrow is a path that goes back.
+A **method diagram** names things by their symbols, the same ones the text uses,
+as in @fig:method. Blocks are models, small grids are arrays of numbers, solid
+arrows are data and dashed ones lead to the loss.
 
-![The array from the top of the page, and what feeds it.](blocks.svg){#fig:blocks}
+![Training a 4-bit student to match a full-precision teacher. Both see the same input $x$. The student runs on rounded weights $Q(\theta)$, and the update goes to the unrounded $\theta$.](method.svg){#fig:method}
 
-A **chart** has faint horizontal lines, no frame, and names written at the ends
-of its lines. @fig:loss is the still counterpart of @fig:stepsize.
+An **experiment** has a full frame, ticks on every side, and a spread as well as an
+average. The lines differ in dash as well as color, so they survive a black and
+white printer.
 
-![Loss over 40 steps of gradient descent on $(x^2 + 25y^2)/2$, for three step sizes. Each line on the vertical axis is 100 times the one below it.](loss.svg){#fig:loss}
+![Stochastic gradient descent on a noisy linear regression with 20 weights. (a) Loss above the best possible, for three step sizes; the line is the geometric mean of 10 runs and the band is one standard deviation. (b) The same loss averaged over the last 50 steps. Too small a step has not arrived yet, and too large a one never settles.](experiment.svg){#fig:experiment}
 
-A **grid** suits matrices, masks and images: one hue, darker for larger.
+**Matrices** use one hue, darker for larger, with a scale beside them.
 
-![Pruning keeps the largest quarter of the weights and drops the rest. The weights here are random numbers.](weights.svg){#fig:weights}
+![Pruning by size, on random weights. (a) A 16 by 16 weight matrix $W$. (b) Its largest quarter, kept by the mask $M$. (c) How far the output moves when only part of $W$ is kept. Dropping the smallest weights costs much less than dropping weights at random; the dotted line marks the quarter shown in (b).](matrices.svg){#fig:matrices}
 
-## Which one to use
+## Making one
 
-If the point is a before and an after, or a number, keep it still. If the point
-is the order that things happen in, let it move. A post with one moving figure at
-the top and still ones after it is a good default.
+The still figures come from `stills.py`, in this post's folder. The block of
+settings at the top of it is what makes a plot look like a paper's; paste it at
+the top of any matplotlib script and save as `.svg`.
+
+A figure that was made for a paper is already in the right style. If it is a PDF,
+this turns it into an SVG:
+
+```
+pdftocairo -svg figure.pdf figure.svg
+```
+
+A figure from someone else's paper needs its source in the caption. With the
+paper in the post's `.bib` file, `[@key]` at the end of the caption does it.

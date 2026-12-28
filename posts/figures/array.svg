@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280">
+  <!-- A sketch of a systolic array: blue dots step in from the left, black ones from
+       above, once a cycle. A cell turns blue while pairs meet in it, then keeps a grey
+       as dark as its total. -->
+  <style>
+    .edge { fill: none; stroke: #1a1a1a; opacity: 0.55; }
+    .done { fill: #1a1a1a; animation: done 8.8s infinite; }
+    .busy { fill: #0000cc; opacity: 0; animation: busy 8.8s infinite; }
+    .across { fill: #0000cc; opacity: 0; animation: across 8.8s infinite; }
+    .down { fill: #1a1a1a; opacity: 0; animation: down 8.8s infinite; }
+    @keyframes done { 0%, 25.45% { opacity: 0; } 30%, 100% { opacity: 1; } }
+    @keyframes busy { 0%, 25.45% { opacity: 0.12; } 29.09%, 100% { opacity: 0; } }
+    @keyframes across { 0% { transform: translateX(-98px); opacity: 0; } 3%, 9.09% { transform: translateX(-98px); opacity: 0; } 12.09%, 18.18% { transform: translateX(-80px); opacity: 1; } 21.18%, 27.27% { transform: translateX(-62px); opacity: 1; } 30.27%, 36.36% { transform: translateX(-44px); opacity: 1; } 39.36%, 45.45% { transform: translateX(0px); opacity: 1; } 48.45%, 54.55% { transform: translateX(52px); opacity: 1; } 57.55%, 63.64% { transform: translateX(104px); opacity: 1; } 66.64%, 72.73% { transform: translateX(156px); opacity: 0; } 100% { transform: translateX(156px); opacity: 0; } }
+    @keyframes down { 0% { transform: translateY(-98px); opacity: 0; } 3%, 9.09% { transform: translateY(-98px); opacity: 0; } 12.09%, 18.18% { transform: translateY(-80px); opacity: 1; } 21.18%, 27.27% { transform: translateY(-62px); opacity: 1; } 30.27%, 36.36% { transform: translateY(-44px); opacity: 1; } 39.36%, 45.45% { transform: translateY(0px); opacity: 1; } 48.45%, 54.55% { transform: translateY(52px); opacity: 1; } 57.55%, 63.64% { transform: translateY(104px); opacity: 1; } 66.64%, 72.73% { transform: translateY(156px); opacity: 0; } 100% { transform: translateY(156px); opacity: 0; } }
+  </style>
+  <g opacity="0.23"><rect class="done" x="285" y="106" width="46" height="46" rx="2" style="animation-delay: -8.56s"/></g><rect class="busy" x="285" y="106" width="46" height="46" rx="2" style="animation-delay: -8.56s"/><rect class="edge" x="285" y="106" width="46" height="46" rx="2"/>
+  <g opacity="0.15"><rect class="done" x="337" y="106" width="46" height="46" rx="2" style="animation-delay: -7.76s"/></g><rect class="busy" x="337" y="106" width="46" height="46" rx="2" style="animation-delay: -7.76s"/><rect class="edge" x="337" y="106" width="46" height="46" rx="2"/>
+  <g opacity="0.32"><rect class="done" x="389" y="106" width="46" height="46" rx="2" style="animation-delay: -6.96s"/></g><rect class="busy" x="389" y="106" width="46" height="46" rx="2" style="animation-delay: -6.96s"/><rect class="edge" x="389" y="106" width="46" height="46" rx="2"/>
+  <g opacity="0.55"><rect class="done" x="285" y="158" width="46" height="46" rx="2" style="animation-delay: -7.76s"/></g><rect class="busy" x="285" y="158" width="46" height="46" rx="2" style="animation-delay: -7.76s"/><rect class="edge" x="285" y="158" width="46" height="46" rx="2"/>
+  <g opacity="0.32"><rect class="done" x="337" y="158" width="46" height="46" rx="2" style="animation-delay: -6.96s"/></g><rect class="busy" x="337" y="158" width="46" height="46" rx="2" style="animation-delay: -6.96s"/><rect class="edge" x="337" y="158" width="46" height="46" rx="2"/>
+  <g opacity="0.49"><rect class="done" x="389" y="158" width="46" height="46" rx="2" style="animation-delay: -6.16s"/></g><rect class="busy" x="389" y="158" width="46" height="46" rx="2" style="animation-delay: -6.16s"/><rect class="edge" x="389" y="158" width="46" height="46" rx="2"/>
+  <g opacity="0.29"><rect class="done" x="285" y="210" width="46" height="46" rx="2" style="animation-delay: -6.96s"/></g><rect class="busy" x="285" y="210" width="46" height="46" rx="2" style="animation-delay: -6.96s"/><rect class="edge" x="285" y="210" width="46" height="46" rx="2"/>
+  <g opacity="0.18"><rect class="done" x="337" y="210" width="46" height="46" rx="2" style="animation-delay: -6.16s"/></g><rect class="busy" x="337" y="210" width="46" height="46" rx="2" style="animation-delay: -6.16s"/><rect class="edge" x="337" y="210" width="46" height="46" rx="2"/>
+  <g opacity="0.26"><rect class="done" x="389" y="210" width="46" height="46" rx="2" style="animation-delay: -5.36s"/></g><rect class="busy" x="389" y="210" width="46" height="46" rx="2" style="animation-delay: -5.36s"/><rect class="edge" x="389" y="210" width="46" height="46" rx="2"/>
+  <circle class="across" cx="301" cy="136" r="4" style="animation-delay: -3.2s"/><circle class="down" cx="315" cy="122" r="4" style="animation-delay: -3.2s"/>
+  <circle class="across" cx="301" cy="136" r="4" style="animation-delay: -2.4s"/><circle class="down" cx="315" cy="122" r="4" style="animation-delay: -2.4s"/>
+  <circle class="across" cx="301" cy="136" r="4" style="animation-delay: -1.6s"/><circle class="down" cx="315" cy="122" r="4" style="animation-delay: -1.6s"/>
+  <circle class="across" cx="301" cy="188" r="4" style="animation-delay: -2.4s"/><circle class="down" cx="367" cy="122" r="4" style="animation-delay: -2.4s"/>
+  <circle class="across" cx="301" cy="188" r="4" style="animation-delay: -1.6s"/><circle class="down" cx="367" cy="122" r="4" style="animation-delay: -1.6s"/>
+  <circle class="across" cx="301" cy="188" r="4" style="animation-delay: -0.8s"/><circle class="down" cx="367" cy="122" r="4" style="animation-delay: -0.8s"/>
+  <circle class="across" cx="301" cy="240" r="4" style="animation-delay: -1.6s"/><circle class="down" cx="419" cy="122" r="4" style="animation-delay: -1.6s"/>
+  <circle class="across" cx="301" cy="240" r="4" style="animation-delay: -0.8s"/><circle class="down" cx="419" cy="122" r="4" style="animation-delay: -0.8s"/>
+  <circle class="across" cx="301" cy="240" r="4" style="animation-delay: 0s"/><circle class="down" cx="419" cy="122" r="4" style="animation-delay: 0s"/>
+</svg>
