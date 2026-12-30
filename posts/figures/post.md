@@ -160,6 +160,15 @@ step runs, so the long one feels long.
 
 ![The same batch, slowed down 420 times. Timings are made up.](playhead.svg){#fig:playhead}
 
+A real measurement has far more boxes. @fig:dense is Python drawing three of the still
+figures above, which takes about half a second. Reading the LaTeX math in the labels,
+`mathtext.parse`{.step}, is 14% of it. Past a hundred boxes the rows get thinner, and a name
+shows only where a few letters fit, so pointing at a box is how to read it.
+
+![Drawing the method, matching and matrix figures, from 16,096 looks at what Python was doing. Boxes under 0.16% of the time are left out, and a function that calls itself again counts as one box.](drawing.flame){#fig:dense}
+
+A list this long is a file of its own, `drawing.flame`, and goes in like an image.
+
 ## Making one
 
 The moving figures are drawn by `moving.py`, in this post's folder. It needs only

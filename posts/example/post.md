@@ -158,6 +158,9 @@ build 2.0 s: Everything the build does. These times are made up.
 A name in the text can be tied to its box: writing `` `pandoc`{.step} `` gives
 `pandoc`{.step}, and pointing at either one lights up both.
 
+A long list can be a file of its own, ending in `.flame`, that goes in like an image:
+`![Caption](name.flame){#fig:name}`.
+
 ## Citations
 
 Name a BibTeX file with `bibliography:` at the top of the post and cite its

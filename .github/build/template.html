@@ -50,9 +50,10 @@ $if(flame)$
 // Flame graphs to point at. Pointing at a box, tapping it, or reaching it with Tab lights it up
 // and shows what it does; so does its name in the text, `das`{.step}.
 (() => {
-  // the flame graph a thing belongs to: the one it is in or, for a name in the text, the last one before it
+  // the flame graph a thing belongs to: the one it is in or, for a name in the text, the last one
+  // before it that has a box called that, or else the first one after
   const home = el => {
-    const all = [...document.querySelectorAll('figure.flame')];
+    const all = [...document.querySelectorAll('figure.flame')].filter(f => [...f.querySelectorAll('.boxes span')].some(x => x.dataset.step === el.dataset.step));
     return el.closest('figure.flame')
       || all.findLast(f => f.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) || all[0];
   };

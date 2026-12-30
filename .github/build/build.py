@@ -84,7 +84,7 @@ def build(drafts):
         if meta.get("draft") and not drafts:
             continue
         page = OUT / "posts" / folder.name
-        shutil.copytree(folder, page, ignore=shutil.ignore_patterns("*.md", "*.bib", "*.py", ".*"))  # its images
+        shutil.copytree(folder, page, ignore=shutil.ignore_patterns("*.md", "*.bib", "*.py", "*.flame", ".*"))  # its images
         pandoc(source, "--from=markdown", "--to=html5", "--wrap=preserve",
                "--output", page / "index.html",
                "--template", HERE / "template.html",

@@ -314,7 +314,8 @@ end
 
 -- A ```flame block becomes a flame graph. A line is "name 8.4 ms: what it does"; one that is
 -- indented runs inside the line above it, and a **name** in bold is the one to look at.
--- A line without a time takes as long as what is inside it.
+-- A line without a time takes as long as what is inside it. A long list can be a file of its own,
+-- name.flame, that goes in the post like an image. Past 100 boxes the rows are thinner.
 local function flame(code)
   local all, open = {}, {}
   for line in (code .. "\n"):gmatch("(.-)\n") do
@@ -355,7 +356,7 @@ local function flame(code)
     notes = notes .. ('<span data-step="%s"><b>%s</b> %s%s%s</span>'):format(name, name, took,
       step.time >= total and "" or step.time < total / 100 and ", under 1% of the time" or (", %.0f%% of the time"):format(100 * step.time / total), step.note ~= "" and ". " .. safe(step.note) or "")
   end
-  return pandoc.RawBlock("html", ('<div class="boxes" style="--rows: %d">%s</div>\n<p class="note"><span class="hint">hover over a box, or tap it, to see what it does</span>%s</p>'):format(rows, boxes, notes))
+  return pandoc.RawBlock("html", ('<div class="boxes%s" style="--rows: %d">%s</div>\n<p class="note"><span class="hint">hover over a box, or tap it, to see what it does</span>%s</p>'):format(#all > 100 and " dense" or "", rows, boxes, notes))
 end
 
 function Pandoc(doc)
@@ -378,8 +379,13 @@ function Pandoc(doc)
       local out = pandoc.List()
       for _, el in ipairs(blocks) do
         local before = out[#out]
+        local file = el.t == "Figure" and el.content[1].content and el.content[1].content[1]
         if el.t == "CodeBlock" and el.classes:includes("flame") then
           out:insert(pandoc.Figure({ flame(el.text) }, {}, pandoc.Attr("", { "flame" })))
+          flames = true
+        elseif file and file.t == "Image" and file.src:match("%.flame$") then
+          local _, list = pandoc.mediabag.fetch(file.src)
+          out:insert(pandoc.Figure({ flame(list) }, el.caption, pandoc.Attr(el.identifier, { "flame" })))
           flames = true
         elseif before and before.t == "Figure" and before.classes:includes("flame") and #before.caption.long == 0
           and el.t == "Para" and el.content[1].t == "Str" and el.content[1].text == ":" then

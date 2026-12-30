@@ -1,0 +1,525 @@
+three figures 533.80 ms: The method, matching and matrix figures, drawn one after another.
+  stills.method 91.60 ms: Draws the method figure.
+    stills.grid 11.11 ms
+      base.add_patch 3.25 ms
+        base._update_patch_limits 3.25 ms
+          transforms.transform 3.25 ms: Moves points to their place on the page.
+            transforms.transform_affine 3.25 ms: Moves points to their place on the page.
+              transforms.get_affine 3.25 ms: Works out where things go on the page.
+      colors.__call__ 7.86 ms: Turns numbers into colors.
+        colors._get_rgba_and_mask 7.86 ms
+          colors._ensure_inited 7.33 ms
+            colors._init 7.33 ms
+              colors._create_lookup_table 6.86 ms
+                fromnumeric.searchsorted 6.00 ms
+                function_base.linspace 0.86 ms
+    stills.save 77.87 ms: Saves the figure as an SVG.
+      pyplot.savefig 77.87 ms: Matplotlib's save.
+        figure.savefig 49.05 ms: Matplotlib's save.
+          backend_bases.print_figure 49.05 ms: Gets the figure ready and picks the file type.
+            backend_svg.print_svg 49.05 ms: Writes the SVG.
+              cbook.open_file_cm 1.76 ms
+                cbook.to_filehandle 1.76 ms
+              figure.draw 46.99 ms: Draws everything in the figure.
+                image._draw_list_compositing_images 46.83 ms: Draws each thing in turn, from back to front.
+                  base.draw 46.83 ms: Draws one set of axes and all that is on it.
+                    patches.draw 12.10 ms: Draws a shape.
+                      patches._draw_paths_with_artist_properties 6.80 ms
+                        backend_svg.draw_path 6.80 ms: Writes a shape into the SVG.
+                          backend_svg._get_clip_attrs 5.74 ms
+                            transforms.bounds 5.74 ms
+                              transforms.get_points 5.74 ms
+                                transforms.transform 5.74 ms: Moves points to their place on the page.
+                                  transforms.transform_affine 5.74 ms: Moves points to their place on the page.
+                                    transforms.get_affine 5.74 ms: Works out where things go on the page.
+                      transforms.get_affine 5.31 ms: Works out where things go on the page.
+                    lines.draw 1.29 ms: Draws a line.
+                    text.draw 33.43 ms: Draws a piece of text.
+                      text._get_layout 20.26 ms: Works out how big a piece of text is and where its lines go.
+                        text._get_text_metrics_with_cache 20.23 ms: Measures a piece of text, unless it was measured before.
+                          text._text_metrics 20.23 ms: Measures a piece of text.
+                            backend_svg.get_text_width_height_descent 20.23 ms: Measures a piece of text.
+                              textpath.get_text_width_height_descent 20.23 ms: Measures a piece of text.
+                                **mathtext.parse** 16.18 ms: Reads LaTeX math and lays it out.
+                                  mathtext._parse_cached 16.18 ms: Reads the math, unless it was read before.
+                                    core.parse_string 14.72 ms: The parser, from the pyparsing library.
+                                      core._parseCache 14.72 ms: The parser, remembering what it has tried.
+                                        core._parseNoCache 14.72 ms: The parser, trying one rule.
+                                          core.parseImpl 14.72 ms: The parser, trying one rule.
+                                            core.wrapper 14.72 ms: Hands what the parser found back to matplotlib.
+                                              mathtext.non_math 1.56 ms: Lays out the ordinary words around the math.
+                                                mathtext.__init__ 1.56 ms: Makes the box for one letter.
+                                                  mathtext._update_metrics 1.56 ms: Looks up the size of one letter.
+                                                    mathtext.get_metrics 1.56 ms: Looks up the size of one letter.
+                                                      mathtext._get_info 1.56 ms: Looks up the size of one letter.
+                                              mathtext.math_string 13.17 ms: Lays out what is between two dollar signs.
+                                                mathtext.symbol 13.10 ms: Lays out one symbol.
+                                                  mathtext.__init__ 13.10 ms: Makes the box for one letter.
+                                                    mathtext._update_metrics 13.10 ms: Looks up the size of one letter.
+                                                      mathtext.get_metrics 13.10 ms: Looks up the size of one letter.
+                                                        mathtext._get_info 13.10 ms: Looks up the size of one letter.
+                                    mathtext.ship 1.46 ms
+                                      mathtext.hlist_out 1.46 ms
+                                        mathtext.render 1.46 ms
+                                          mathtext.render_glyph 1.46 ms
+                                            mathtext._get_info 1.46 ms: Looks up the size of one letter.
+                      backend_svg.draw_text 10.05 ms: Writes a piece of text into the SVG.
+                        backend_svg._draw_text_as_path 10.05 ms: Writes letters into the SVG as outlines.
+                          textpath.get_glyphs_with_font 2.29 ms: Turns letters into outlines.
+                            text_helpers.layout 2.29 ms
+                          textpath.get_glyphs_mathtext 7.16 ms: Turns math into outlines.
+                      text.update_positions 2.26 ms
+                        text._get_position_xy 1.72 ms
+                          text._get_xy 1.72 ms
+                            transforms.transform 1.72 ms: Moves points to their place on the page.
+                              transforms.transform_affine 1.72 ms: Moves points to their place on the page.
+                                transforms.get_affine 1.72 ms: Works out where things go on the page.
+        backend_bases.draw_idle 28.82 ms
+          backend_svg.draw 28.82 ms
+            figure.draw_without_rendering 28.82 ms
+              figure.draw 28.82 ms: Draws everything in the figure.
+                image._draw_list_compositing_images 28.79 ms: Draws each thing in turn, from back to front.
+                  base.draw 28.79 ms: Draws one set of axes and all that is on it.
+                    patches.draw 5.47 ms: Draws a shape.
+                      transforms.get_affine 5.47 ms: Works out where things go on the page.
+                    text.draw 23.11 ms: Draws a piece of text.
+                      text._get_layout 19.80 ms: Works out how big a piece of text is and where its lines go.
+                        text._get_text_metrics_with_cache 19.80 ms: Measures a piece of text, unless it was measured before.
+                          text._text_metrics 19.80 ms: Measures a piece of text.
+                            backend_svg.get_text_width_height_descent 19.80 ms: Measures a piece of text.
+                              textpath.get_text_width_height_descent 19.80 ms: Measures a piece of text.
+                                **mathtext.parse** 15.45 ms: Reads LaTeX math and lays it out.
+                                  mathtext._parse_cached 15.45 ms: Reads the math, unless it was read before.
+                                    core.parse_string 13.93 ms: The parser, from the pyparsing library.
+                                      core._parseCache 13.93 ms: The parser, remembering what it has tried.
+                                        core._parseNoCache 13.93 ms: The parser, trying one rule.
+                                          core.parseImpl 13.93 ms: The parser, trying one rule.
+                                            core.wrapper 13.93 ms: Hands what the parser found back to matplotlib.
+                                              mathtext.non_math 1.16 ms: Lays out the ordinary words around the math.
+                                                mathtext.__init__ 1.16 ms: Makes the box for one letter.
+                                                  mathtext._update_metrics 1.16 ms: Looks up the size of one letter.
+                                                    mathtext.get_metrics 1.16 ms: Looks up the size of one letter.
+                                                      mathtext._get_info 1.16 ms: Looks up the size of one letter.
+                                              mathtext.math_string 12.77 ms: Lays out what is between two dollar signs.
+                                                mathtext.symbol 12.67 ms: Lays out one symbol.
+                                                  mathtext.__init__ 12.67 ms: Makes the box for one letter.
+                                                    mathtext._update_metrics 12.67 ms: Looks up the size of one letter.
+                                                      mathtext.get_metrics 12.67 ms: Looks up the size of one letter.
+                                                        mathtext._get_info 12.67 ms: Looks up the size of one letter.
+                                    mathtext.ship 1.53 ms
+                                      mathtext.hlist_out 1.53 ms
+                                        mathtext.render 1.53 ms
+                                          mathtext.render_glyph 1.53 ms
+                                            mathtext._get_info 1.53 ms: Looks up the size of one letter.
+                      text.update_positions 2.65 ms
+                        text._get_position_xy 1.82 ms
+                          text._get_xy 1.82 ms
+                            transforms.transform 1.82 ms: Moves points to their place on the page.
+                              transforms.transform_affine 1.82 ms: Moves points to their place on the page.
+                                transforms.get_affine 1.82 ms: Works out where things go on the page.
+  stills.views 177.82 ms: Draws the matching figure, which holds two photos.
+    Image.crop 34.16 ms: Cuts a patch out of the photo.
+      ImageFile.load 33.00 ms
+      Image._crop 1.16 ms
+    Image.convert 1.56 ms
+    Image.resize 20.06 ms
+    matplotlib.inner 2.06 ms
+      axes.imshow 2.06 ms
+        image.set_data 1.79 ms
+          image._normalize_image_array 1.79 ms
+            cbook.safe_masked_invalid 1.66 ms
+    stills.save 118.92 ms: Saves the figure as an SVG.
+      pyplot.savefig 118.92 ms: Matplotlib's save.
+        figure.savefig 102.18 ms: Matplotlib's save.
+          backend_bases.print_figure 102.18 ms: Gets the figure ready and picks the file type.
+            backend_svg.print_svg 102.18 ms: Writes the SVG.
+              cbook.open_file_cm 1.79 ms
+                cbook.to_filehandle 1.79 ms
+              figure.draw 99.49 ms: Draws everything in the figure.
+                image._draw_list_compositing_images 99.49 ms: Draws each thing in turn, from back to front.
+                  base.draw 99.49 ms: Draws one set of axes and all that is on it.
+                    image.draw 65.80 ms: Draws a picture.
+                      image.make_image 3.68 ms
+                        image._make_image 3.68 ms
+                          colorizer.to_rgba 3.48 ms
+                            colorizer._pass_image_data 3.48 ms
+                      backend_svg.draw_image 62.12 ms: Writes a picture into the SVG.
+                        Image.save 58.20 ms: Turns a picture into a PNG, to put inside the SVG.
+                          PngImagePlugin._save 58.20 ms
+                            ImageFile._save 58.20 ms
+                              ImageFile._encode_tile 58.20 ms: Compresses the picture.
+                        backend_svg._make_id 3.22 ms
+                    patches.draw 11.77 ms: Draws a shape.
+                      transforms.get_affine 5.34 ms: Works out where things go on the page.
+                      patches._draw_paths_with_artist_properties 6.43 ms
+                        backend_svg.draw_path 6.43 ms: Writes a shape into the SVG.
+                          backend_svg._get_clip_attrs 5.41 ms
+                            transforms.bounds 5.41 ms
+                              transforms.get_points 5.41 ms
+                                transforms.transform 5.41 ms: Moves points to their place on the page.
+                                  transforms.transform_affine 5.41 ms: Moves points to their place on the page.
+                                    transforms.get_affine 5.41 ms: Works out where things go on the page.
+                    lines.draw 3.58 ms: Draws a line.
+                      backend_svg.draw_path 2.55 ms: Writes a shape into the SVG.
+                        backend_svg._get_clip_attrs 1.56 ms
+                          transforms.bounds 1.56 ms
+                            transforms.get_points 1.56 ms
+                              transforms.transform 1.56 ms: Moves points to their place on the page.
+                                transforms.transform_affine 1.56 ms: Moves points to their place on the page.
+                                  transforms.get_affine 1.56 ms: Works out where things go on the page.
+                      transforms.get_transformed_path_and_affine 1.03 ms
+                        transforms.get_affine 1.03 ms: Works out where things go on the page.
+                    text.draw 18.34 ms: Draws a piece of text.
+                      text._get_layout 11.14 ms: Works out how big a piece of text is and where its lines go.
+                        text._get_text_metrics_with_cache 11.14 ms: Measures a piece of text, unless it was measured before.
+                          text._text_metrics 11.14 ms: Measures a piece of text.
+                            backend_svg.get_text_width_height_descent 11.14 ms: Measures a piece of text.
+                              textpath.get_text_width_height_descent 11.14 ms: Measures a piece of text.
+                                **mathtext.parse** 6.53 ms: Reads LaTeX math and lays it out.
+                                  mathtext._parse_cached 6.53 ms: Reads the math, unless it was read before.
+                                    core.parse_string 4.68 ms: The parser, from the pyparsing library.
+                                      core._parseCache 4.68 ms: The parser, remembering what it has tried.
+                                        core._parseNoCache 4.68 ms: The parser, trying one rule.
+                                          core.parseImpl 4.68 ms: The parser, trying one rule.
+                                            core.wrapper 4.68 ms: Hands what the parser found back to matplotlib.
+                                              mathtext.math_string 4.68 ms: Lays out what is between two dollar signs.
+                                                mathtext.symbol 4.68 ms: Lays out one symbol.
+                                                  mathtext.__init__ 4.68 ms: Makes the box for one letter.
+                                                    mathtext._update_metrics 4.68 ms: Looks up the size of one letter.
+                                                      mathtext.get_metrics 4.68 ms: Looks up the size of one letter.
+                                                        mathtext._get_info 4.68 ms: Looks up the size of one letter.
+                                    mathtext.ship 1.86 ms
+                                      mathtext.hlist_out 1.86 ms
+                                        mathtext.vlist_out 1.59 ms
+                                          mathtext.render 1.59 ms
+                                            mathtext.render_glyph 1.59 ms
+                                              mathtext._get_info 1.59 ms: Looks up the size of one letter.
+                      backend_svg.draw_text 7.06 ms: Writes a piece of text into the SVG.
+                        backend_svg._draw_text_as_path 7.06 ms: Writes letters into the SVG as outlines.
+                          textpath.get_glyphs_mathtext 3.08 ms: Turns math into outlines.
+                          textpath.get_glyphs_with_font 3.85 ms: Turns letters into outlines.
+                            text_helpers.layout 3.85 ms
+        backend_bases.draw_idle 16.75 ms
+          backend_svg.draw 16.75 ms
+            figure.draw_without_rendering 16.75 ms
+              figure.draw 16.75 ms: Draws everything in the figure.
+                image._draw_list_compositing_images 16.75 ms: Draws each thing in turn, from back to front.
+                  base.draw 16.75 ms: Draws one set of axes and all that is on it.
+                    patches.draw 4.84 ms: Draws a shape.
+                      transforms.get_affine 4.84 ms: Works out where things go on the page.
+                    text.draw 10.31 ms: Draws a piece of text.
+                      text._get_layout 10.18 ms: Works out how big a piece of text is and where its lines go.
+                        text._get_text_metrics_with_cache 10.18 ms: Measures a piece of text, unless it was measured before.
+                          text._text_metrics 10.18 ms: Measures a piece of text.
+                            backend_svg.get_text_width_height_descent 10.18 ms: Measures a piece of text.
+                              textpath.get_text_width_height_descent 10.18 ms: Measures a piece of text.
+                                **mathtext.parse** 5.70 ms: Reads LaTeX math and lays it out.
+                                  mathtext._parse_cached 5.70 ms: Reads the math, unless it was read before.
+                                    core.parse_string 3.61 ms: The parser, from the pyparsing library.
+                                      core._parseCache 3.61 ms: The parser, remembering what it has tried.
+                                        core._parseNoCache 3.61 ms: The parser, trying one rule.
+                                          core.parseImpl 3.61 ms: The parser, trying one rule.
+                                            core.wrapper 3.61 ms: Hands what the parser found back to matplotlib.
+                                              mathtext.math_string 3.61 ms: Lays out what is between two dollar signs.
+                                                mathtext.symbol 3.52 ms: Lays out one symbol.
+                                                  mathtext.__init__ 3.52 ms: Makes the box for one letter.
+                                                    mathtext._update_metrics 3.52 ms: Looks up the size of one letter.
+                                                      mathtext.get_metrics 3.52 ms: Looks up the size of one letter.
+                                                        mathtext._get_info 3.52 ms: Looks up the size of one letter.
+                                    mathtext.ship 2.09 ms
+                                      mathtext.hlist_out 2.09 ms
+                                        mathtext.vlist_out 1.96 ms
+                                          mathtext.render 1.96 ms
+                                            mathtext.render_glyph 1.96 ms
+                                              mathtext._get_info 1.96 ms: Looks up the size of one letter.
+                    image.draw 0.93 ms: Draws a picture.
+                      image.make_image 0.93 ms
+                        image._make_image 0.93 ms
+  stills.matrices 264.38 ms: Draws the matrix figure.
+    figure.add_axes 4.54 ms
+      base.__init__ 4.44 ms
+        base.clear 3.52 ms
+          base.__clear 3.52 ms
+            base.grid 1.53 ms
+              axis.grid 1.53 ms
+                axis.set_tick_params 1.46 ms
+                  axis.__get__ 1.29 ms
+                    axis._get_tick 1.29 ms
+                      axis.__init__ 1.29 ms
+            axis.set_clip_path 0.99 ms
+    figure.colorbar 2.02 ms
+      colorbar.__init__ 2.02 ms
+        colorbar._draw_all 1.96 ms
+          colorbar._add_solids 1.82 ms
+            matplotlib.inner 1.82 ms
+              axes.pcolormesh 1.82 ms
+                collections.__init__ 0.99 ms
+                  transforms.update_from_data_xy 0.99 ms
+                    transforms.update_from_path 0.99 ms
+    stills.error 129.27 ms: Works out how far each approximation is from the real matrix.
+      linalg.norm 56.64 ms: Measures the size of a matrix.
+    stills.save 124.86 ms: Saves the figure as an SVG.
+      pyplot.savefig 124.86 ms: Matplotlib's save.
+        figure.savefig 77.47 ms: Matplotlib's save.
+          backend_bases.print_figure 77.47 ms: Gets the figure ready and picks the file type.
+            backend_svg.print_svg 77.47 ms: Writes the SVG.
+              cbook.open_file_cm 1.72 ms
+                cbook.to_filehandle 1.72 ms
+              figure.draw 75.41 ms: Draws everything in the figure.
+                image._draw_list_compositing_images 75.08 ms: Draws each thing in turn, from back to front.
+                  base.draw 75.08 ms: Draws one set of axes and all that is on it.
+                    base._update_title_position 6.96 ms: Moves the title out of the way of the ticks.
+                      axis.get_tightbbox 2.39 ms
+                        text.get_window_extent 2.12 ms: Works out how much room a piece of text takes up.
+                          text._get_layout 2.12 ms: Works out how big a piece of text is and where its lines go.
+                            text._get_text_metrics_with_cache 2.12 ms: Measures a piece of text, unless it was measured before.
+                              text._text_metrics 2.12 ms: Measures a piece of text.
+                                backend_svg.get_text_width_height_descent 2.12 ms: Measures a piece of text.
+                                  textpath.get_text_width_height_descent 2.12 ms: Measures a piece of text.
+                                    **mathtext.parse** 2.12 ms: Reads LaTeX math and lays it out.
+                                      mathtext._parse_cached 2.12 ms: Reads the math, unless it was read before.
+                                        core.parse_string 2.12 ms: The parser, from the pyparsing library.
+                                          core._parseCache 2.12 ms: The parser, remembering what it has tried.
+                                            core._parseNoCache 2.12 ms: The parser, trying one rule.
+                                              core.parseImpl 2.12 ms: The parser, trying one rule.
+                                                core.wrapper 2.12 ms: Hands what the parser found back to matplotlib.
+                                                  mathtext.non_math 1.63 ms: Lays out the ordinary words around the math.
+                                                    mathtext.__init__ 1.63 ms: Makes the box for one letter.
+                                                      mathtext._update_metrics 1.63 ms: Looks up the size of one letter.
+                                                        mathtext.get_metrics 1.63 ms: Looks up the size of one letter.
+                                                          mathtext._get_info 1.63 ms: Looks up the size of one letter.
+                      text.get_window_extent 4.58 ms: Works out how much room a piece of text takes up.
+                        text._get_layout 4.31 ms: Works out how big a piece of text is and where its lines go.
+                          text._get_text_metrics_with_cache 4.28 ms: Measures a piece of text, unless it was measured before.
+                            text._text_metrics 4.28 ms: Measures a piece of text.
+                              backend_svg.get_text_width_height_descent 4.28 ms: Measures a piece of text.
+                                textpath.get_text_width_height_descent 4.28 ms: Measures a piece of text.
+                                  **mathtext.parse** 4.28 ms: Reads LaTeX math and lays it out.
+                                    mathtext._parse_cached 4.28 ms: Reads the math, unless it was read before.
+                                      core.parse_string 4.28 ms: The parser, from the pyparsing library.
+                                        core._parseCache 4.28 ms: The parser, remembering what it has tried.
+                                          core._parseNoCache 4.28 ms: The parser, trying one rule.
+                                            core.parseImpl 4.28 ms: The parser, trying one rule.
+                                              core.wrapper 4.28 ms: Hands what the parser found back to matplotlib.
+                                                mathtext.math_string 4.28 ms: Lays out what is between two dollar signs.
+                                                  mathtext.symbol 4.08 ms: Lays out one symbol.
+                                                    mathtext.__init__ 4.08 ms: Makes the box for one letter.
+                                                      mathtext._update_metrics 4.08 ms: Looks up the size of one letter.
+                                                        mathtext.get_metrics 4.08 ms: Looks up the size of one letter.
+                                                          mathtext._get_info 4.08 ms: Looks up the size of one letter.
+                                                            mathtext._get_glyph 1.63 ms
+                                                              mathtext._get_font 1.63 ms
+                                                                genericpath.exists 1.63 ms
+                    image.flush_images 25.60 ms
+                      image.draw 25.60 ms: Draws a picture.
+                        image.make_image 13.00 ms
+                          image._make_image 13.00 ms
+                            image._resample 6.43 ms
+                              transforms.__array__ 1.13 ms
+                                transforms.get_affine 1.13 ms: Works out where things go on the page.
+                            colors.__call__ 1.56 ms: Turns numbers into colors.
+                            colorizer.to_rgba 2.72 ms
+                              colors.__call__ 2.72 ms: Turns numbers into colors.
+                                colors._get_rgba_and_mask 2.72 ms
+                        backend_svg.draw_image 12.60 ms: Writes a picture into the SVG.
+                          Image.save 12.14 ms: Turns a picture into a PNG, to put inside the SVG.
+                            PngImagePlugin._save 12.14 ms
+                              ImageFile._save 12.14 ms
+                                ImageFile._encode_tile 12.14 ms: Compresses the picture.
+                    axis.draw 25.47 ms: Draws an axis with its ticks and labels.
+                      text.draw 14.23 ms: Draws a piece of text.
+                        text._get_layout 4.94 ms: Works out how big a piece of text is and where its lines go.
+                          text._get_text_metrics_with_cache 4.94 ms: Measures a piece of text, unless it was measured before.
+                            text._text_metrics 4.94 ms: Measures a piece of text.
+                              backend_svg.get_text_width_height_descent 4.94 ms: Measures a piece of text.
+                                textpath.get_text_width_height_descent 4.94 ms: Measures a piece of text.
+                                  **mathtext.parse** 1.79 ms: Reads LaTeX math and lays it out.
+                                    mathtext._parse_cached 1.79 ms: Reads the math, unless it was read before.
+                                      core.parse_string 1.79 ms: The parser, from the pyparsing library.
+                                        core._parseCache 1.79 ms: The parser, remembering what it has tried.
+                                          core._parseNoCache 1.79 ms: The parser, trying one rule.
+                                            core.parseImpl 1.79 ms: The parser, trying one rule.
+                                              core.wrapper 1.79 ms: Hands what the parser found back to matplotlib.
+                                                mathtext.non_math 1.69 ms: Lays out the ordinary words around the math.
+                                                  mathtext.__init__ 1.69 ms: Makes the box for one letter.
+                                                    mathtext._update_metrics 1.69 ms: Looks up the size of one letter.
+                                                      mathtext.get_metrics 1.69 ms: Looks up the size of one letter.
+                                                        mathtext._get_info 1.69 ms: Looks up the size of one letter.
+                        backend_svg.draw_text 9.12 ms: Writes a piece of text into the SVG.
+                          backend_svg._draw_text_as_path 9.12 ms: Writes letters into the SVG as outlines.
+                            textpath.get_glyphs_mathtext 7.33 ms: Turns math into outlines.
+                            textpath.get_glyphs_with_font 1.03 ms: Turns letters into outlines.
+                              text_helpers.layout 1.03 ms
+                      axis._get_ticklabel_bboxes 9.88 ms
+                        text.get_window_extent 9.88 ms: Works out how much room a piece of text takes up.
+                          text._get_layout 8.69 ms: Works out how big a piece of text is and where its lines go.
+                            text._get_text_metrics_with_cache 8.69 ms: Measures a piece of text, unless it was measured before.
+                              text._text_metrics 8.69 ms: Measures a piece of text.
+                                backend_svg.get_text_width_height_descent 8.69 ms: Measures a piece of text.
+                                  textpath.get_text_width_height_descent 8.69 ms: Measures a piece of text.
+                                    **mathtext.parse** 8.69 ms: Reads LaTeX math and lays it out.
+                                      mathtext._parse_cached 8.69 ms: Reads the math, unless it was read before.
+                                        core.parse_string 8.69 ms: The parser, from the pyparsing library.
+                                          core._parseCache 8.69 ms: The parser, remembering what it has tried.
+                                            core._parseNoCache 8.69 ms: The parser, trying one rule.
+                                              core.parseImpl 8.69 ms: The parser, trying one rule.
+                                                core.wrapper 8.66 ms: Hands what the parser found back to matplotlib.
+                                                  mathtext.math_string 8.66 ms: Lays out what is between two dollar signs.
+                                                    mathtext.symbol 8.49 ms: Lays out one symbol.
+                                                      mathtext.__init__ 8.49 ms: Makes the box for one letter.
+                                                        mathtext._update_metrics 8.49 ms: Looks up the size of one letter.
+                                                          mathtext.get_metrics 8.49 ms: Looks up the size of one letter.
+                                                            mathtext._get_info 8.49 ms: Looks up the size of one letter.
+                          transforms.transform 1.19 ms: Moves points to their place on the page.
+                            transforms.transform_affine 1.19 ms: Moves points to their place on the page.
+                              transforms.get_affine 1.19 ms: Works out where things go on the page.
+                    text.draw 6.80 ms: Draws a piece of text.
+                      text._get_layout 4.15 ms: Works out how big a piece of text is and where its lines go.
+                        text._get_text_metrics_with_cache 4.15 ms: Measures a piece of text, unless it was measured before.
+                          text._text_metrics 4.15 ms: Measures a piece of text.
+                            backend_svg.get_text_width_height_descent 4.15 ms: Measures a piece of text.
+                              textpath.get_text_width_height_descent 4.15 ms: Measures a piece of text.
+                      backend_svg.draw_text 2.42 ms: Writes a piece of text into the SVG.
+                        backend_svg._draw_text_as_path 2.42 ms: Writes letters into the SVG as outlines.
+                          textpath.get_glyphs_mathtext 1.69 ms: Turns math into outlines.
+                    backend_mixed.stop_rasterizing 3.55 ms
+                      cbook._get_nonzero_slices 3.02 ms
+                        methods._any 3.02 ms
+                    legend.draw 5.07 ms
+                      offsetbox.get_window_extent 1.59 ms
+                        offsetbox.get_bbox 1.59 ms
+                          offsetbox._get_bbox_and_child_offsets 1.59 ms
+                            text._get_layout 1.33 ms: Works out how big a piece of text is and where its lines go.
+                              text._get_text_metrics_with_cache 1.33 ms: Measures a piece of text, unless it was measured before.
+                                text._text_metrics 1.33 ms: Measures a piece of text.
+                                  backend_svg.get_text_width_height_descent 1.33 ms: Measures a piece of text.
+                                    textpath.get_text_width_height_descent 1.33 ms: Measures a piece of text.
+                      offsetbox.draw 3.48 ms
+                        text.draw 3.18 ms: Draws a piece of text.
+                          backend_svg.draw_text 3.12 ms: Writes a piece of text into the SVG.
+                            backend_svg._draw_text_as_path 3.12 ms: Writes letters into the SVG as outlines.
+                              textpath.get_glyphs_with_font 3.05 ms: Turns letters into outlines.
+                                text_helpers.layout 3.05 ms
+        backend_bases.draw_idle 47.39 ms
+          backend_svg.draw 47.39 ms
+            figure.draw_without_rendering 47.39 ms
+              figure.draw 47.39 ms: Draws everything in the figure.
+                image._draw_list_compositing_images 47.06 ms: Draws each thing in turn, from back to front.
+                  base.draw 47.06 ms: Draws one set of axes and all that is on it.
+                    base._update_title_position 6.57 ms: Moves the title out of the way of the ticks.
+                      axis.get_tightbbox 1.86 ms
+                        text.get_window_extent 1.69 ms: Works out how much room a piece of text takes up.
+                          text._get_layout 1.66 ms: Works out how big a piece of text is and where its lines go.
+                            text._get_text_metrics_with_cache 1.66 ms: Measures a piece of text, unless it was measured before.
+                              text._text_metrics 1.66 ms: Measures a piece of text.
+                                backend_svg.get_text_width_height_descent 1.66 ms: Measures a piece of text.
+                                  textpath.get_text_width_height_descent 1.66 ms: Measures a piece of text.
+                                    **mathtext.parse** 1.66 ms: Reads LaTeX math and lays it out.
+                                      mathtext._parse_cached 1.66 ms: Reads the math, unless it was read before.
+                                        core.parse_string 1.66 ms: The parser, from the pyparsing library.
+                                          core._parseCache 1.66 ms: The parser, remembering what it has tried.
+                                            core._parseNoCache 1.66 ms: The parser, trying one rule.
+                                              core.parseImpl 1.66 ms: The parser, trying one rule.
+                                                core.wrapper 1.66 ms: Hands what the parser found back to matplotlib.
+                                                  mathtext.non_math 1.39 ms: Lays out the ordinary words around the math.
+                                                    mathtext.__init__ 1.39 ms: Makes the box for one letter.
+                                                      mathtext._update_metrics 1.39 ms: Looks up the size of one letter.
+                                                        mathtext.get_metrics 1.39 ms: Looks up the size of one letter.
+                                                          mathtext._get_info 1.39 ms: Looks up the size of one letter.
+                      text.get_window_extent 4.71 ms: Works out how much room a piece of text takes up.
+                        text._get_layout 4.18 ms: Works out how big a piece of text is and where its lines go.
+                          text._get_text_metrics_with_cache 4.18 ms: Measures a piece of text, unless it was measured before.
+                            text._text_metrics 4.18 ms: Measures a piece of text.
+                              backend_svg.get_text_width_height_descent 4.18 ms: Measures a piece of text.
+                                textpath.get_text_width_height_descent 4.18 ms: Measures a piece of text.
+                                  **mathtext.parse** 4.18 ms: Reads LaTeX math and lays it out.
+                                    mathtext._parse_cached 4.18 ms: Reads the math, unless it was read before.
+                                      core.parse_string 4.18 ms: The parser, from the pyparsing library.
+                                        core._parseCache 4.18 ms: The parser, remembering what it has tried.
+                                          core._parseNoCache 4.18 ms: The parser, trying one rule.
+                                            core.parseImpl 4.18 ms: The parser, trying one rule.
+                                              core.wrapper 4.18 ms: Hands what the parser found back to matplotlib.
+                                                mathtext.math_string 4.18 ms: Lays out what is between two dollar signs.
+                                                  mathtext.symbol 4.15 ms: Lays out one symbol.
+                                                    mathtext.__init__ 4.15 ms: Makes the box for one letter.
+                                                      mathtext._update_metrics 4.15 ms: Looks up the size of one letter.
+                                                        mathtext.get_metrics 4.15 ms: Looks up the size of one letter.
+                                                          mathtext._get_info 4.15 ms: Looks up the size of one letter.
+                                                            mathtext._get_glyph 1.63 ms
+                                                              mathtext._get_font 1.63 ms
+                                                                genericpath.exists 1.63 ms
+                    image.flush_images 13.23 ms
+                      image.draw 13.23 ms: Draws a picture.
+                        image.make_image 13.23 ms
+                          image._make_image 13.23 ms
+                            image._resample 6.67 ms
+                              transforms.__array__ 1.06 ms
+                                transforms.get_affine 1.06 ms: Works out where things go on the page.
+                            colors.__call__ 1.72 ms: Turns numbers into colors.
+                            colorizer.to_rgba 2.62 ms
+                              colors.__call__ 2.62 ms: Turns numbers into colors.
+                                colors._get_rgba_and_mask 2.62 ms
+                    axis.draw 17.51 ms: Draws an axis with its ticks and labels.
+                      text.draw 6.20 ms: Draws a piece of text.
+                        text._get_layout 5.07 ms: Works out how big a piece of text is and where its lines go.
+                          text._get_text_metrics_with_cache 5.07 ms: Measures a piece of text, unless it was measured before.
+                            text._text_metrics 5.07 ms: Measures a piece of text.
+                              backend_svg.get_text_width_height_descent 5.07 ms: Measures a piece of text.
+                                textpath.get_text_width_height_descent 5.07 ms: Measures a piece of text.
+                                  **mathtext.parse** 1.69 ms: Reads LaTeX math and lays it out.
+                                    mathtext._parse_cached 1.69 ms: Reads the math, unless it was read before.
+                                      core.parse_string 1.69 ms: The parser, from the pyparsing library.
+                                        core._parseCache 1.69 ms: The parser, remembering what it has tried.
+                                          core._parseNoCache 1.69 ms: The parser, trying one rule.
+                                            core.parseImpl 1.69 ms: The parser, trying one rule.
+                                              core.wrapper 1.69 ms: Hands what the parser found back to matplotlib.
+                                                mathtext.non_math 1.53 ms: Lays out the ordinary words around the math.
+                                                  mathtext.__init__ 1.53 ms: Makes the box for one letter.
+                                                    mathtext._update_metrics 1.53 ms: Looks up the size of one letter.
+                                                      mathtext.get_metrics 1.53 ms: Looks up the size of one letter.
+                                                        mathtext._get_info 1.53 ms: Looks up the size of one letter.
+                        transforms.transform 1.13 ms: Moves points to their place on the page.
+                          transforms.transform_affine 1.13 ms: Moves points to their place on the page.
+                            transforms.get_affine 1.13 ms: Works out where things go on the page.
+                      axis._get_ticklabel_bboxes 9.65 ms
+                        text.get_window_extent 9.65 ms: Works out how much room a piece of text takes up.
+                          text._get_layout 7.63 ms: Works out how big a piece of text is and where its lines go.
+                            text._get_text_metrics_with_cache 7.63 ms: Measures a piece of text, unless it was measured before.
+                              text._text_metrics 7.63 ms: Measures a piece of text.
+                                backend_svg.get_text_width_height_descent 7.63 ms: Measures a piece of text.
+                                  textpath.get_text_width_height_descent 7.63 ms: Measures a piece of text.
+                                    **mathtext.parse** 7.63 ms: Reads LaTeX math and lays it out.
+                                      mathtext._parse_cached 7.63 ms: Reads the math, unless it was read before.
+                                        core.parse_string 7.63 ms: The parser, from the pyparsing library.
+                                          core._parseCache 7.63 ms: The parser, remembering what it has tried.
+                                            core._parseNoCache 7.63 ms: The parser, trying one rule.
+                                              core.parseImpl 7.63 ms: The parser, trying one rule.
+                                                core.wrapper 7.63 ms: Hands what the parser found back to matplotlib.
+                                                  mathtext.math_string 7.63 ms: Lays out what is between two dollar signs.
+                                                    mathtext.symbol 7.56 ms: Lays out one symbol.
+                                                      mathtext.__init__ 7.56 ms: Makes the box for one letter.
+                                                        mathtext._update_metrics 7.56 ms: Looks up the size of one letter.
+                                                          mathtext.get_metrics 7.56 ms: Looks up the size of one letter.
+                                                            mathtext._get_info 7.56 ms: Looks up the size of one letter.
+                          transforms.transform 2.02 ms: Moves points to their place on the page.
+                            transforms.transform_affine 2.02 ms: Moves points to their place on the page.
+                              transforms.get_affine 2.02 ms: Works out where things go on the page.
+                      axis._update_label_position 1.03 ms
+                    text.draw 3.95 ms: Draws a piece of text.
+                      text._get_layout 3.95 ms: Works out how big a piece of text is and where its lines go.
+                        text._get_text_metrics_with_cache 3.95 ms: Measures a piece of text, unless it was measured before.
+                          text._text_metrics 3.95 ms: Measures a piece of text.
+                            backend_svg.get_text_width_height_descent 3.95 ms: Measures a piece of text.
+                              textpath.get_text_width_height_descent 3.95 ms: Measures a piece of text.
+                    backend_mixed.stop_rasterizing 2.89 ms
+                      cbook._get_nonzero_slices 2.89 ms
+                        methods._any 2.89 ms
+                    legend.draw 1.89 ms
+                      offsetbox.get_window_extent 1.53 ms
+                        offsetbox.get_bbox 1.53 ms
+                          offsetbox._get_bbox_and_child_offsets 1.53 ms
+                            text._get_layout 1.03 ms: Works out how big a piece of text is and where its lines go.
+                              text._get_text_metrics_with_cache 1.03 ms: Measures a piece of text, unless it was measured before.
+                                text._text_metrics 1.03 ms: Measures a piece of text.
+                                  backend_svg.get_text_width_height_descent 1.03 ms: Measures a piece of text.
+                                    textpath.get_text_width_height_descent 1.03 ms: Measures a piece of text.
