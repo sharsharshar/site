@@ -57,9 +57,14 @@ $if(flame)$
       || all.findLast(f => f.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) || all[0];
   };
   const light = target => {
-    const el = target.closest && target.closest('[data-step]'), flame = el && home(el);
-    for (const other of document.querySelectorAll('[data-step]'))
-      other.classList.toggle('on', !!el && other.dataset.step === el.dataset.step && home(other) === flame);
+    const el = target.closest && target.closest('[data-step]'), flame = el && home(el), same = x => x.dataset.step === el.dataset.step;
+    for (const other of document.querySelectorAll('[data-step].on')) other.classList.remove('on');
+    if (!flame) return;
+    // a name in the text lights every box called that; a box lights only itself. One lit box is described.
+    const boxes = [...flame.querySelectorAll('.boxes [data-step]')], notes = flame.querySelectorAll('.note [data-step]');
+    const names = [...document.querySelectorAll('code.step')].filter(x => same(x) && home(x) === flame);
+    const lit = boxes.includes(el) ? [el] : boxes.filter(same);
+    for (const x of [...lit, ...names, lit.length === 1 && notes[boxes.indexOf(lit[0])]]) if (x) x.classList.add('on');
   };
   addEventListener('pointerover', event => { if (event.pointerType === 'mouse') light(event.target); });
   addEventListener('click', event => light(event.target));   // a tap, on a phone

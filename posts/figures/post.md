@@ -147,6 +147,19 @@ batch 21.6 ms: Everything that happens to one batch of frames.
 Most of the time goes to `das`{.step}, and over half of that is `interp`{.step}. Naming
 the boxes in the text like this lights them up, both ways.
 
+In a paper, or anywhere it cannot be pointed at, the same list can be a still figure.
+Two versions go one above the other on the same scale, as in @fig:flames, so the faster
+one is visibly shorter.
+
+![The same batch as a still figure. A box shows its time only where there is room. Timings are made up.](flame.svg){#fig:still-flame}
+
+![Beamforming one batch of frames. (a) One kernel interpolates and a second one adds, and the GPU stalls while it waits for memory to hold the result in between. (b) A single kernel does both. Timings are made up.](flames.svg){#fig:flames}
+
+It can also move. The line sweeps across at an even pace and each box fills while its
+step runs, so the long one feels long.
+
+![The same batch, slowed down 420 times. Timings are made up.](playhead.svg){#fig:playhead}
+
 ## Making one
 
 The moving figures are drawn by `moving.py`, in this post's folder. It needs only
@@ -163,6 +176,9 @@ shows. If the figure lives in another post's folder, take `math.woff2` and
 The still figures come from `stills.py`, which needs matplotlib. The block of settings
 at the top of it is what makes a plot look like a paper's; paste it at the top of any
 matplotlib script and save as `.svg`.
+
+Both scripts read the flame graph from the list in the post, so changing a time there and
+running them again redraws all of them.
 
 A figure that was made for a paper is already in the right style. If it is a PDF,
 this turns it into an SVG:

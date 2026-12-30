@@ -335,7 +335,7 @@ local function flame(code)
   for i = #all, 1, -1 do -- add up from the inside out
     local step = all[i]
     step.time = step.time or step.inside
-    if step.inside > step.time + 1e-6 then
+    if step.inside > step.time * 1.01 then -- a little over is only rounding
       error(("flame: `%s` takes %g, but what is inside it adds up to %g"):format(step.name, step.time, step.inside))
     end
     if step.parent then step.parent.inside = step.parent.inside + step.time end
@@ -352,8 +352,8 @@ local function flame(code)
     local name, took = safe(step.name), (step.written or ("%g"):format(step.time)) .. (all.unit and " " .. all.unit or "")
     boxes = boxes .. ('<span data-step="%s"%s tabindex="0" style="--up: %d; left: %.3f%%; width: %.3f%%"><b>%s</b> <i>%s</i></span>'):format(
       name, step.key and ' class="key"' or step.within and ' class="within"' or "", step.up, 100 * from / total, 100 * step.time / total, name, took)
-    notes = notes .. ('<span data-step="%s"><b>%s</b> %s%s. %s</span>'):format(name, name, took,
-      step.time < total and (", %.0f%% of the time"):format(100 * step.time / total) or "", safe(step.note))
+    notes = notes .. ('<span data-step="%s"><b>%s</b> %s%s%s</span>'):format(name, name, took,
+      step.time >= total and "" or step.time < total / 100 and ", under 1% of the time" or (", %.0f%% of the time"):format(100 * step.time / total), step.note ~= "" and ". " .. safe(step.note) or "")
   end
   return pandoc.RawBlock("html", ('<div class="boxes" style="--rows: %d">%s</div>\n<p class="note"><span class="hint">hover over a box, or tap it, to see what it does</span>%s</p>'):format(rows, boxes, notes))
 end

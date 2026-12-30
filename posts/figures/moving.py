@@ -4,8 +4,8 @@
     python3 moving.py gcd sorts       only these
 
 Each function below draws one figure and works out everything it shows. To make a new
-one, copy the function closest to it. noise, drift, gcd, fill, sorts and kernels use the Fig
-class, which is the easier way; the others write their CSS out in full.
+one, copy the function closest to it. noise, drift, gcd, fill, sorts, kernels and playhead
+use the Fig class, which is the easier way; the others write their CSS out in full.
 The math font comes from KaTeX and is embedded, because a figure cannot use the page's.
 """
 import base64, math, pathlib, random, re, struct, sys, textwrap
@@ -82,6 +82,8 @@ class Fig:
     def fade(s, a, d=.3, down=False):          # comes in (or goes) over d seconds from a
         x, y = (1, 0) if down else (0, 1)
         return s.anim([(0, f"opacity: {x};"), (a, f"opacity: {x};"), (round(a+d, 2), f"opacity: {y};"), (s.T, f"opacity: {y};")], "ease-out")
+    def between(s, a, b):                      # comes in at a and goes at b
+        return s.anim([(0, "opacity: 0;"), (round(a, 2), "opacity: 0;"), (round(a+.25, 2), "opacity: 1;"), (round(b, 2), "opacity: 1;"), (round(b+.25, 2), "opacity: 0;"), (s.T, "opacity: 0;")], "ease-out")
     def fresh(s, a, b):                        # fades in blue at a, turns black after b
         return s.anim([(0, f"opacity: 0; fill: {BLUE};"), (round(a, 2), f"opacity: 0; fill: {BLUE};"), (round(a+.25, 2), f"opacity: 1; fill: {BLUE};"),
                        (round(b, 2), f"opacity: 1; fill: {BLUE};"), (round(b+.45, 2), f"opacity: 1; fill: {INK};"), (s.T, f"opacity: 1; fill: {INK};")], "ease-out")
@@ -109,6 +111,22 @@ def wrap(words, w, size=16):
 def fit(t):
     """Holds a word to the width planned for it, if the reader has another font."""
     return f' textLength="{num(width(re.sub("<[^>]*>", "", t)))}"'
+
+def flame(text, lost=()):
+    """The boxes of a ```flame list: [(name, row, start, time, fill, color of the name)]. Names in `lost` are red."""
+    out, open_, end = [], [], {}
+    for line in filter(str.strip, text.split("\n")):
+        indent, bold, name, time = re.match(r"( *)(\*\*)?(.+?)(?:\*\*)? +([\d.]+)(?: *[^\s:]+)?(?::.*)?$", line).groups()
+        while open_ and open_[-1][0] >= len(indent): open_.pop()
+        row, start, within = len(open_), end.get(len(open_), 0), any(o[1] for o in open_)
+        color = "#d2725f" if name in lost else BLUE if bold else f"hsl(232 75% {min(80+4*row, 92)}%)" if within else f"hsl(0 0% {min(80+3*row, 92)}%)"
+        out.append((name, row, round(start, 6), float(time), color, "#fff" if bold or name in lost else INK))
+        end[row], end[row+1] = start+float(time), start; open_.append((len(indent), bold))
+    return out
+
+def flame_block():
+    """The first ```flame list in the post this script sits beside"""
+    return re.search(r"^```flame\n(.*?)^```", next(HERE.glob("*.md")).read_text("utf-8"), re.S | re.M)[1]
 
 EASE = "cubic-bezier(0.4, 0, 0.6, 1)"
 def ease(u):                                   # the same curve, for numbers that go with a bar
@@ -539,8 +557,6 @@ def kernels():
     def track(ox, a, b, color, extra=""):          # the bar under a picture, from a to b
         grow = F.anim([(0, "transform: scaleX(0);"), (at(a), "transform: scaleX(0);"), (at(b), "transform: scaleX(1);"), (F.T, "transform: scaleX(1);")], "linear")
         F.rect(ox+W*a/two, 205, W*(b-a)/two, 7, color, 2, grow, f' style="transform-origin: {num(ox+W*a/two)}px 0"{extra}')
-    def between(a, b):                             # fades in at a and out at b
-        return F.anim([(0, "opacity: 0;"), (round(a, 2), "opacity: 0;"), (round(a+.25, 2), "opacity: 1;"), (round(b, 2), "opacity: 1;"), (round(b+.25, 2), "opacity: 0;"), (F.T, "opacity: 0;")], "ease-out")
     for ox, title, sub in ((0, "two kernels", "goes over the picture twice"), (R, "one kernel", "goes over it once")):
         F.text(ox, 16, title); F.text(ox, 38, sub, "soft"); F.rect(ox, 205, W, 7, BAR)
         for i in range(COLS*ROWS): F.rect(ox+P*(i % COLS), 52+P*(i//COLS), S, S, PALE, 3)
@@ -549,19 +565,40 @@ def kernels():
     track(0, 0, stall, RED, ' opacity="0.75"'); track(0, stall, two, "#bbb"); track(R, 0, one, BLUE)
     for x, ms in ((W, two), (720, one)):
         n = round(ms*slow*30); F.strip(x, 16, 90, [f'<tspan class="num">{ms*i/n:.1f}</tspan> ms' for i in range(n+1)], lead, at(ms))
-    F.text(0, 236, "waiting for memory", "bad "+between(.1, at(stall)-.25))
-    F.text(0, 236, "first pass, interpolating", "soft "+between(at(stall), at(stall+first)-.25))
-    F.text(0, 236, "second pass, adding up", "soft "+between(at(stall+first), at(two)-.1))
+    F.text(0, 236, "waiting for memory", "bad "+F.between(.1, at(stall)-.25))
+    F.text(0, 236, "first pass, interpolating", "soft "+F.between(at(stall), at(stall+first)-.25))
+    F.text(0, 236, "second pass, adding up", "soft "+F.between(at(stall+first), at(two)-.1))
     F.text(0, 236, "done", "soft "+F.fade(at(two)+.15))
-    F.text(R, 236, "interpolating and adding up", "soft "+between(.1, at(one)-.1))
-    F.text(R, 236, "done", "soft "+between(at(one)+.15, at(two)-.1))
+    F.text(R, 236, "interpolating and adding up", "soft "+F.between(.1, at(one)-.1))
+    F.text(R, 236, "done", "soft "+F.between(at(one)+.15, at(two)-.1))
     F.text(R, 236, f'<tspan class="num">{two-one:.1f}</tspan> ms sooner', "hot "+F.fade(at(two)+.15))
     F.end()
     F.save("kernels.svg", "Beamforming one batch of frames with two kernels and with one, on the same clock.\n       Each square is a block of pixels. The times are made up.")
 
 
+def playhead():
+    """The post's flame graph, filling in as its steps run"""
+    todo = flame(flame_block()); total = todo[0][3]; begins = {name: t for name, _, t, *_ in todo}
+    slow, lead, H = .42, .4, 24; at = lambda t: round(lead+t*slow, 2)       # seconds a millisecond, seconds before the start, height of a row
+    top = max(row for _, row, *_ in todo); F = Fig(660, 34+(top+1)*H+30, at(total)+3.2); k = F.w/total; base = 34+top*H
+    F.text(0, 16, "one batch of frames")
+    for _, row, t, ms, *_ in todo: F.rect(k*t, base-H*row, k*ms-1, H-1, PALE, 0)
+    F.begin(); n = round(total*slow*30); F.strip(F.w, 16, 90, [f'<tspan class="num">{total*i/n:.1f}</tspan> ms' for i in range(n+1)], lead, at(total))
+    for name, row, t, ms, color, ink in todo:
+        grow = F.anim([(0, "transform: scaleX(0);"), (at(t), "transform: scaleX(0);"), (at(t+ms), "transform: scaleX(1);"), (F.T, "transform: scaleX(1);")], "linear")
+        F.rect(k*t, base-H*row, k*ms-1, H-1, color, 0, grow, f' style="transform-origin: {num(k*t)}px 0"')
+        w = width(name, 14); seen = at(t+min((w+2)/k, ms))                  # the name waits until its box is behind it
+        F.text(k*t+6, base-H*row+16.5, name, F.fade(seen, .2), f' style="font-size: 14px; fill: {ink}" textLength="{num(w)}"')
+    end = f"transform: translateX({num(F.w-1.5)}px);"
+    F.add(f'<path d="M.75 30V{base+H+3}" stroke="{GREY}" stroke-width="1.5" class="{F.anim([(0, "transform: none;"), (lead, "transform: none;"), (at(total), end), (F.T, end)], "linear")}"/>')
+    says = [(0, "getting the echoes onto the GPU"), (begins["demod"], "finding which echoes belong to which pixel"), (begins["das"], "adding up the echoes for every pixel"), (begins["compound"], "tidying up and copying back")]
+    for (a, words), b in zip(says, [a for a, _ in says[1:]]+[None]):
+        F.text(0, base+H+22, words, "soft "+(F.between(at(a), at(b)-.25) if b else F.fade(at(a))))
+    F.end(); F.save("playhead.svg", "The flame graph in the post, filling in as time passes. The line is the time.")
+
+
 if __name__ == "__main__":
-    figures = [adder, array, systolic, flipflop, stepsize, noise, drift, gcd, fill, sorts, kernels]
+    figures = [adder, array, systolic, flipflop, stepsize, noise, drift, gcd, fill, sorts, kernels, playhead]
     names = sys.argv[1:] or [d.__name__ for d in figures]
     if wrong := set(names) - {d.__name__ for d in figures}:
         sys.exit("no such figure: " + ", ".join(sorted(wrong)))

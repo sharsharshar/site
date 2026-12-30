@@ -107,10 +107,10 @@ th, td { padding: 0.35rem 0.75rem; text-align: left; vertical-align: top; }
    line that says what the lit box does, with room kept for the longest one. */
 .boxes, .note { max-width: 42rem; margin: 0 auto; font-size: 0.8rem; line-height: 1.4rem; text-align: left; }
 .boxes { position: relative; height: calc(var(--rows) * 1.4rem); }
-.boxes span { position: absolute; bottom: calc(var(--up) * 1.4rem); box-sizing: border-box; height: 1.4rem; padding: 0 0.25rem; overflow: hidden; border: solid #fff; border-width: 1px 1px 0 0; background: hsl(0 0% calc(80% + var(--up) * 3%)); transition: background 0.15s, color 0.15s; }
+.boxes span { position: absolute; bottom: calc(var(--up) * 1.4rem); box-sizing: border-box; height: 1.4rem; padding: 0 0.25rem; overflow: hidden; border: solid #fff; border-width: 1px 1px 0 0; background: hsl(0 0% min(80% + var(--up) * 3%, 92%)); transition: background 0.15s, color 0.15s; }
 .boxes b { font-weight: normal; }
 .boxes i { display: inline-block; margin-left: 0.2rem; font-style: normal; white-space: nowrap; opacity: 0.65; }
-.boxes .within { background: hsl(232 75% calc(72% + var(--up) * 4%)); }
+.boxes .within { background: hsl(232 75% min(72% + var(--up) * 4%, 92%)); }
 .boxes:has(.on) .key:not(.on) { background: #cfd6f8; }
 .boxes:not(:has(.on)) .key, .boxes .on { background: #2f45d8; color: #fff; }
 [data-step] { cursor: pointer; outline: none; }

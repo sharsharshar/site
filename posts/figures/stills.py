@@ -1,4 +1,5 @@
 """Draws the still figures of this post: python3 stills.py (needs matplotlib)."""
+import colorsys
 import pathlib
 
 import matplotlib
@@ -8,6 +9,8 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch, Rectangle
 from PIL import Image  # installed along with matplotlib
+
+from moving import flame, flame_block  # reads a flame graph's list
 
 # The look of a paper: LaTeX's font, a thin black frame, ticks pointing in.
 # Start a script of your own with these lines.
@@ -241,7 +244,77 @@ def views():
     save("views.svg")
 
 
+# 5. flame graphs: the post's own list, then two lists on one scale
+def stack(ax, boxes, x, y, per, size=10, h=19):
+    """per is how far across one millisecond goes. A box gets its time only if there is room."""
+    for name, row, start, time, fill, ink in boxes:
+        fill = matplotlib.colors.to_hex(hsl(fill)) if fill.startswith("hsl") else fill
+        ax.add_patch(Rectangle((x + per * start, y + h * row), per * time, h, fc=fill, ec="white", lw=1))
+        words = ax.text(x + per * (start + time / 2), y + h * (row + 0.5) - 0.5, f"{name}  ${time:.1f}$ ms", ha="center",
+                        va="center", color=ink, fontsize=size)
+        if "_" in name:  # LaTeX's text font has no underscore, its typewriter font does
+            words.set_fontfamily("cmtt10")
+        if words.get_window_extent().width * 100 / ax.figure.dpi + 8 > per * time:
+            words.set_text(name)
+
+
+def hsl(text):
+    """The page's hsl(232 75% 88%) as red, green and blue"""
+    hue, saturation, light = (float(v.strip("%")) for v in text[4:-1].split())
+    return colorsys.hls_to_rgb(hue / 360, light / 100, saturation / 100)
+
+
+def blank(h):
+    ax = plt.figure(figsize=(7, h / 100)).add_axes([0, 0, 1, 1], xlim=(0, 700), ylim=(0, h))
+    ax.axis("off")
+    return ax
+
+
+def one_flame():
+    boxes = flame(flame_block())
+    ax = blank(98)
+    stack(ax, boxes, 0, 1, 700 / boxes[0][3])
+    save("flame.svg")
+
+
+BEFORE = """
+batch 31.3
+  load 2.6
+  upload 3.0
+  beamform 24.5
+    demod 1.9
+    delays 2.0
+    stall 1.7
+    **interp** 10.2
+      read 6.4
+      blend 2.6
+    **sum** 6.2
+      read 3.9
+    compound 2.5
+  save 1.2
+"""
+
+
+def two_flames():
+    before = flame(BEFORE, lost=["stall"])
+    after = [box for box in flame(flame_block()) if box[0] != "filter"]  # too narrow for its name at this scale
+    old, new = before[0][3], after[0][3]
+    per = 700 / old
+    ax = blank(217)
+    ax.text(0, 206, "(a) two kernels", va="center")
+    stack(ax, before, 0, 118, per, size=8.6)
+    ax.text(0, 88, "(b) one kernel", va="center")
+    stack(ax, after, 0, 1, per, size=8.6)
+    ax.plot([per * new] * 2, [4, 114], color=GREY, lw=0.7, ls=(0, (2, 2)))
+    ax.annotate("", (700, 10.5), (per * new + 3, 10.5),
+                arrowprops=dict(arrowstyle="<->", lw=0.8, color=INK, shrinkA=0, shrinkB=0, mutation_scale=8))
+    ax.text((per * new + 700) / 2, 24, f"${old - new:.1f}$ ms saved", ha="center", va="center")
+    save("flames.svg")
+
+
 method()
 views()
 experiment()
 matrices()
+one_flame()
+two_flames()
