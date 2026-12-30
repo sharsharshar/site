@@ -9,6 +9,7 @@
 --                 in a paragraph is a figure, held to a modest height by the
 --                 stylesheet, and links to itself so it opens full size
 --   algorithms    a ```algorithm block is pseudocode, one step to a line
+--   flame graphs, rooflines   a ```flame or ```roofline block is a figure written as a list
 --   figures, tables, algorithms and labelled $$ equations are numbered
 --   @fig:x  @tbl:x  @alg:x  @eq:x  @sec:heading-id   become links to them
 --   [@key]        citations, from the post's `bibliography:` file
@@ -359,6 +360,126 @@ local function flame(code)
   return pandoc.RawBlock("html", ('<div class="boxes%s" style="--rows: %d">%s</div>\n<p class="note"><span class="hint">hover over a box, or tap it, to see what it does</span>%s</p>'):format(#all > 100 and " dense" or "", rows, boxes, notes))
 end
 
+-- A ```roofline block becomes a roofline. "memory 1 TB/s" and "math units 80 TFLOP/s" are the roof;
+-- a kernel is "name 0.21 at 0.25: what it does", its speed and then its flop per byte. With .bars there
+-- is a row of boxes saying how much of the roof each reaches; with .steps the kernels are versions of one,
+-- gone through in order. .color fills in the two parts under the roof. Lines of # + and . under a step
+-- draw a little matrix: blue, pale and empty.
+local prefix = { K = 1e3, M = 1e6, G = 1e9, T = 1e12, P = 1e15 }
+local function roofline(code, classes)
+  local steps, bars, color = classes:includes("steps"), classes:includes("bars"), classes:includes("color")
+  local all, memory, math_units = pandoc.List(), nil, nil
+  for line in (code .. "\n"):gmatch("(.-)\n") do
+    local text = line:match("^%s*(.-)%s*$")
+    local head, note = text:match("^(.-):%s+(.*)$")
+    head = head or text:gsub(":$", "")
+    local name, speed, x = head:match("^(.-)%s+([%d.]+)%s*[^%s%d]*%s+at%s+([%d.]+)")
+    local label, size, unit = head:match("^(.-)%s+([%d.]+)%s*(%S+)$")
+    if #all > 0 and text:match("^[#+.]+$") then
+      table.insert(all[#all].cells, text)
+    elseif name then
+      all:insert { name = name, y = tonumber(speed), x = tonumber(x), note = note or "", cells = {} }
+    elseif label then
+      local part = { label = label .. ", " .. size .. " " .. unit, size = tonumber(size) * (prefix[unit:sub(1, 1)] or 1), unit = unit, scale = prefix[unit:sub(1, 1)] or 1 }
+      if unit:match("FLOP") then math_units = part else memory = part end
+    elseif text ~= "" then
+      error("roofline: cannot read `" .. text .. "`")
+    end
+  end
+  if not (memory and math_units and #all > 0) then
+    error("a roofline needs its memory (in B/s), its math units (in FLOP/s) and at least one kernel")
+  end
+  local peak, slope = math_units.size / math_units.scale, memory.size / math_units.scale
+  local ridge = peak / slope
+  local reach = function(k) return math.min(slope * k.x, peak) end
+
+  -- the plot is 600 by 352, a factor of ten is the same length all along an axis, and the roof is at the top
+  local log = function(v) return math.log(v, 10) end
+  local x0, x1, y0 = math.floor(log(all[1].x)), math.floor(log(ridge)) + 1, log(all[1].y)
+  for _, k in ipairs(all) do
+    if k.y > reach(k) * 1.001 then error(("roofline: `%s` is above the roof"):format(k.name)) end
+    x0, x1, y0 = math.min(x0, math.floor(log(k.x))), math.max(x1, math.ceil(log(k.x))), math.min(y0, log(k.y))
+  end
+  y0 = math.floor(math.min(y0, log(slope) + x0))
+  local left, right, top, floor = 40, 594, 44, 308
+  local X = function(v) return left + (log(v) - x0) / (x1 - x0) * (right - left) end
+  local Y = function(v) return floor - (log(v) - y0) / (log(peak) - y0) * (floor - top) end
+  local safe = function(t) return (t:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub('"', "&quot;")) end
+  local out = {}
+  local function add(form, ...) out[#out + 1] = select("#", ...) > 0 and form:format(...) or form end
+  local function words(x, y, text, class, anchor)
+    add('<text x="%.1f" y="%.1f"%s%s>%s</text>', x, y, class and ' class="' .. class .. '"' or "", anchor and ' text-anchor="' .. anchor .. '"' or "", safe(text))
+  end
+
+  local start, bend = Y(slope * 10 ^ x0), X(ridge)
+  add('<div class="roof%s%s"><svg viewBox="0 0 600 352">', steps and " steps" or "", color and " color" or "")
+  if color then
+    add('<path class="mem" d="M%d %dV%.1fL%.1f %dV%dZ"/><path class="math" d="M%.1f %dV%dH%dV%dZ"/>', left, floor, start, bend, top, floor, bend, floor, top, right, floor)
+  else
+    add('<path class="under" d="M%d %dV%.1fL%.1f %dH%dV%dZ"/><path class="axis" d="M%d %dV%dH%d"/>', left, floor, start, bend, top, right, floor, left, top - 8, floor, right)
+  end
+  for e = x0, x1 do
+    local x = X(10 ^ e)
+    if color and e > x0 and e < x1 then add('<path class="line" d="M%.1f %dV%.1f"/>', x, floor, math.max(top, Y(slope * 10 ^ e))) end
+    if e < x1 then words(x, floor + 18, ("%g"):format(10 ^ e), "soft", e > x0 and "middle" or nil) end
+  end
+  for e = y0 + 1, math.ceil(log(peak)) - 1 do
+    local y = Y(10 ^ e)
+    if color then add('<path class="line" d="M%.1f %.1fH%d"/>', math.max(left, X(10 ^ e / slope)), y, right) end
+    words(left - 7, y + 5, ("%g"):format(10 ^ e), "soft", "end")
+  end
+  if not color then add('<path class="line" d="M%d %.1fL%.1f %dH%d"/>', left, start, bend, top, right) end
+  words(0, 13, math_units.unit, "soft")
+  words(right, 347, "math for every byte moved (flop/byte)", "soft", "end")
+  words(right, top - 9, math_units.label, nil, "end")
+  add('<text transform="translate(%.1f %.1f) rotate(%.1f)" y="-9" text-anchor="middle">%s</text>', left + 0.8 * (bend - left), start + 0.8 * (top - start),
+    math.deg(math.atan(top - start, bend - left)), safe(memory.label))
+
+  local notes, boxes = {}, {}
+  if steps then
+    local path = {}
+    for _, k in ipairs(all) do path[#path + 1] = ("%.1f %.1f"):format(X(k.x), Y(k.y)) end
+    add('<path class="trail" d="M%s"/>', table.concat(path, "L"))
+    for i, k in ipairs(all) do
+      add('<circle class="stop" cx="%.1f" cy="%.1f" r="4" data-pick="%d"/><circle class="hit" cx="%.1f" cy="%.1f" r="22" data-pick="%d"/>', X(k.x), Y(k.y), i - 1, X(k.x), Y(k.y), i - 1)
+    end
+    local rows, columns = #all[1].cells, #(all[1].cells[1] or "")
+    local size = 72 / math.max(rows, columns, 1)
+    for r = 1, rows do
+      for c = 1, columns do
+        local look = ""
+        for _, k in ipairs(all) do look = look .. ((k.cells[r] or ""):sub(c, c) .. "."):sub(1, 1) end
+        add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" data-look="%s" data-now="%s"/>', bend - 105 + size * (c - 1), floor - 86 + size * (r - 1), size - 1, size - 1, look, look:sub(1, 1))
+      end
+    end
+    add('<circle class="now" r="8" style="transform: translate(%.1fpx, %.1fpx)"/>', X(all[1].x), Y(all[1].y))
+  end
+  for i, k in ipairs(all) do
+    local x, y, up, name = X(k.x), Y(k.y), Y(k.y) - Y(reach(k)), safe(k.name)
+    local share = ("%.0f%%"):format(100 * k.y / reach(k))
+    if steps then
+      boxes[i] = ('<span data-pick="%d" tabindex="0"%s>%s</span>'):format(i - 1, i == 1 and ' class="on"' or "", name)
+      notes[i] = ('<span data-kernel="%s"%s><b>%s:</b> %s%s</span>'):format(name, i == 1 and ' class="on"' or "", name,
+        i > 1 and ("%.3g× as fast as the first. "):format(k.y / all[1].y) or "", safe(k.note))
+    else
+      add('<g class="dot" data-kernel="%s" data-x="%.1f" data-y="%.1f" tabindex="0"><path style="transform-origin: 0 %.1fpx" d="M%.1f %.1fV%.1f"/>', name, x, y, y, x, y, y - up)
+      if up > 25 then words(x + 9, y - up / 2 + 4, ("%.2g× to go"):format(reach(k) / k.y), "gap") end
+      add('<circle cx="%.1f" cy="%.1f" r="6.5"/>', x, y)
+      -- a name with no room beside its dot goes under it
+      local wide = x + 13 + 9.5 * #k.name > right
+      words(wide and right or x + 13, y + (wide and 26 or 5), k.name, nil, wide and "end" or nil)
+      add("</g>")
+      boxes[i] = ('<span data-kernel="%s" tabindex="0" style="--part: %s">%s <i>%s</i></span>'):format(name, share, name, share)
+      notes[i] = ('<span data-kernel="%s"><b>%s</b> %g %s, %s of what it could reach. %s</span>'):format(name, name, k.y, math_units.unit, share, safe(k.note))
+    end
+  end
+  add("</svg>")
+  if steps or bars then add('<div class="picks">%s</div>', table.concat(boxes)) end
+  add('<p class="note">%s%s</p></div>', steps and "" or '<span class="hint">' .. (bars and "how much of the roof each one reaches. Point at the chart or a box"
+    or "point anywhere in the chart, or tap it, to read the nearest kernel") .. "</span>", table.concat(notes))
+  return pandoc.RawBlock("html", table.concat(out))
+end
+
 function Pandoc(doc)
   local number_sections = doc.meta["number-sections"] == true
   local screenshots = doc.meta.screenshots == true
@@ -372,8 +493,8 @@ function Pandoc(doc)
 
   local section, figures, tables, algorithms, equations = { 0, 0, 0, 0, 0 }, 0, 0, 0, 0
 
-  -- a ```flame block, and the ": caption {#fig:x}" under it, is a figure like any other
-  local flames = false
+  -- a ```flame or ```roofline block, and the ": caption {#fig:x}" under it, is a figure like any other
+  local flames, roofs = false, false
   doc = doc:walk {
     Blocks = function(blocks)
       local out = pandoc.List()
@@ -383,11 +504,14 @@ function Pandoc(doc)
         if el.t == "CodeBlock" and el.classes:includes("flame") then
           out:insert(pandoc.Figure({ flame(el.text) }, {}, pandoc.Attr("", { "flame" })))
           flames = true
+        elseif el.t == "CodeBlock" and el.classes:includes("roofline") then
+          out:insert(pandoc.Figure({ roofline(el.text, el.classes) }, {}, pandoc.Attr("", { "roofline" })))
+          roofs = true
         elseif file and file.t == "Image" and file.src:match("%.flame$") then
           local _, list = pandoc.mediabag.fetch(file.src)
           out:insert(pandoc.Figure({ flame(list) }, el.caption, pandoc.Attr(el.identifier, { "flame" })))
           flames = true
-        elseif before and before.t == "Figure" and before.classes:includes("flame") and #before.caption.long == 0
+        elseif before and before.t == "Figure" and (before.classes:includes("flame") or before.classes:includes("roofline")) and #before.caption.long == 0
           and el.t == "Para" and el.content[1].t == "Str" and el.content[1].text == ":" then
           before.identifier = take_label(el.content) or ""
           el.content:remove(1)
@@ -404,7 +528,7 @@ function Pandoc(doc)
       if code.classes:includes("step") then code.attributes["data-step"] = code.text return code end
     end,
   }
-  doc.meta.flame = flames -- the template then adds the script
+  doc.meta.flame, doc.meta.roofline = flames, roofs -- the template then adds the script
 
   -- 1. number things
   doc = doc:walk {

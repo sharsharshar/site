@@ -29,6 +29,8 @@ the title, which can be an image, a gif, or an `.mp4` or `.webm` video that
 plays on a loop. `links` is a list of buttons, such as a paper, a poster and
 the code, shown in the order they are written. `type` says what kind of post
 this is, `prose` or `writeup`, and the home page shows it beside the title.
+`draft: true` keeps a post off the site until it is ready, and `unlisted: true`
+puts it on the site but not on the home page, for a page reached by a link.
 
 [^margin]: Like this one. On a wide screen it sits in the margin beside the
     line that refers to it; on a phone it stays hidden until its number is
@@ -160,6 +162,26 @@ A name in the text can be tied to its box: writing `` `pandoc`{.step} `` gives
 
 A long list can be a file of its own, ending in `.flame`, that goes in like an image:
 `![Caption](name.flame){#fig:name}`.
+
+## Rooflines
+
+A fenced block marked `roofline` shows how close each kernel gets to the fastest the
+chip allows, as in @fig:roofline. The chip comes first: its memory, in bytes a
+second, and its math units, in FLOP/s. Then a line for each kernel has its name, its
+speed, `at` its flop per byte, and after a colon what to say about it.
+
+```roofline
+memory 100 GB/s
+math units 1 TFLOP/s
+copy and add 0.02 at 0.25: Hardly any math for each byte, so it waits for memory.
+convolution 0.6 at 30: Uses each number many times. These speeds are made up.
+```
+: Two kernels under one roof. Speeds are made up. {#fig:roofline}
+
+Written as `` ```{.roofline .bars} ``, it also has a row of boxes showing how much of the roof
+each kernel reaches. With `.steps` the lines are versions of one kernel to go through in order,
+and `.color` fills in the part under the roof. Under a step, lines of `#`, `+` and `.` draw a
+little matrix in blue, pale blue and grey. The page on rooflines in the figure guide has one of each.
 
 ## Citations
 

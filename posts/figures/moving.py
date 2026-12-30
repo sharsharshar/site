@@ -1,4 +1,4 @@
-"""Draws the moving figures of this post. Needs only Python.
+"""Draws the moving figures of the guide. Needs only Python.
 
     python3 moving.py                 all of them
     python3 moving.py gcd sorts       only these
@@ -29,6 +29,10 @@ def num(x, places=2):
 def width(s, size=16):
     return sum(WIDTHS[c] for c in s)*size/2048
 
+def place(name):
+    """Where a file of the guide goes: "still/x.svg" is posts/figures-still/x.svg, and "x.svg" is beside this script."""
+    return HERE.parent/f"figures-{name}" if "/" in name else HERE/name
+
 def svg(name, w, h, note, body, css):
     """Text is in the page's font. Classes: num (numbers) and var (variables) are in its math font."""
     faces = ""
@@ -42,7 +46,7 @@ def svg(name, w, h, note, body, css):
 .soft { fill: #666; } .hot { fill: #2f45d8; } .mid { text-anchor: middle; } .end { text-anchor: end; }
 ''' if "<text" in body else ""
     css = textwrap.indent(base + "\n".join(l.strip() for l in css.strip().split("\n")), "    ")
-    (HERE/name).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+    place(name).write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
   <!-- {note} -->
   <style>
 {css}
@@ -125,8 +129,8 @@ def flame(text, lost=()):
     return out
 
 def flame_block():
-    """The first ```flame list in the post this script sits beside"""
-    return re.search(r"^```flame\n(.*?)^```", next(HERE.glob("*.md")).read_text("utf-8"), re.S | re.M)[1]
+    """The first ```flame list in the guide's page on flame graphs"""
+    return re.search(r"^```flame\n(.*?)^```", place("flame/post.md").read_text("utf-8"), re.S | re.M)[1]
 
 EASE = "cubic-bezier(0.4, 0, 0.6, 1)"
 def ease(u):                                   # the same curve, for numbers that go with a bar
@@ -199,7 +203,7 @@ def adder():
     tab.append(f'  <g class="last"><text class="hot end" x="450" y="16">identified</text><text x="{X}" y="{end+28}">a full adder: <tspan class="var">zy</tspan> counts the ones</text></g>')
     body = "\n".join([f'  <text x="0" y="16">unknown circuit</text><text x="{X}" y="16">what it does</text>',
                       f'  <g transform="translate(0 {Y-14})">', *W, *G, *D, "  </g>", *tab])
-    svg("adder.svg", 784, 282, "Five gates tried on all eight inputs. A wire is blue and thick while it carries\n       a 1. Each answer is written into the table, and the table says what the circuit is.", body, f'''
+    svg("moving/adder.svg", 784, 282, "Five gates tried on all eight inputs. A wire is blue and thick while it carries\n       a 1. Each answer is written into the table, and the table says what the circuit is.", body, f'''
         .wire {{ fill: none; stroke: {BLUE}; stroke-width: 2.5; }} .gate {{ fill: {WASH}; stroke: {INK}; stroke-width: 1.5; }}
         .now {{ opacity: 0; animation: now {T:.1f}s step-end infinite; }}
         .wire, .gate, .bit, .row, .mark {{ animation: mark {T:.1f}s ease-in-out infinite; }}
@@ -233,7 +237,7 @@ def array():
     for i in range(3):
         for k in range(3):
             b.append(f'  <circle class="across" cx="{X0+S/2-7:g}" cy="{Y0+P*i+S/2+7:g}" r="4" {dl(i+k-4)}/><circle class="down" cx="{X0+P*i+S/2+7:g}" cy="{Y0+S/2-7:g}" r="4" {dl(i+k-4)}/>')
-    svg("array.svg", 720, 280, "A sketch of a systolic array: blue dots step in from the left, black ones from\n       above, once a cycle. A cell turns blue while pairs meet in it, then keeps a grey\n       as dark as its total.", "\n".join(b), f'''
+    svg("moving/array.svg", 720, 280, "A sketch of a systolic array: blue dots step in from the left, black ones from\n       above, once a cycle. A cell turns blue while pairs meet in it, then keeps a grey\n       as dark as its total.", "\n".join(b), f'''
         .edge {{ fill: none; stroke: #1a1a1a; opacity: 0.55; }}
         .done {{ fill: #1a1a1a; animation: done {f(C*CYC)}s infinite; }}
         .busy {{ fill: #0000cc; opacity: 0; animation: busy {f(C*CYC)}s infinite; }}
@@ -303,7 +307,7 @@ def systolic():
     b.append(f'  <text class="soft" x="{bx}" y="{by+44}">cycle</text>')
     parts = [p for k in "123" for p in (("num", " + ") if k > "1" else ("", ""), ("var", "a"), ("sub", k), ("var", "b"), ("sub", k))]
     b.append(f'  <text class="soft mid" x="{X0+96}" y="{Y0+P*3+20}">{formula(("", "each cell adds up "), *parts)}</text>')
-    svg("systolic.svg", 640, 332, "A 3 by 3 systolic array. Each number of A steps right and each number of B steps\n       down, once a cycle; a cell multiplies the pair it holds and adds it to its total.", "\n".join(b), css)
+    svg("moving/systolic.svg", 640, 332, "A 3 by 3 systolic array. Each number of A steps right and each number of B steps\n       down, once a cycle; a cell multiplies the pair it holds and adds it to its total.", "\n".join(b), css)
     assert [[sum(A[i][k]*B[k][j] for k in range(3)) for j in range(3)] for i in range(3)] == [[4,1,7],[15,7,13],[6,2,5]]
 
 
@@ -325,7 +329,7 @@ def flipflop():
         b.append(f'  <text x="0" y="{y-8}" class="{"var" if len(lab)==1 else "soft"}">{lab}</text><path d="{trace(tr, y)}" fill="none" stroke="{col}" stroke-width="2"/>')
     for n in range(6): b.append(f'  <circle cx="{X+PER*(n+.5)}" cy="{100-26*d_at(n+.5)}" r="4.5" fill="{BLUE}" stroke="#fff" stroke-width="2"/>')
     b.append(f'  <g class="sweep"><rect x="{X}" y="0" width="{PER*6+20}" height="170" fill="#fff"/><line x1="{X}" x2="{X}" y1="14" y2="162" stroke="{INK}"/></g>')
-    svg("flipflop.svg", W, 170, "A D flip-flop: q copies d at each rising edge of the clock and holds it in between.\n       A white cover slides off to the right to draw the traces.", "\n".join(b), f'''
+    svg("moving/flipflop.svg", W, 170, "A D flip-flop: q copies d at each rising edge of the clock and holds it in between.\n       A white cover slides off to the right to draw the traces.", "\n".join(b), f'''
         .sweep {{ animation: sweep 9s linear infinite; transform: translateX({PER*6+22}px); }}
         @keyframes sweep {{ from {{ transform: translateX(0); }} 72%, 94% {{ transform: translateX({PER*6+22}px); opacity: 1; }} 94.01% {{ transform: translateX(0); opacity: 0; }} to {{ transform: translateX(0); opacity: 1; }} }}
         @media (prefers-reduced-motion: reduce) {{ .sweep {{ animation: none; }} }}''')
@@ -348,7 +352,7 @@ def stepsize():
             o.append(f'  <circle class="step" style="animation-name:s{n}" cx="{f(px(x))}" cy="{f(py(x))}" r="5" fill="{col}" stroke="#fff" stroke-width="2"/>')
         return "\n".join(o)
     keys = "\n    ".join(f"@keyframes s{n} {{ 0%, {pct(.04+.07*n)} {{ opacity: 0; }} {pct(.065+.07*n)}, 95% {{ opacity: 1; }} 100% {{ opacity: 0; }} }}" for n in range(9))
-    svg("stepsize.svg", 560, 212, "Eight steps of gradient descent on x squared, computed. Left, step size 0.15; right, 1.05.",
+    svg("moving/stepsize.svg", 560, 212, "Eight steps of gradient descent on x squared, computed. Left, step size 0.15; right, 1.05.",
         panel(0, .15, -.97, BLUE, "small steps", "settles at the bottom") + "\n" + panel(310, 1.05, .44, RED, "steps too large", "overshoots further each time"), f'''
         .step {{ animation: 8s infinite; }}
         {keys}
@@ -403,7 +407,7 @@ def noise():
         F.rect(350, y+113, 370, 7, "#bbb", 2, grow, ' style="transform-origin: 350px 0"')
         for h in hit: F.rect(350+370*h/n-1, y+111, 2.5, 11, col, 0, F.fade(round(.4+end*h/n, 2), .2))
         F.end()
-    F.save("noise.svg", "One message sent twice over a wire that flips 1% of its bits. Letters are five bits;\n       the second copy is sent in a Hamming(7,4) code. The ticks are the bits that flipped.")
+    F.save("moving/noise.svg", "One message sent twice over a wire that flips 1% of its bits. Letters are five bits;\n       the second copy is sent in a Hamming(7,4) code. The ticks are the bits that flipped.")
 
 
 def drift():
@@ -432,7 +436,7 @@ def drift():
                 j = next((i for i in range(len(got)) if len(got) != len(true) or got[i] != true[i]), len(got))
                 col_.append(got[:j]+(f'<tspan class="bad">{got[j:]}</tspan>' if j < len(got) else ""))
             F.strip(640, yy, 170, col_, 0, run, "num "); F.end()
-    F.save("drift.svg", "0.1 and 0.125 each added up 10,000 times. 0.1 has no exact binary form, 0.125 does.\n       Digits that differ from the true total are red.")
+    F.save("moving/drift.svg", "0.1 and 0.125 each added up 10,000 times. 0.1 has no exact binary form, 0.125 does.\n       Digits that differ from the true total are red.")
 
 
 def gcd():
@@ -466,7 +470,7 @@ def gcd():
             q = round(fast*30); F.add(f'<g class="{F.on(5*st)}">'); F.strip(x+294, 28, 80, [f"{5+round((m-5)*ease(k/q))} steps" for k in range(q+1)], 5*st, done, "soft "); F.add("</g>")
         top = len(sub); fr = [(0, f"width: {f(278/top)}px;")] + [(t+d, f"width: {f(278*(n-1+bool(d))/top)}px;") for t, n in ticks[1:] for d in (0, .3)] + ([(5*st, f"width: {f(278*5/top)}px;"), (done, f"width: {f(278)}px;")] if long else []) + [(F.T, f"width: {f(278*m/top)}px;")]
         F.rect(x+16, 264, 278*m/top, 8, BLUE, min(4, 278*m/top/2), F.anim([(round(t, 2), c) for t, c in fr], EASE)); F.end()
-    F.save("gcd.svg", f"The greatest common divisor of {A0} and {B0} two ways, one step at a time.")
+    F.save("moving/gcd.svg", f"The greatest common divisor of {A0} and {B0} two ways, one step at a time.")
 
 
 def fill():
@@ -489,7 +493,7 @@ def fill():
     for i, x, l in place:
         a = round(.8+hold*step[i], 2); y = 56+25*l; F.text(x, y, ws[i], F.fresh(a, round(a+hold, 2)), fit(ws[i]))
     F.end()
-    F.save("fill.svg", "The opening of the Gettysburg Address, its words filled in over ten steps in order of\n       how often each occurs in the passage. New words are blue.")
+    F.save("moving/fill.svg", "The opening of the Gettysburg Address, its words filled in over ten steps in order of\n       how often each occurs in the passage. New words are blue.")
 
 
 def sorts():
@@ -534,7 +538,7 @@ def sorts():
         for n in range(len(log)+1):
             a = lead+dt*(n-1) if n else 0; c = F.on(round(a, 2), round(lead+dt*n, 2)) if n < len(log) else F.on(round(a, 2))
             F.text(x0+147, 98, f'<tspan class="num">{n}</tspan> comparison{"s"*(n != 1)}', "soft mid "+c)
-    F.save("sorts.svg", "Bubble sort and insertion sort on the same six words. The outline is the pair being\n       compared; a pair in the wrong order swaps places.")
+    F.save("moving/sorts.svg", "Bubble sort and insertion sort on the same six words. The outline is the pair being\n       compared; a pair in the wrong order swaps places.")
 
 
 def kernels():
@@ -573,11 +577,11 @@ def kernels():
     F.text(R, 236, "done", "soft "+F.between(at(one)+.15, at(two)-.1))
     F.text(R, 236, f'<tspan class="num">{two-one:.1f}</tspan> ms sooner', "hot "+F.fade(at(two)+.15))
     F.end()
-    F.save("kernels.svg", "Beamforming one batch of frames with two kernels and with one, on the same clock.\n       Each square is a block of pixels. The times are made up.")
+    F.save("moving/kernels.svg", "Beamforming one batch of frames with two kernels and with one, on the same clock.\n       Each square is a block of pixels. The times are made up.")
 
 
 def playhead():
-    """The post's flame graph, filling in as its steps run"""
+    """The guide's flame graph, filling in as its steps run"""
     todo = flame(flame_block()); total = todo[0][3]; begins = {name: t for name, _, t, *_ in todo}
     slow, lead, H = .42, .4, 24; at = lambda t: round(lead+t*slow, 2)       # seconds a millisecond, seconds before the start, height of a row
     top = max(row for _, row, *_ in todo); F = Fig(660, 34+(top+1)*H+30, at(total)+3.2); k = F.w/total; base = 34+top*H
@@ -594,7 +598,7 @@ def playhead():
     says = [(0, "getting the echoes onto the GPU"), (begins["demod"], "finding which echoes belong to which pixel"), (begins["das"], "adding up the echoes for every pixel"), (begins["compound"], "tidying up and copying back")]
     for (a, words), b in zip(says, [a for a, _ in says[1:]]+[None]):
         F.text(0, base+H+22, words, "soft "+(F.between(at(a), at(b)-.25) if b else F.fade(at(a))))
-    F.end(); F.save("playhead.svg", "The flame graph in the post, filling in as time passes. The line is the time.")
+    F.end(); F.save("flame/playhead.svg", "The flame graph in the post, filling in as time passes. The line is the time.")
 
 
 if __name__ == "__main__":

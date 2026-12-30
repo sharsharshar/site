@@ -6,8 +6,9 @@
 
 A post is a folder in posts/ holding one markdown file and its images. It
 becomes posts/<folder>/index.html, and a line in the list on the home page,
-which is written between the two `posts` comments in index.html. Everything
-else in the repository is copied as it is.
+which is written between the two `posts` comments in index.html. One marked
+`unlisted: true` is left off that list, and is reached by a link. Everything else
+in the repository is copied as it is.
 
 To look at the result: python3 -m http.server --directory _site
 
@@ -78,7 +79,7 @@ def build(drafts):
             continue
         shutil.copytree(item, OUT / item.name) if item.is_dir() else shutil.copy2(item, OUT / item.name)
 
-    entries = []
+    entries, built = [], 0
     for folder in sorted(p for p in POSTS.iterdir() if p.is_dir()):
         source, meta, date = read_post(folder)
         if meta.get("draft") and not drafts:
@@ -94,6 +95,9 @@ def build(drafts):
                f"--variable=date-display:{date:%B} {date.day}, {date.year}",
                f"--resource-path={folder}",  # where a .bib file is looked up
                *([] if "author" in meta else [f"--metadata=author:{AUTHOR}"]))
+        built += 1
+        if meta.get("unlisted"):
+            continue
         title = meta["title"] + (" (draft)" if meta.get("draft") else "")
         entries.append((date, folder.name,
                         f'<dt><time datetime="{date}">{date:%B} {date.year}</time></dt>\n'
@@ -108,7 +112,7 @@ def build(drafts):
     listing = "".join(entry for *_, entry in sorted(entries, reverse=True))
     (OUT / "index.html").write_text(LISTING.sub(lambda m: m[1] + listing + m[2], home), "utf-8")
 
-    print(f"built {len(entries)} posts into {OUT.relative_to(ROOT)}/")
+    print(f"built {built} posts into {OUT.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":

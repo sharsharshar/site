@@ -73,5 +73,39 @@ $if(flame)$
 })();
 </script>
 $endif$
+$if(roofline)$
+<script>
+// Rooflines. Pointing anywhere in one lights the nearest kernel; one with steps moves to the step pointed at.
+(() => {
+  let lit = null;                                              // the roofline with a lit kernel
+  const light = (roof, name) => {
+    if (lit && lit !== roof) light(lit, null);
+    lit = name ? roof : null;
+    for (const x of roof.querySelectorAll('[data-kernel]')) x.classList.toggle('on', x.dataset.kernel === name);
+  };
+  const pick = (roof, k) => {
+    for (const list of ['.picks span', '.note span']) roof.querySelectorAll(list).forEach((x, i) => x.classList.toggle('on', i === k));
+    for (const cell of roof.querySelectorAll('[data-look]')) cell.dataset.now = cell.dataset.look[k];
+    const stop = roof.querySelectorAll('.stop')[k];
+    roof.querySelector('.now').style.transform = 'translate(' + stop.getAttribute('cx') + 'px, ' + stop.getAttribute('cy') + 'px)';
+  };
+  const at = (target, event) => {
+    const roof = target.closest && target.closest('.roof'), el = roof && target.closest('[data-pick], .picks [data-kernel]'), plot = roof && target.closest('svg');
+    if (el && el.dataset.pick) return pick(roof, +el.dataset.pick);
+    if (el) return light(roof, el.dataset.kernel);
+    if (!plot || roof.matches('.steps')) return lit && light(lit, null);
+    const box = plot.getBoundingClientRect(), x = (event.clientX - box.left) / box.width * 600, y = (event.clientY - box.top) / box.height * 352;
+    const far = dot => Math.hypot(dot.dataset.x - x, dot.dataset.y - y);
+    light(roof, [...plot.querySelectorAll('.dot')].reduce((a, b) => far(b) < far(a) ? b : a).dataset.kernel);
+  };
+  addEventListener('pointermove', event => { if (event.pointerType === 'mouse') at(event.target, event); });
+  addEventListener('click', event => at(event.target, event));   // a tap, on a phone
+  addEventListener('focusin', event => {
+    const el = event.target.matches(':focus-visible') && event.target.closest('.roof [data-pick], .roof [data-kernel]');
+    if (el) el.dataset.pick ? pick(el.closest('.roof'), +el.dataset.pick) : light(el.closest('.roof'), el.dataset.kernel);
+  });
+})();
+</script>
+$endif$
 </body>
 </html>

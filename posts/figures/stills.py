@@ -1,4 +1,4 @@
-"""Draws the still figures of this post: python3 stills.py (needs matplotlib)."""
+"""Draws the still figures of the guide: python3 stills.py (needs matplotlib)."""
 import colorsys
 import pathlib
 
@@ -10,7 +10,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch, Rectangle
 from PIL import Image  # installed along with matplotlib
 
-from moving import flame, flame_block  # reads a flame graph's list
+from moving import flame, flame_block, place  # reads a flame graph's list, and says which folder a figure goes in
 
 # The look of a paper: LaTeX's font, a thin black frame, ticks pointing in.
 # Start a script of your own with these lines.
@@ -26,7 +26,7 @@ PALE_BLUES = LinearSegmentedColormap.from_list("pale", ["#eceffc", "#c3cbf5", BL
 
 
 def save(name):
-    plt.savefig(pathlib.Path(__file__).with_name(name), metadata={"Date": None})
+    plt.savefig(place(name), metadata={"Date": None})
     plt.close()
 
 
@@ -103,7 +103,7 @@ def method():
     text(476, 206, r"$\mathcal{L} = \mathrm{KL}(p \,\|\, q)$", ha="center", fontsize=14)
     arrow([(545, 206), (590, 206), (590, 8), (60, 8), (60, 24)])
     text(430, 22, r"$\theta \leftarrow \theta - \eta \, \nabla_{\theta}\, \mathcal{L}$", fontsize=13)
-    save("method.svg")
+    save("still/method.svg")
 
 
 # 2. an experiment: stochastic gradient descent on a noisy linear regression
@@ -138,7 +138,7 @@ def experiment():
                color=INK, marker="o", ms=4, lw=1.1, capsize=2.5, elinewidth=0.8)
     b.set(xlabel=r"step size $\eta$", ylabel="final excess loss", xscale="log", yscale="log")
     panel(b, "b")
-    save("experiment.svg")
+    save("still/experiment.svg")
 
 
 # 3. matrices: pruning by magnitude, and what it costs
@@ -174,7 +174,7 @@ def matrices():
     print("error at a quarter kept:", round(error(pruned(0.25, abs(w))), 3), "| random:", round(np.mean([error(pruned(0.25, o)) for o in order]), 3))
     for ax, letter in ((a, "a"), (b, "b"), (c, "c")):
         panel(ax, letter, -0.30)
-    save("matrices.svg")
+    save("still/matrices.svg")
 
 
 # 4. a method diagram around a picture: three patches, each followed by its color
@@ -241,10 +241,10 @@ def views():
     text(415, 384, "$z_i$", 15)
     text(626, 104, r"$z^{\prime}_j$", 15)
     text(546, 390, r"$z_i \cdot z^{\prime}_j$", 15)
-    save("views.svg")
+    save("still/views.svg")
 
 
-# 5. flame graphs: the post's own list, then two lists on one scale
+# 5. flame graphs: the guide's own list, then two lists on one scale
 def stack(ax, boxes, x, y, per, size=10, h=19):
     """per is how far across one millisecond goes. A box gets its time only if there is room."""
     for name, row, start, time, fill, ink in boxes:
@@ -274,7 +274,7 @@ def one_flame():
     boxes = flame(flame_block())
     ax = blank(98)
     stack(ax, boxes, 0, 1, 700 / boxes[0][3])
-    save("flame.svg")
+    save("flame/flame.svg")
 
 
 BEFORE = """
@@ -309,12 +309,13 @@ def two_flames():
     ax.annotate("", (700, 10.5), (per * new + 3, 10.5),
                 arrowprops=dict(arrowstyle="<->", lw=0.8, color=INK, shrinkA=0, shrinkB=0, mutation_scale=8))
     ax.text((per * new + 700) / 2, 24, f"${old - new:.1f}$ ms saved", ha="center", va="center")
-    save("flames.svg")
+    save("flame/flames.svg")
 
 
-method()
-views()
-experiment()
-matrices()
-one_flame()
-two_flames()
+if __name__ == "__main__":
+    method()
+    views()
+    experiment()
+    matrices()
+    one_flame()
+    two_flames()

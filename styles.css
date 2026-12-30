@@ -130,6 +130,49 @@ th, td { padding: 0.35rem 0.75rem; text-align: left; vertical-align: top; }
 code.step { padding: 0.05em 0.25em; border-radius: 2px; background: #f3f3f3; transition: background 0.15s; }
 code.step.on { background: #dfe4fb; }
 
+/* rooflines. The row of boxes under one is either how much of the roof each kernel reaches or the steps
+   to go through; the line under that is a flame graph's. */
+.roof { max-width: 42rem; margin: 0 auto; text-align: left; }
+.roof svg { display: block; width: 100%; overflow: visible; font-size: 14px; font-variant-numeric: lining-nums; }
+.roof text { fill: #1a1a1a; }
+.roof .soft { fill: #666; }
+.roof path { fill: none; }
+.roof .axis { stroke: #bbb; }
+.roof .line { stroke: #1a1a1a; stroke-width: 1.75; stroke-linejoin: round; }
+.roof.steps .under { fill: #f5f5f5; }
+.roof .mem { fill: #dbe0fa; }
+.roof .math { fill: #e3e5e9; }
+.roof.color .line { stroke: #fff; stroke-width: 1.5; }
+.roof:not(.steps) svg, .roof [data-pick], .picks span { cursor: pointer; outline: none; }
+.dot { outline: none; transition: opacity 0.2s; }
+.roof svg:has(.on) .dot:not(.on) { opacity: 0.4; }
+.dot circle { fill: #3d4654; stroke: #fff; stroke-width: 1.5; transition: fill 0.2s; }
+.dot path { stroke: #2f45d8; stroke-width: 2; transform: scaleY(0); transition: transform 0.3s; }
+.dot.on path { transform: none; }
+.dot .gap { opacity: 0; transition: opacity 0.2s; }
+.dot.on .gap { opacity: 1; }
+.dot.on :is(circle, text), .roof .now { fill: #2f45d8; }
+.roof .trail { stroke: #8f9cec; stroke-width: 1.75; }
+.roof .stop { fill: #fff; stroke: #6f7fe4; stroke-width: 1.75; }
+.roof .hit { fill: transparent; }
+.roof .now { stroke: #fff; stroke-width: 1.5; pointer-events: none; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.roof rect { fill: #e4e7eb; transition: fill 0.2s; }
+.roof.color rect { fill: #f6f7fe; }
+.roof [data-now="#"] { fill: #2f45d8 !important; }
+.roof [data-now="+"] { fill: #97a3ec !important; }
+.picks { display: flex; margin-top: 0.7rem; font-size: 0.8rem; line-height: 1.4rem; }
+.picks span { flex: 1; overflow: hidden; padding: 0 0.3rem; border-right: 1px solid #fff; background: #dedede; text-align: center; white-space: nowrap; }
+.picks [data-kernel] { background: linear-gradient(to right, #b4bff2 var(--part), #eceffc var(--part)); text-align: left; }
+.picks i { font-style: normal; opacity: 0.65; }
+.picks .on { background: #2f45d8; color: #fff; }
+@media (max-width: 40rem) {
+  .roof svg { font-size: 21px; }
+  .picks { flex-wrap: wrap; font-size: 0.72rem; }
+  .picks span { padding: 0 0.15rem; }
+  .picks [data-kernel] { flex: 1 0 45%; border-bottom: 1px solid #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .roof .now, .dot path { transition: none; } }
+
 code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
 pre { overflow-x: auto; padding: 0.8rem 1rem; background: #f6f6f6; line-height: 1.45; }
 blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--soft); }
