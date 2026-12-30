@@ -4,7 +4,7 @@
     python3 moving.py gcd sorts       only these
 
 Each function below draws one figure and works out everything it shows. To make a new
-one, copy the function closest to it. noise, drift, gcd, fill and sorts use the Fig
+one, copy the function closest to it. noise, drift, gcd, fill, sorts and kernels use the Fig
 class, which is the easier way; the others write their CSS out in full.
 The math font comes from KaTeX and is embedded, because a figure cannot use the page's.
 """
@@ -519,8 +519,49 @@ def sorts():
     F.save("sorts.svg", "Bubble sort and insertion sort on the same six words. The outline is the pair being\n       compared; a pair in the wrong order swaps places.")
 
 
+def kernels():
+    """A race that is a picture: filled in block by block, in two passes and in one"""
+    stall, first, second, one = 1.7, 10.2, 6.2, 8.4                # milliseconds, made up
+    two = round(stall+first+second, 1); slow, lead = .42, .5       # seconds a millisecond, seconds before the start
+    COLS, ROWS, P, S = 14, 6, 24, 21; W = COLS*P-3; R = 720-W; at = lambda t: round(lead+t*slow, 2)
+    F = Fig(720, 246, at(two)+3.6)
+    def shade(c, r):                               # a blood vessel that forks, dark where the echo is strong
+        d = min(abs(r-(4.2-.32*c)), abs(r-(1.6+.24*(c-7))) if c >= 7 else 9)
+        return "#"+f"{round(232-140*math.exp(-(d/.75)**2)-14*((c*7+r*5) % 3)/2):02x}"*3
+    def cells(ox, passes):                         # a block is blue while it is worked on, and the last pass leaves its grey
+        for r in range(ROWS):
+            for c in range(COLS):
+                rest = PALE; k = [(0, f"fill: {rest};")]
+                for n, (a, b) in enumerate(passes, 1):
+                    t = at(a)+(r*COLS+c)*(at(b)-at(a)-.45)/(COLS*ROWS-1); done = shade(c, r) if n == len(passes) else "#cfd6f8"
+                    k += [(round(t, 2), f"fill: {rest};"), (round(t+.1, 2), f"fill: {BLUE};"), (round(t+.45, 2), f"fill: {done};")]; rest = done
+                F.rect(ox+P*c, 52+P*r, S, S, PALE, 3, F.anim(k+[(F.T, f"fill: {rest};")], "linear"))
+    def track(ox, a, b, color, extra=""):          # the bar under a picture, from a to b
+        grow = F.anim([(0, "transform: scaleX(0);"), (at(a), "transform: scaleX(0);"), (at(b), "transform: scaleX(1);"), (F.T, "transform: scaleX(1);")], "linear")
+        F.rect(ox+W*a/two, 205, W*(b-a)/two, 7, color, 2, grow, f' style="transform-origin: {num(ox+W*a/two)}px 0"{extra}')
+    def between(a, b):                             # fades in at a and out at b
+        return F.anim([(0, "opacity: 0;"), (round(a, 2), "opacity: 0;"), (round(a+.25, 2), "opacity: 1;"), (round(b, 2), "opacity: 1;"), (round(b+.25, 2), "opacity: 0;"), (F.T, "opacity: 0;")], "ease-out")
+    for ox, title, sub in ((0, "two kernels", "goes over the picture twice"), (R, "one kernel", "goes over it once")):
+        F.text(ox, 16, title); F.text(ox, 38, sub, "soft"); F.rect(ox, 205, W, 7, BAR)
+        for i in range(COLS*ROWS): F.rect(ox+P*(i % COLS), 52+P*(i//COLS), S, S, PALE, 3)
+    F.begin()
+    cells(0, [(stall, stall+first), (stall+first, two)]); cells(R, [(0, one)])
+    track(0, 0, stall, RED, ' opacity="0.75"'); track(0, stall, two, "#bbb"); track(R, 0, one, BLUE)
+    for x, ms in ((W, two), (720, one)):
+        n = round(ms*slow*30); F.strip(x, 16, 90, [f'<tspan class="num">{ms*i/n:.1f}</tspan> ms' for i in range(n+1)], lead, at(ms))
+    F.text(0, 236, "waiting for memory", "bad "+between(.1, at(stall)-.25))
+    F.text(0, 236, "first pass, interpolating", "soft "+between(at(stall), at(stall+first)-.25))
+    F.text(0, 236, "second pass, adding up", "soft "+between(at(stall+first), at(two)-.1))
+    F.text(0, 236, "done", "soft "+F.fade(at(two)+.15))
+    F.text(R, 236, "interpolating and adding up", "soft "+between(.1, at(one)-.1))
+    F.text(R, 236, "done", "soft "+between(at(one)+.15, at(two)-.1))
+    F.text(R, 236, f'<tspan class="num">{two-one:.1f}</tspan> ms sooner', "hot "+F.fade(at(two)+.15))
+    F.end()
+    F.save("kernels.svg", "Beamforming one batch of frames with two kernels and with one, on the same clock.\n       Each square is a block of pixels. The times are made up.")
+
+
 if __name__ == "__main__":
-    figures = [adder, array, systolic, flipflop, stepsize, noise, drift, gcd, fill, sorts]
+    figures = [adder, array, systolic, flipflop, stepsize, noise, drift, gcd, fill, sorts, kernels]
     names = sys.argv[1:] or [d.__name__ for d in figures]
     if wrong := set(names) - {d.__name__ for d in figures}:
         sys.exit("no such figure: " + ", ".join(sorted(wrong)))
