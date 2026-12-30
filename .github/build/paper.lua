@@ -312,6 +312,52 @@ local function algorithm(code, caption, id)
   return out
 end
 
+-- A ```flame block becomes a flame graph. A line is "name 8.4 ms: what it does"; one that is
+-- indented runs inside the line above it, and a **name** in bold is the one to look at.
+-- A line without a time takes as long as what is inside it.
+local function flame(code)
+  local all, open = {}, {}
+  for line in (code .. "\n"):gmatch("(.-)\n") do
+    local indent, text = line:match("^(%s*)(.-)%s*$")
+    if text ~= "" then
+      while #open > 0 and open[#open].indent >= #indent do table.remove(open) end
+      local head, note = text:match("^(.-):%s+(.*)$")
+      head = head or text:gsub(":$", "")
+      local name, time, unit = head:match("^(.-)%s+([%d.]+)%s*(%S*)$")
+      local step = { indent = #indent, note = note or "", time = tonumber(time), written = time, unit = unit, parent = open[#open], up = #open, inside = 0 }
+      step.name = (name or head):gsub("^%*%*(.*)%*%*$", function(bold) step.key = true return bold end)
+      step.within = step.parent and (step.parent.key or step.parent.within)
+      table.insert(all, step)
+      table.insert(open, step)
+    end
+  end
+  if #all == 0 then error("a flame block is empty") end
+  for i = #all, 1, -1 do -- add up from the inside out
+    local step = all[i]
+    step.time = step.time or step.inside
+    if step.inside > step.time + 1e-6 then
+      error(("flame: `%s` takes %g, but what is inside it adds up to %g"):format(step.name, step.time, step.inside))
+    end
+    if step.parent then step.parent.inside = step.parent.inside + step.time end
+    all.unit = step.unit ~= "" and step.unit or all.unit
+  end
+
+  local safe = function(s) return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub('"', "&quot;")) end
+  local boxes, notes, rows, total, stop = "", "", 0, 0, 0
+  for _, step in ipairs(all) do if not step.parent then total = total + step.time end end
+  for _, step in ipairs(all) do
+    local from = step.parent and step.parent.next or stop
+    if step.parent then step.parent.next = from + step.time else stop = from + step.time end
+    step.next, rows = from, math.max(rows, step.up + 1)
+    local name, took = safe(step.name), (step.written or ("%g"):format(step.time)) .. (all.unit and " " .. all.unit or "")
+    boxes = boxes .. ('<span data-step="%s"%s tabindex="0" style="--up: %d; left: %.3f%%; width: %.3f%%"><b>%s</b> <i>%s</i></span>'):format(
+      name, step.key and ' class="key"' or step.within and ' class="within"' or "", step.up, 100 * from / total, 100 * step.time / total, name, took)
+    notes = notes .. ('<span data-step="%s"><b>%s</b> %s%s. %s</span>'):format(name, name, took,
+      step.time < total and (", %.0f%% of the time"):format(100 * step.time / total) or "", safe(step.note))
+  end
+  return pandoc.RawBlock("html", ('<div class="boxes" style="--rows: %d">%s</div>\n<p class="note"><span class="hint">hover over a box, or tap it, to see what it does</span>%s</p>'):format(rows, boxes, notes))
+end
+
 function Pandoc(doc)
   local number_sections = doc.meta["number-sections"] == true
   local screenshots = doc.meta.screenshots == true
@@ -324,6 +370,35 @@ function Pandoc(doc)
   doc:walk { Header = function(h) top = math.min(top, h.level) end }
 
   local section, figures, tables, algorithms, equations = { 0, 0, 0, 0, 0 }, 0, 0, 0, 0
+
+  -- a ```flame block, and the ": caption {#fig:x}" under it, is a figure like any other
+  local flames = false
+  doc = doc:walk {
+    Blocks = function(blocks)
+      local out = pandoc.List()
+      for _, el in ipairs(blocks) do
+        local before = out[#out]
+        if el.t == "CodeBlock" and el.classes:includes("flame") then
+          out:insert(pandoc.Figure({ flame(el.text) }, {}, pandoc.Attr("", { "flame" })))
+          flames = true
+        elseif before and before.t == "Figure" and before.classes:includes("flame") and #before.caption.long == 0
+          and el.t == "Para" and el.content[1].t == "Str" and el.content[1].text == ":" then
+          before.identifier = take_label(el.content) or ""
+          el.content:remove(1)
+          el.content:remove(1)
+          before.caption = { long = { pandoc.Plain(el.content) } }
+        else
+          out:insert(el)
+        end
+      end
+      return out
+    end,
+    -- `das`{.step} in the text is tied to the box of that name
+    Code = function(code)
+      if code.classes:includes("step") then code.attributes["data-step"] = code.text return code end
+    end,
+  }
+  doc.meta.flame = flames -- the template then adds the script
 
   -- 1. number things
   doc = doc:walk {

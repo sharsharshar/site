@@ -136,6 +136,28 @@ while some module is unplaced
 [^seed]: A real sidenote, on a line of the algorithm. It is written like any
     other footnote and numbered along with them.
 
+## Flame graphs
+
+A fenced block marked `flame` is a flame graph, as in @fig:flame. Each line is a
+name, how long it took, and after a colon what it does, which shows when the box is
+pointed at or tapped. An indented line runs inside the one above it, and the name in
+bold is the blue one. Times can be in any unit, and a line without one takes as long
+as what is inside it. The caption goes underneath, and the graph is numbered with the
+other figures.
+
+```flame
+build 2.0 s: Everything the build does. These times are made up.
+  read 0.3 s: Looks through posts/ for markdown files.
+  **pandoc** 1.4 s: Turns each markdown file into a page.
+    filter 0.8 s: Makes the sidenotes and numbers the figures.
+    math 0.3 s: Marks up the equations.
+  list 0.2 s: Writes the posts into the home page.
+```
+: Where the time goes in a build. Timings are made up. {#fig:flame}
+
+A name in the text can be tied to its box: writing `` `pandoc`{.step} `` gives
+`pandoc`{.step}, and pointing at either one lights up both.
+
 ## Citations
 
 Name a BibTeX file with `bibliography:` at the top of the post and cite its

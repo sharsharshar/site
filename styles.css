@@ -102,6 +102,26 @@ th, td { padding: 0.35rem 0.75rem; text-align: left; vertical-align: top; }
 .algorithm .comment { margin-left: 0.75rem; font-style: italic; color: var(--muted); }
 .algorithm .sidenote { font-style: normal; }
 
+/* flame graphs. A box is as wide as its share of the time and sits on what it runs inside.
+   Its time drops out of sight when there is only room for the name. Under the graph is a
+   line that says what the lit box does, with room kept for the longest one. */
+.boxes, .note { max-width: 42rem; margin: 0 auto; font-size: 0.8rem; line-height: 1.4rem; text-align: left; }
+.boxes { position: relative; height: calc(var(--rows) * 1.4rem); }
+.boxes span { position: absolute; bottom: calc(var(--up) * 1.4rem); box-sizing: border-box; height: 1.4rem; padding: 0 0.25rem; overflow: hidden; border: solid #fff; border-width: 1px 1px 0 0; background: hsl(0 0% calc(80% + var(--up) * 3%)); transition: background 0.15s, color 0.15s; }
+.boxes b { font-weight: normal; }
+.boxes i { display: inline-block; margin-left: 0.2rem; font-style: normal; white-space: nowrap; opacity: 0.65; }
+.boxes .within { background: hsl(232 75% calc(72% + var(--up) * 4%)); }
+.boxes:has(.on) .key:not(.on) { background: #cfd6f8; }
+.boxes:not(:has(.on)) .key, .boxes .on { background: #2f45d8; color: #fff; }
+[data-step] { cursor: pointer; outline: none; }
+@media (max-width: 40rem) { .boxes { font-size: 0.72rem; } .boxes span { padding: 0 0.12rem; } }
+.note { display: grid; margin-top: 0.4rem; font-size: 0.9rem; color: var(--muted); }
+.note span { grid-area: 1 / 1; visibility: hidden; cursor: auto; }
+.note .on, .note:not(:has(.on)) .hint { visibility: visible; }
+.note b { font-weight: normal; color: #2f45d8; }
+code.step { padding: 0.05em 0.25em; border-radius: 2px; background: #f3f3f3; transition: background 0.15s; }
+code.step.on { background: #dfe4fb; }
+
 code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
 pre { overflow-x: auto; padding: 0.8rem 1rem; background: #f6f6f6; line-height: 1.45; }
 blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--soft); }
