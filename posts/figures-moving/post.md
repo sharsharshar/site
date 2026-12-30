@@ -80,6 +80,14 @@ question.
 
 ![Two ways to sort six words. The list starts out nearly in order, which is where insertion sort does best.](sorts.svg){#fig:sorts}
 
+## To try things out
+
+When the point is how the settings change the answer, let the reader set them. @fig:cache runs
+a matrix multiply against a small cache, and any setting can be changed while it plays.
+Drag along the bars to move through the run.
+
+![A 16 by 16 matrix multiply and a cache that holds a few lines of four numbers each. The bars are how often it missed at each point of the run. It is a simplified cache: any line can go anywhere in it.](cache.html){#fig:cache}
+
 ## Making one
 
 The moving figures are drawn by `moving.py`, in `posts/figures`. It needs only
@@ -92,3 +100,6 @@ python3 moving.py gcd sorts
 To make a new one, copy the function whose layout is closest and change what it
 shows. If the figure lives in another post's folder, take `math.woff2` and
 `math-italic.woff2` along with the script.
+
+The simulator is a small web page, `cache.html`, that goes in the post like an image. Its style, its
+markup and its script are all in that one file.

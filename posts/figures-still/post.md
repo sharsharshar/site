@@ -35,8 +35,44 @@ white printer.
 
 ![Pruning by size, on random weights. (a) A 16 by 16 weight matrix $W$. (b) Its largest quarter, kept by the mask $M$. (c) How far the output moves when only part of $W$ is kept. Dropping the smallest weights costs much less than dropping weights at random; the dotted line marks the quarter shown in (b).](matrices.svg){#fig:matrices}
 
+**Tables** suit a list of results, with every number written out. Two numbers each are drawn
+as dots, a hollow one for before and a blue one for after, as in @fig:dots.
+
+```results
+loads that miss: plain, tiled
+matrix multiply 41.8% 4.3%
+transpose 62.5% 25.0%
+stencil over time 12.5% 1.0%
+n-body 8.3% 0.3%
+LU 9.0% 4.4%
+A times its transpose 8.5% 4.3%
+edit distance 12.5% 8.7%
+dot product 25.0% 25.0%
+matrix times vector 16.7% 16.8%
+```
+: Nine kernels before and after tiling. Tiling helps most when the same numbers are needed many times, and does nothing for a dot product. Miss rates are from a simulated cache of 32 lines, each holding four numbers. {#fig:dots}
+
+One number each is drawn as a bar, as in @fig:bars. The rows can be in groups, and the blue one is
+the one the text is about.
+
+```results
+loads that miss
+dropping the line unused the longest:
+  three loops 42.2%
+  swapped 9.4%
+  tiles of 8 10.4%
+  **tiles of 4** 4.7%
+dropping the best one, knowing what comes next:
+  three loops 17.2%
+  swapped 8.1%
+  tiles of 8 4.4%
+  **tiles of 4** 3.8%
+```
+: One 16 by 16 matrix multiply, written four ways, with a cache of 16 lines. [The simulator](../figures-moving/#fig:cache) gives the same numbers. {#fig:bars}
+
 ## Making one
 
-The still figures come from `stills.py`, in `posts/figures`, which needs matplotlib. The block of settings
-at the top of it is what makes a plot look like a paper's; paste it at the top of any
-matplotlib script and save as `.svg`.
+The tables are lists in the post, like a flame graph; the example post shows how to write one, and
+`misses.py` works out the numbers above. The other still figures come from `stills.py`, which needs
+matplotlib. The block of settings at the top of it is what makes a plot look like a paper's; paste it
+at the top of any matplotlib script and save as `.svg`. Both scripts are in `posts/figures`.

@@ -183,6 +183,25 @@ each kernel reaches. With `.steps` the lines are versions of one kernel to go th
 and `.color` fills in the part under the roof. Under a step, lines of `#`, `+` and `.` draw a
 little matrix in blue, pale blue and grey. The page on rooflines in the figure guide has one of each.
 
+## Results
+
+A fenced block marked `results` is a table with its numbers drawn in the middle, as in @fig:results.
+The first line says what is measured and names the two columns. Each line after it is a name and its
+two numbers, with the unit right after the number.
+
+```results
+build time: before, after
+this post 2.4s 0.9s
+the home page 0.6s 0.5s
+```
+: Two pages, before and after. Times are made up. {#fig:results}
+
+Without the names of the columns, a line has one number and gets a bar, and the name in bold is the
+blue one. A line that ends in a colon starts a group.
+
+A small program can go in a post too. Put its style, markup and script in one file and add it like an
+image: `![Caption](name.html){#fig:name}`.
+
 ## Citations
 
 Name a BibTeX file with `bibliography:` at the top of the post and cite its

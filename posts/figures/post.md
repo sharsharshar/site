@@ -24,7 +24,7 @@ Most are SVG files that sit in the post's folder and go in like any picture:
 - **Real numbers.** Where they are made up, the caption says so.
 - **The page's lettering.** Words in a moving figure use the page's own font, and
   numbers and variables use the font its math is set in. Still figures use LaTeX's
-  font throughout.
+  font throughout, except the tables of results, which are part of the page.
 
 ## What to copy
 
@@ -42,11 +42,14 @@ Most are SVG files that sit in the post's folder and go in like any picture:
 | the same answer in fewer steps | [side by side logs](../figures-moving/#fig:gcd) |
 | text that arrives out of order | [filling in](../figures-moving/#fig:fill) |
 | things that move or swap | [tiles](../figures-moving/#fig:sorts) |
+| what each setting does | [a simulator](../figures-moving/#fig:cache) |
 | **[Still](../figures-still/)** | |
 | how a method fits together | [method diagram](../figures-still/#fig:method) |
 | a method that starts from a picture | [matched patches](../figures-still/#fig:views) |
 | a result and its spread | [experiment](../figures-still/#fig:experiment) |
 | a grid of numbers | [matrices](../figures-still/#fig:matrices) |
+| many things, before and after | [a table with dots](../figures-still/#fig:dots) |
+| many things, one number each | [a table with bars](../figures-still/#fig:bars) |
 | **[Flame graphs](../figures-flame/)** | |
 | where the time goes | [to point at](../figures-flame/#fig:flame) |
 | the same, in a paper | [still](../figures-flame/#fig:still-flame) |

@@ -9,7 +9,8 @@
 --                 in a paragraph is a figure, held to a modest height by the
 --                 stylesheet, and links to itself so it opens full size
 --   algorithms    a ```algorithm block is pseudocode, one step to a line
---   flame graphs, rooflines   a ```flame or ```roofline block is a figure written as a list
+--   flame graphs, rooflines, results   a ```flame, ```roofline or ```results block is a figure written as a list
+--   small programs   an image ending in .html is put in the page as it is, as a figure
 --   figures, tables, algorithms and labelled $$ equations are numbered
 --   @fig:x  @tbl:x  @alg:x  @eq:x  @sec:heading-id   become links to them
 --   [@key]        citations, from the post's `bibliography:` file
@@ -480,6 +481,56 @@ local function roofline(code, classes)
   return pandoc.RawBlock("html", table.concat(out))
 end
 
+-- A ```results block becomes a table with its numbers drawn in the middle. The first line says what is
+-- measured. "misses: plain, tiled" gives every row two numbers, drawn as a hollow dot and a blue one;
+-- with only "misses" a row has one number and a bar, blue if its name is in **bold**. A line ending in a
+-- colon starts a group. A unit goes right after its number: 4.3%
+local function results(code)
+  local safe = function(s) return (s:gsub("&", "&amp;"):gsub("<", "&lt;")) end
+  local lines = pandoc.List()
+  for line in (code .. "\n"):gmatch("%s*(.-)%s*\n") do if line ~= "" then lines:insert(line) end end
+  local measured, before, after = (lines:remove(1) or ""):match("^([^:]+):?%s*([^,]*),?%s*(.*)$")
+  if not measured or #lines == 0 then error("a results block needs a line saying what is measured, and then its rows") end
+  local pair, rows, most, unit = after ~= "", pandoc.List(), 0, ""
+  for _, line in ipairs(lines) do
+    local group, name, a, u, b = line:match("^(.*):$"), nil, nil, nil, nil
+    if group then
+      rows:insert { group = group }
+    else
+      if pair then name, a, u, b = line:match("^(.-)%s+([%d.]+)(%S*)%s+([%d.]+)%S*$") else name, a, u = line:match("^(.-)%s+([%d.]+)(%S*)$") end
+      if not name then error("results: cannot read `" .. line .. "`") end
+      local bold = name:match("^%*%*(.*)%*%*$")
+      rows:insert { name = bold or name, hot = bold ~= nil, a = a, b = b }
+      most, unit = math.max(most, tonumber(a), tonumber(b) or 0), u
+    end
+  end
+  if most == 0 then error("results: every number is 0") end
+  local step = 10 ^ math.floor(math.log(most / 4.3, 10)) -- 1, 2 or 5 times a power of ten, with four or so to the axis
+  for _, times in ipairs { 1, 2, 5, 10 } do if most / (step * times) <= 4.3 then step = step * times break end end
+  local top = most * (pair and 1.12 or 1.33) -- a bar has its number after it
+  local at = function(v) return ("%.2f%%"):format(100 * v / top) end
+
+  local scale = ""
+  for i = 0, math.floor(most / step) do scale = scale .. ('<span style="left: %s">%g%s</span>'):format(at(i * step), i * step, i > 0 and unit or "") end
+  local out = { ('<table style="--tick: %s">\n<thead><tr><th>%s</th><th class="plot">%s</th>'):format(at(step), safe(measured), scale) }
+  if pair then out[1] = out[1] .. ('<th class="n"><span class="was"></span>%s</th><th class="n hot"><span class="now"></span>%s</th>'):format(safe(before), safe(after)) end
+  out[1] = out[1] .. "</tr></thead>\n<tbody>"
+  for _, row in ipairs(rows) do
+    if row.group then
+      out[#out + 1] = ('<tr class="group"><td colspan="%d">%s</td></tr>'):format(pair and 4 or 2, safe(row.group))
+    elseif pair then
+      local a, b = tonumber(row.a), tonumber(row.b)
+      out[#out + 1] = ('<tr><td>%s</td><td class="plot"><i class="gain" style="left: %s; width: %s"></i><span class="was" style="left: %s"></span><span class="now" style="left: %s"></span></td><td class="n">%s%s</td><td class="n hot">%s%s</td></tr>'):format(
+        safe(row.name), at(math.min(a, b)), at(math.abs(a - b)), at(a), at(b), row.a, unit, row.b, unit)
+    else
+      local hot = row.hot and " hot" or ""
+      out[#out + 1] = ('<tr><td>%s</td><td class="plot"><i class="bar%s" style="width: %s"></i><b class="value%s" style="left: %s">%s%s</b></td></tr>'):format(
+        safe(row.name), hot, at(tonumber(row.a)), hot, at(tonumber(row.a)), row.a, unit)
+    end
+  end
+  return pandoc.RawBlock("html", table.concat(out, "\n") .. "\n</tbody>\n</table>")
+end
+
 function Pandoc(doc)
   local number_sections = doc.meta["number-sections"] == true
   local screenshots = doc.meta.screenshots == true
@@ -493,8 +544,9 @@ function Pandoc(doc)
 
   local section, figures, tables, algorithms, equations = { 0, 0, 0, 0, 0 }, 0, 0, 0, 0
 
-  -- a ```flame or ```roofline block, and the ": caption {#fig:x}" under it, is a figure like any other
+  -- a ```flame, ```roofline or ```results block, and the ": caption {#fig:x}" under it, is a figure like any other
   local flames, roofs = false, false
+  local drawn = function(el) return el.t == "Figure" and el.classes:find_if(function(c) return c == "flame" or c == "roofline" or c == "results" end) end
   doc = doc:walk {
     Blocks = function(blocks)
       local out = pandoc.List()
@@ -507,11 +559,16 @@ function Pandoc(doc)
         elseif el.t == "CodeBlock" and el.classes:includes("roofline") then
           out:insert(pandoc.Figure({ roofline(el.text, el.classes) }, {}, pandoc.Attr("", { "roofline" })))
           roofs = true
+        elseif el.t == "CodeBlock" and el.classes:includes("results") then
+          out:insert(pandoc.Figure({ results(el.text) }, {}, pandoc.Attr("", { "results" })))
+        elseif file and file.t == "Image" and file.src:match("%.html$") then
+          local _, code = pandoc.mediabag.fetch(file.src)
+          out:insert(pandoc.Figure({ pandoc.RawBlock("html", code) }, el.caption, pandoc.Attr(el.identifier)))
         elseif file and file.t == "Image" and file.src:match("%.flame$") then
           local _, list = pandoc.mediabag.fetch(file.src)
           out:insert(pandoc.Figure({ flame(list) }, el.caption, pandoc.Attr(el.identifier, { "flame" })))
           flames = true
-        elseif before and before.t == "Figure" and (before.classes:includes("flame") or before.classes:includes("roofline")) and #before.caption.long == 0
+        elseif before and drawn(before) and #before.caption.long == 0
           and el.t == "Para" and el.content[1].t == "Str" and el.content[1].text == ":" then
           before.identifier = take_label(el.content) or ""
           el.content:remove(1)

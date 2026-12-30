@@ -1,0 +1,161 @@
+<style>
+.sim { max-width: 42rem; margin: 0 auto; text-align: left; font-size: 0.8rem; line-height: 1.4rem; font-variant-numeric: lining-nums tabular-nums; }
+.sim button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+.sim .set { display: grid; grid-template-columns: 3.4rem 1fr; gap: 2px 0; color: var(--muted); }
+.sim .set div { display: flex; gap: 1px; }
+.sim .set button { flex: 1; padding: 0 0.2rem; background: #e6e7ea; color: #1a1a1a; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.sim .set button[aria-pressed=true] { background: #2f45d8; color: #fff; }
+.sim .totals { display: flex; margin: 1rem 0 0.6rem; text-align: center; color: var(--muted); }
+.sim .totals span { flex: 1; }
+.sim .totals b { display: block; font-size: 1.3rem; line-height: 1.6rem; font-weight: normal; color: #1a1a1a; }
+.sim svg { display: block; width: 100%; overflow: visible; font-size: 14px; }
+.sim svg text { fill: #666; }
+.sim .line { fill: #e6e8eb; transition: fill 0.25s; }
+.sim .line.in { fill: #b4bff2; }
+.sim .line.new { fill: #e2a093; }
+.sim .use { fill: #2f45d8; }
+.sim .run { position: relative; height: 2.6rem; margin-top: 0.9rem; border-bottom: 1px solid #ccc; }
+.sim .run div { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 1px; }
+.sim .run i { flex: 1; height: calc(var(--h) * 1%); background: #d3d6db; transition: height 0.4s; }
+.sim .run i.done { background: #8f9cec; }
+.sim input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: ew-resize; }
+.sim input::-webkit-slider-runnable-track { height: 100%; }
+.sim input::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100%; background: #2f45d8; }
+.sim input::-moz-range-thumb { width: 2px; height: 100%; border: 0; border-radius: 0; background: #2f45d8; }
+.sim .go { display: flex; gap: 1rem; margin-top: 0.3rem; color: var(--muted); }
+.sim .go button { padding: 0; background: none; color: #2f45d8; }
+.sim .go button:first-child { width: 2.4rem; text-align: left; }
+.sim .go span { margin-left: auto; }
+.sim .key { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.4rem; color: var(--muted); }
+.sim .key span::before { content: ""; display: inline-block; width: 1.1rem; height: 0.5rem; margin-right: 0.35rem; background: var(--c); }
+.sim .why { min-height: 2.9rem; margin: 0.5rem 0 0; font-size: 0.9rem; line-height: 1.45rem; color: var(--muted); }
+@media (max-width: 40rem) {
+  .sim { font-size: 0.75rem; line-height: 1.7rem; }
+  .sim .set { grid-template-columns: 2.9rem 1fr; }
+  .sim svg { font-size: 22px; }
+  .sim .run div { gap: 0; }
+  .sim .why { min-height: 5.8rem; }
+}
+</style>
+<div class="sim">
+<div class="set"><span>loops</span><div><button name="loops" value="three loops">three loops</button><button name="loops" value="swapped">swapped</button><button name="loops" value="tiles of 4">tiles of 4</button><button name="loops" value="tiles of 8">tiles of 8</button></div>
+<span>cache</span><div><button name="cache" value="8">8 lines</button><button name="cache" value="16">16 lines</button><button name="cache" value="32">32 lines</button><button name="cache" value="64">64 lines</button></div>
+<span>drops</span><div><button name="drops" value="oldest">longest unused</button><button name="drops" value="first">first in</button><button name="drops" value="best">best possible</button></div></div>
+<div class="totals"><span><b class="rate"></b>of loads miss</span><span><b class="moved"></b>lines loaded</span><span><b class="math"></b>flop for every byte</span></div>
+<svg viewBox="0 0 600 200" role="img" aria-label="Three 16 by 16 matrices, with the lines that are in the cache in blue"></svg>
+<div class="run"><div></div><input type="range" min="1" max="4096" value="1420" aria-label="step"></div>
+<div class="go"><button class="play">play</button><button class="step">one step</button><span></span></div>
+<div class="key"><span style="--c: #2f45d8">in use</span><span style="--c: #b4bff2">in the cache</span><span style="--c: #e2a093">just had to be loaded</span><span style="--c: #e6e8eb">not in the cache</span></div>
+<p class="why"></p>
+</div>
+<script>
+// Cache simulator. Every number on it comes from running the loops, nothing is stored.
+(() => {
+// A cache that holds `size` lines of memory. Each access is the number of a line; returns, for each access, 1 if it missed,
+// and which line was dropped to make room (or -1).
+function simulate(trace, size, rule) {
+  const n = trace.length, missed = new Uint8Array(n), dropped = new Int32Array(n).fill(-1), next = new Int32Array(n);
+  if (rule === 'best') {                       // when each line is wanted again, for the rule that knows the future
+    const seen = new Map();
+    for (let t = n - 1; t >= 0; t--) { next[t] = seen.has(trace[t]) ? seen.get(trace[t]) : n + 1; seen.set(trace[t], t); }
+  }
+  const held = new Map();                      // line -> its rank; the lowest goes first
+  for (let t = 0; t < n; t++) {
+    const line = trace[t];
+    if (!held.has(line)) {
+      missed[t] = 1;
+      if (held.size === size) {
+        let out = -1, low = Infinity;
+        for (const [l, rank] of held) if (rank < low) { low = rank; out = l; }
+        held.delete(out); dropped[t] = out;
+      }
+      held.set(line, t);
+    }
+    if (rule === 'oldest') held.set(line, t);
+    if (rule === 'best') held.set(line, -next[t]);
+  }
+  return { missed, dropped };
+}
+  const N = 16, LINE = 4, STEPS = N ** 3, BARS = 128, F = Math.floor;
+  const names = ['C', 'A', 'B'];
+  // the order each version of the loops visits (row, column, k) in: sorted by these keys, first to last
+  const loops = {
+    'three loops': [(i, j, k) => [i, j, k], 'Goes along a row of A and down a column of B. Every number down a column is in a different line, so the cache has to hold 16 lines of B to use any of them twice.'],
+    'swapped': [(i, j, k) => [i, k, j], 'The same three loops in another order. It goes along the rows of all three, so a line gets used four times in a row.'],
+    'tiles of 4': [(i, j, k) => [F(i / 4), F(k / 4), F(j / 4), i, k, j], 'Multiplies 4 by 4 blocks. A block of each matrix is 12 lines in all, so they fit in a cache of 16.'],
+    'tiles of 8': [(i, j, k) => [F(i / 8), F(k / 8), F(j / 8), i, k, j], 'Multiplies 8 by 8 blocks. A block of each matrix is 48 lines in all, so they only fit in a cache of 64.'],
+  };
+  const orders = {}, order = name => orders[name] ||= (() => {
+    const all = [];
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) for (let k = 0; k < N; k++)
+      all.push([loops[name][0](i, j, k).reduce((sum, x) => sum * N + x, 0), i, j, k]);
+    return all.sort((a, b) => a[0] - b[0]);
+  })();
+
+  function start(root) {
+    root.dataset.on = 1;
+    const $ = s => root.querySelector(s), now = { loops: 'three loops', cache: '16', drops: 'oldest' };
+    const wide = 176, gap = 36, cell = wide / N, spot = (m, r, c) => [m * (wide + gap) + c * cell, 24 + r * cell];
+    let art = '';
+    for (let m = 0; m < 3; m++) {
+      art += `<text x="${m * (wide + gap) + wide / 2}" y="14" text-anchor="middle">${names[m]}</text>`;
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c += LINE) {
+        const [x, y] = spot(m, r, c);
+        art += `<rect class="line" x="${x}" y="${y}" width="${cell * LINE - 2}" height="${cell - 2}"/>`;
+      }
+      art += `<rect class="use" width="${cell - 2}" height="${cell - 2}"/>`;
+    }
+    art += `<text x="${wide + gap / 2 - 1}" y="117" text-anchor="middle">=</text><text x="${2 * wide + gap * 1.5 - 1}" y="117" text-anchor="middle">·</text>`;
+    $('svg').innerHTML = art;
+    $('.run div').innerHTML = '<i></i>'.repeat(BARS);
+    const lines = [...root.querySelectorAll('.line')], uses = [...root.querySelectorAll('.use')], bars = [...root.querySelectorAll('.run i')], slider = $('input');
+    let steps, trace, run, at = +slider.value, playing = 0, last = 0;
+
+    function rerun() {                                       // after a setting changes
+      steps = order(now.loops);
+      trace = steps.flatMap(([, i, j, k]) => [[1, i, k], [2, k, j], [0, i, j]].map(([m, r, c]) => (m * N * N + r * N + c) / LINE | 0));
+      run = simulate(trace, +now.cache, now.drops);
+      const misses = run.missed.reduce((a, b) => a + b, 0);
+      $('.rate').textContent = (100 * misses / trace.length).toFixed(1) + '%';
+      $('.moved').textContent = misses.toLocaleString('en-US');
+      $('.math').textContent = (2 * STEPS / (misses * LINE * 8)).toFixed(2);   // 2 flop a step, 8 bytes a number
+      $('.why').textContent = loops[now.loops][1];
+      const each = trace.length / BARS;
+      bars.forEach((bar, b) => bar.style.setProperty('--h', Math.min(100, 200 * run.missed.subarray(b * each, (b + 1) * each).reduce((a, c) => a + c, 0) / each)));
+      for (const b of root.querySelectorAll('.set button')) b.setAttribute('aria-pressed', now[b.name] === b.value);
+      draw();
+    }
+    function draw() {                                        // the cache as it is after `at` steps
+      const step = Math.max(1, Math.min(STEPS, F(at))), end = step * 3, held = new Int32Array(lines.length).fill(-1);
+      for (let t = 0; t < end; t++) if (run.missed[t]) { if (run.dropped[t] >= 0) held[run.dropped[t]] = -1; held[trace[t]] = t; }
+      lines.forEach((line, l) => {
+        line.classList.toggle('in', held[l] >= 0);
+        line.classList.toggle('new', held[l] >= 0 && held[l] >= end - 3 * N);
+      });
+      const [, i, j, k] = steps[step - 1];
+      [[0, i, j], [1, i, k], [2, k, j]].forEach(([m, r, c]) => { const [x, y] = spot(m, r, c); uses[m].setAttribute('x', x); uses[m].setAttribute('y', y); });
+      bars.forEach((bar, b) => bar.classList.toggle('done', (b + 0.5) / BARS * STEPS < step));
+      slider.value = step;
+      $('.go span').textContent = `step ${step.toLocaleString('en-US')} of ${STEPS.toLocaleString('en-US')}`;
+    }
+    const play = on => { playing = on; last = 0; $('.play').textContent = on ? 'pause' : 'play'; if (on) requestAnimationFrame(tick); };
+    function tick(time) {
+      if (!playing || !root.isConnected) return;
+      if (last) at += Math.min(100, time - last) * 0.1;      // 100 steps a second
+      last = time;
+      draw();
+      at >= STEPS ? play(false) : requestAnimationFrame(tick);
+    }
+    root.addEventListener('click', event => {
+      const b = event.target.closest('button');
+      if (!b) return;
+      if (b.className === 'play') { if (!playing && at >= STEPS) at = 0; play(!playing); }
+      else if (b.className === 'step') { play(false); at = F(at) >= STEPS ? 1 : F(at) + 1; draw(); }
+      else { now[b.name] = b.value; rerun(); }
+    });
+    slider.addEventListener('input', () => { play(false); at = +slider.value; draw(); });
+    rerun();
+  }
+  document.querySelectorAll('.sim').forEach(start);
+})();
+</script>

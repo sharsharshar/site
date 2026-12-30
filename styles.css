@@ -173,6 +173,32 @@ code.step.on { background: #dfe4fb; }
 }
 @media (prefers-reduced-motion: reduce) { .roof .now, .dot path { transition: none; } }
 
+/* results: a table with a drawn column, of dots for before and after or of bars */
+.results table { max-width: 42rem; margin: 0 auto 0.5rem; font-size: 0.9rem; font-variant-numeric: lining-nums tabular-nums; }
+.results :is(th, td) { padding: 0.12rem 0; white-space: nowrap; }
+.results :is(th, td):first-child { width: 1%; padding-right: 1.25rem; }
+.results th { font-weight: normal; border-color: #1a1a1a; }
+.results th, .results .group td { color: var(--muted); }
+.results .group td { padding-top: 0.6rem; }
+.results .n { width: 3.6rem; text-align: right; }
+.results .plot { position: relative; background: repeating-linear-gradient(to right, #e6e6e6 0 1px, transparent 1px var(--tick)); }
+.results th.plot { background: none; }
+.results .plot > * { position: absolute; top: 50%; }
+.results .plot span { transform: translate(-50%, -50%); }
+.results .gain { height: 1.5px; margin-top: -0.75px; background: #8f9cec; }
+.results .was, .results .now { box-sizing: border-box; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #777; background: #fff; }
+.results .now { border-color: #2f45d8; background: #2f45d8; }
+.results th .was, .results th .now { display: inline-block; margin-right: 0.3rem; }
+.results .hot { color: #2f45d8; }
+.results .bar { left: 0; height: 0.6rem; margin-top: -0.3rem; background: #c4c8ce; }
+.results .bar.hot { background: #2f45d8; }
+.results .value { margin-left: 0.45rem; font-weight: normal; transform: translateY(-50%); }
+@media (max-width: 40rem) {
+  .results table { font-size: 0.8rem; }
+  .results :is(th, td):first-child { padding-right: 0.7rem; }
+  .results .n { width: 2.9rem; }
+}
+
 code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; }
 pre { overflow-x: auto; padding: 0.8rem 1rem; background: #f6f6f6; line-height: 1.45; }
 blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--soft); }
