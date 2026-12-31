@@ -1,0 +1,77 @@
+<style>
+.flows { max-width: 42rem; margin: 0 auto; text-align: left; font-variant-numeric: lining-nums tabular-nums; }
+.flows .tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: var(--muted); }
+.flows .tabs button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0.15rem 0; margin-bottom: -1px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.flows .tabs button[aria-pressed=true] { color: #2f45d8; border-color: #2f45d8; }
+.flows svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
+.flows svg text { fill: #666; }
+.flows p { min-height: 2.9rem; margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.45rem; color: var(--muted); }
+.flows p b { font-weight: normal; color: #2f45d8; }
+.flows svg { margin-top: 0.8rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.flows .band { transition: opacity 0.2s; opacity: 0.55; }
+.flows .lit .band { opacity: 0.18; }
+.flows .lit .band.on { opacity: 0.9; }
+.flows .end { fill: #3d4654; }
+.flows svg .big { fill: #1a1a1a; }
+@media (max-width: 40rem) { .flows .tabs { gap: 0 1rem; font-size: 0.8rem; } .flows svg { font-size: 18px; } .flows p { min-height: 4.4rem; } }
+</style>
+<div class="flows"><div class="tabs"></div><svg viewBox="0 0 600 270" role="img" aria-label="Where the loads from each matrix find their numbers"></svg><p></p></div>
+<script>
+// Loads from three matrices on the left, and where they found their numbers on the right. A band is as thick as its count.
+(() => {
+  const data = {"as written":{"A memory":64,"B memory":1024,"C memory":64,"A L1":3072,"C L1":4032,"A L2":960,"B L2":3072},"loops swapped":{"A memory":64,"B memory":1024,"C memory":64,"A L1":4032,"B L1":3072,"C L1":3072,"C L2":960},"tiles of 4":{"A memory":64,"B memory":256,"C memory":64,"A L1":3840,"B L1":3840,"C L1":3840,"C L2":192,"A L2":192}};
+  const from = ['A', 'B', 'C'], to = ['L1', 'L2', 'memory'], color = { L1: '#a9b4f0', L2: '#c9ccd3', memory: '#df917e' };
+  const names = Object.keys(data), all = 12288, left = 90, right = 468, room = 230, gap = 18;
+  const said = n => n.toLocaleString('en-US'), share = n => (100 * n / all).toFixed(1).replace('.0', '') + '%';
+  for (const root of document.querySelectorAll('.flows')) {
+    const $ = s => root.querySelector(s), svg = $('svg'), pairs = from.flatMap(a => to.map(b => a + ' ' + b));
+    let shown = pairs.map(() => 0), now, frame;
+    svg.innerHTML = pairs.map(p => `<path class="band" data-pair="${p}" fill="${color[p.slice(2)]}"/>`).join('')
+      + from.map(a => `<rect class="end" data-a="${a}" x="${left - 5}" width="5"/><text class="big" data-a="${a}" x="${left - 14}" text-anchor="end">${a}</text>`).join('')
+      + to.map(b => `<rect class="end" data-b="${b}" x="${right}" width="5"/><text data-b="${b}" x="${right + 14}"></text>`).join('');
+    const scale = (room - 2 * gap) / all;
+    const draw = v => {
+      const at = {}, end = {}; let y = 20;
+      from.forEach((a, i) => { const h = scale * (v[3 * i] + v[3 * i + 1] + v[3 * i + 2]); at[a] = y; place('a', a, y, h); y += h + gap; });
+      y = 20;
+      to.forEach((b, j) => { const n = v[j] + v[3 + j] + v[6 + j], h = scale * n; end[b] = y; place('b', b, y, h); svg.querySelector(`text[data-b="${b}"]`).textContent = b + '  ' + share(n); y += h + gap; });
+      pairs.forEach((p, k) => {
+        const [a, b] = p.split(' '), h = v[k] * scale, y0 = at[a], y1 = end[b], m = (left + right) / 2;
+        at[a] += h; end[b] += h;
+        svg.querySelector(`[data-pair="${p}"]`).setAttribute('d', h < 0.01 ? '' : `M${left} ${y0}C${m} ${y0} ${m} ${y1} ${right} ${y1}V${y1 + h}C${m} ${y1 + h} ${m} ${y0 + h} ${left} ${y0 + h}Z`);
+      });
+    };
+    const place = (side, name, y, h) => {
+      const bar = svg.querySelector(`rect[data-${side}="${name}"]`), text = svg.querySelector(`text[data-${side}="${name}"]`);
+      bar.setAttribute('y', y); bar.setAttribute('height', Math.max(h, 1)); text.setAttribute('y', y + h / 2 + 4.5);
+    };
+    const say = pair => {
+      svg.classList.toggle('lit', !!pair);
+      for (const el of svg.querySelectorAll('.band')) el.classList.toggle('on', el.dataset.pair === pair);
+      const get = p => data[now][p] || 0, sum = b => from.reduce((t, a) => t + get(a + ' ' + b), 0);
+      if (!pair) { $('p').innerHTML = `Of ${said(all)} loads, <b>${said(sum('L1'))}</b> stop at the first cache and ${said(sum('memory'))} go all the way to memory. Point at a band, or tap it.`; return; }
+      const [a, b] = pair.split(' ');
+      $('p').innerHTML = `<b>${said(get(pair))}</b> of the 4,096 loads from ${a} find their number in ${b}, which is ${(get(pair) / 40.96).toFixed(1).replace('.0', '')}%.`;
+    };
+    const choose = name => {
+      now = name; say(null);
+      for (const b of root.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', b.value === name);
+      const old = shown, next = pairs.map(p => data[name][p] || 0), quick = matchMedia('(prefers-reduced-motion: reduce)').matches || !old.some(Boolean);
+      cancelAnimationFrame(frame); let start;
+      const step = t => {
+        start ??= t; const u = quick ? 1 : Math.min(1, (t - start) / 600), e = u < 0.5 ? 4 * u ** 3 : 1 - (2 - 2 * u) ** 3 / 2;
+        shown = next.map((n, i) => old[i] + (n - old[i]) * e); draw(shown);
+        if (u < 1) frame = requestAnimationFrame(step);
+      };
+      quick ? step(0) : frame = requestAnimationFrame(step);
+    };
+    $('.tabs').innerHTML = names.map(n => `<button value="${n}">${n}</button>`).join('');
+    $('.tabs').addEventListener('click', event => { if (event.target.value) choose(event.target.value); });
+    const band = event => event.target.closest('.band')?.dataset.pair;
+    svg.addEventListener('pointerover', event => { if (event.pointerType === 'mouse') say(band(event)); });
+    svg.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') say(null); });
+    svg.addEventListener('click', event => say(band(event)));
+    choose(names[0]);
+  }
+})();
+</script>

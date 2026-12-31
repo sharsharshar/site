@@ -1,0 +1,91 @@
+<style>
+.routes { max-width: 42rem; margin: 0 auto; text-align: left; font-variant-numeric: lining-nums tabular-nums; }
+.routes .tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: var(--muted); }
+.routes .tabs button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0.15rem 0; margin-bottom: -1px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.routes .tabs button[aria-pressed=true] { color: #2f45d8; border-color: #2f45d8; }
+.routes svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
+.routes svg text { fill: #666; }
+.routes p { min-height: 2.9rem; margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.45rem; color: var(--muted); }
+.routes p b { font-weight: normal; color: #2f45d8; }
+.routes svg { margin-top: 0.4rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.routes .row { stroke: #e8e8e8; }
+.routes .edge { fill: none; stroke: #7f90ea; stroke-width: 1; opacity: 0; transition: opacity 0.4s; }
+.routes .edge.need { opacity: 0.5; }
+.routes .lit .edge.need { opacity: 0.1; }
+.routes .lit .edge.need.on { opacity: 1; stroke: #2f45d8; stroke-width: 1.4; }
+.routes .dot { fill: #fff; stroke: #1a1a1a; stroke-width: 1.2; transition: fill 0.4s, stroke 0.4s, opacity 0.2s; }
+.routes .dot.need { fill: #5b6ee3; stroke: #5b6ee3; }
+.routes .dot.known { fill: #1a1a1a; stroke: #1a1a1a; }
+.routes .lit .dot:not(.on) { opacity: 0.25; }
+.routes svg .name { fill: #1a1a1a; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.routes .key { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin-top: 0.3rem; font-size: 0.8rem; color: var(--muted); }
+.routes .key span::before { content: ""; display: inline-block; box-sizing: border-box; width: 0.6rem; height: 0.6rem; margin-right: 0.35rem; border: 1.2px solid var(--b); border-radius: 50%; background: var(--c); }
+.routes .key em { margin-left: auto; font-style: normal; }
+@media (max-width: 40rem) { .routes .tabs { gap: 0 1rem; font-size: 0.8rem; } .routes svg { font-size: 18px; } .routes .dot { stroke-width: 1.6; } .routes .key { font-size: 0.72rem; gap: 0 0.7rem; } .routes .key em { margin-left: 0; } .routes p { min-height: 5.8rem; } }
+</style>
+<div class="routes"><div class="tabs"></div><svg role="img" aria-label="Two ways to learn how a computer runs a program"></svg><div class="key"></div><p></p></div>
+<script>
+// Two routes to one goal. A line is "idea: what it needs, hardware first | what it needs, code first". A star is known at the start.
+(() => {
+  const topics = {
+    Math: ['*counting', '*yes or no', '*lists', '*adding: counting', '*tables: lists', '*order: counting', '*place value: adding', '*powers of two: adding', '*steps to follow: order, lists'],
+    Numbers: ['binary: place value, powers of two', 'letters as numbers: binary, tables', 'hex: binary', 'negative numbers: binary, adding', 'fractions: negative numbers', 'overflow: negative numbers, adders'],
+    Logic: ['and, or, not: yes or no', 'truth tables: and, or, not, tables', 'gates: truth tables, transistors | truth tables, yes or no', 'choosing: gates', 'decoding: gates, binary', 'simplifying: truth tables'],
+    Circuits: ['*switches', 'transistors: switches', 'a clock: switches, counting', 'latches: gates', 'flip-flops: latches, a clock', 'registers: flip-flops, binary | binary', 'adders: gates, binary', 'counters: registers, adders', 'an ALU: adders, choosing, negative numbers', 'state machines: flip-flops, truth tables', 'multipliers: adders'],
+    Memory: ['addresses: binary, lists', 'memory cells: latches', 'a memory: memory cells, decoding, addresses | addresses', 'DRAM: transistors, addresses', 'the stack: addresses, order', 'a cache: a memory, addresses, choosing', 'virtual memory: a memory, tables, a cache | addresses, tables, a memory'],
+    Processor: ['instructions: binary, steps to follow, registers | steps to follow, addresses, binary', 'the program counter: counters, addresses | addresses, order', 'fetching: the program counter, a memory', 'decoding instructions: instructions, decoding | instructions, hex', 'executing: an ALU, registers, decoding instructions | registers, decoding instructions, adders, negative numbers', 'jumps: the program counter, instructions, yes or no', 'control: state machines, decoding instructions', 'a processor: fetching, executing, control, jumps, a clock | fetching, executing, jumps, registers', 'pipelines: a processor'],
+    Code: ['variables: addresses, letters as numbers | lists, yes or no, letters as numbers', 'if and loops: variables, jumps | variables, steps to follow, yes or no', 'functions: if and loops, the stack, jumps | if and loops, variables, the stack', 'an assembler: instructions, letters as numbers, hex, tables', 'a compiler: functions, an assembler, registers | functions, an assembler, variables', 'libraries: functions, files', 'linking: a compiler, libraries, addresses', 'an interpreter: functions, letters as numbers, the stack'],
+    System: ['files: letters as numbers, addresses, lists', 'a program file: files, instructions, a compiler | files, linking', 'interrupts: a processor, the stack', 'system calls: interrupts, functions, registers | functions, a processor, an interpreter', 'processes: virtual memory, system calls, the stack', 'loading: a program file, a memory, the program counter | a program file, processes, virtual memory', 'running a program: loading, a processor, system calls, overflow | loading, a processor, system calls'],
+  };
+  const all = {}, names = Object.keys(topics), goal = 'running a program', titles = ['Hardware first', 'Code first'];
+  // "and, or, not" has commas of its own
+  const split = s => s.replace('and, or, not', 'and; or; not').split(', ').map(n => n.replace(/;/g, ','));
+  names.forEach((topic, row) => topics[topic].forEach(line => {
+    const at = line.indexOf(': '), name = (at < 0 ? line : line.slice(0, at)).replace('*', ''), ways = at < 0 ? [[]] : line.slice(at + 2).split(' | ').map(split);
+    all[name] = { name, row, known: line[0] === '*', ways: [ways[0], ways[1] ?? ways[0]] };
+  }));
+  const nodes = Object.values(all), either = n => [...new Set(n.ways.flat())], deep = n => n.deep ??= either(n).length ? 1 + Math.max(...either(n).map(m => deep(all[m]))) : 0, most = Math.max(...nodes.map(deep));
+  let y = 0; const tops = [];
+  names.forEach((_, row) => {
+    const mine = nodes.filter(n => n.row === row), tall = Math.max(...mine.map(n => mine.filter(m => m.deep === n.deep).length)), h = 16 + 15 * tall + (tall === 1 ? 6 : 0);
+    tops.push(y);
+    mine.forEach(n => { const stack = mine.filter(m => m.deep === n.deep), k = stack.indexOf(n); n.x = 112 + n.deep * (480 / most); n.y = y + h / 2 + (k - (stack.length - 1) / 2) * 15; });
+    y += h; mine.forEach(n => n.mid = y - h / 2);
+  });
+  const list = v => v.length > 1 ? v.slice(0, -1).join(', ') + ' and ' + v.at(-1) : v[0];
+  for (const root of document.querySelectorAll('.routes')) {
+    const $ = s => root.querySelector(s), svg = $('svg'); let way = 0;
+    const under = (name, set = new Set()) => { if (!set.has(name)) { set.add(name); all[name].ways[way].forEach(m => under(m, set)); } return set; };
+    svg.setAttribute('viewBox', `0 0 600 ${y}`);
+    svg.innerHTML = names.map((t, i) => (i ? `<path class="row" d="M0 ${tops[i]}H600"/>` : '') + `<text x="0" y="${nodes.find(n => n.row === i).mid + 4}">${t}</text>`).join('')
+      + '<g>' + nodes.flatMap(n => either(n).map(m => { const a = all[m], b = (n.x - a.x) * 0.55; return `<path class="edge" data-from="${m}" data-to="${n.name}" d="M${a.x} ${a.y}C${a.x + b} ${a.y} ${n.x - b} ${n.y} ${n.x} ${n.y}"/>`; })).join('') + '</g>'
+      + nodes.map(n => n.name === goal ? `<rect class="dot" data-name="${goal}" x="${n.x - 5.5}" y="${n.y - 5.5}" width="11" height="11"/>` : `<circle class="dot${n.known ? ' known' : ''}" data-name="${n.name}" cx="${n.x.toFixed(1)}" cy="${n.y}" r="4.6"/>`).join('') + '<text class="name"></text>';
+    const light = n => {
+      const set = n ? under(n.name) : new Set(), g = n ?? all[goal], tag = $('.name'), left = g.x > 380;
+      svg.classList.toggle('lit', !!n);
+      for (const el of svg.querySelectorAll('.dot')) el.classList.toggle('on', set.has(el.dataset.name));
+      for (const el of svg.querySelectorAll('.edge')) el.classList.toggle('on', set.has(el.dataset.to));
+      tag.textContent = n && n.name !== goal ? n.name : 'goal: ' + goal; tag.setAttribute('x', g.x + (left ? 6 : -4)); tag.setAttribute('y', g.y - (n ? 10 : 19)); tag.setAttribute('text-anchor', left ? 'end' : 'start');
+      const first = n?.ways[way] ?? [], used = n && under(goal).has(n.name);
+      $('p').innerHTML = !n ? 'Each step to the right needs something before it. Switch at the top to see the other route, and point or tap to follow one idea back.'
+        : `<b>${n.name}</b> ${n.known ? 'is known at the start' : first.length ? 'needs ' + list(first) : ''}${n.known || used ? '' : ', but this route never uses it'}.`;
+    };
+    const count = w => { way = w; const s = under(goal); nodes.forEach(n => n.known && s.add(n.name)); return s.size; }, sizes = [count(0), count(1)];
+    const choose = w => {
+      way = w; const need = under(goal), known = nodes.filter(n => n.known).length;
+      for (const b of root.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', +b.value === w);
+      for (const el of svg.querySelectorAll('.dot')) el.classList.toggle('need', need.has(el.dataset.name));
+      for (const el of svg.querySelectorAll('.edge')) el.classList.toggle('need', need.has(el.dataset.to) && all[el.dataset.to].ways[w].includes(el.dataset.from));
+      $('.key').innerHTML = `<span style="--b: #1a1a1a; --c: #1a1a1a">${known} known at the start</span><span style="--b: #5b6ee3; --c: #5b6ee3">${sizes[w] - known} learned</span><span style="--b: #1a1a1a; --c: #fff">${nodes.length - sizes[w]} never needed</span><em>Lines are what this route relies on.</em>`;
+      light(null);
+    };
+    const at = event => { const box = svg.getBoundingClientRect(), px = (event.clientX - box.left) / box.width * 600, py = (event.clientY - box.top) / box.height * y; light(nodes.reduce((a, b) => Math.hypot(b.x - px, b.y - py) < Math.hypot(a.x - px, a.y - py) ? b : a)); };
+    svg.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') at(event); });
+    svg.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') light(null); });
+    svg.addEventListener('click', at);
+    $('.tabs').innerHTML = titles.map((t, w) => `<button value="${w}">${t} (${sizes[w]}/${nodes.length})</button>`).join('');
+    $('.tabs').addEventListener('click', event => { if (event.target.value) choose(+event.target.value); });
+    choose(0);
+  }
+})();
+</script>

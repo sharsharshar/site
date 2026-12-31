@@ -1,0 +1,65 @@
+<style>
+.wave { max-width: 42rem; margin: 0 auto; text-align: left; font-variant-numeric: lining-nums tabular-nums; }
+.wave .tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: var(--muted); }
+.wave .tabs button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0.15rem 0; margin-bottom: -1px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.wave .tabs button[aria-pressed=true] { color: #2f45d8; border-color: #2f45d8; }
+.wave svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
+.wave svg text { fill: #666; }
+.wave p { min-height: 2.9rem; margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.45rem; color: var(--muted); }
+.wave p b { font-weight: normal; color: #2f45d8; }
+.wave .plot { position: relative; margin-top: 0.7rem; }
+.wave .sent { fill: #e9ecfc; }
+.wave .trace { fill: none; stroke: #3d4654; stroke-width: 1.4; }
+.wave .word { fill: #fff; stroke: #3d4654; stroke-width: 1.4; }
+.wave .word.wait { fill: #f7ddd6; }
+.wave svg .in { fill: #1a1a1a; text-anchor: middle; }
+.wave .head { stroke: #2f45d8; stroke-width: 1.5; }
+.wave input { position: absolute; left: 12.5%; width: 86%; top: 0; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.wave .plot:focus-within { outline: 1px dotted #aaa; outline-offset: 4px; }
+.wave .go { margin-top: 0.4rem; font: inherit; font-size: 0.9rem; border: 0; padding: 0; background: none; color: #2f45d8; cursor: pointer; }
+@media (max-width: 40rem) { .wave .tabs { gap: 0 0.9rem; font-size: 0.8rem; } .wave svg { font-size: 18px; } .wave svg .in { font-size: 13px; } .wave p { min-height: 4.4rem; } }
+</style>
+<div class="wave"><div class="tabs"></div><div class="plot"><svg viewBox="0 0 600 196" role="img" aria-label="Five signals over 24 clock cycles"></svg><input type="range" min="0" max="23" step="1" aria-label="cycle"></div><button class="go"></button><p></p></div>
+<script>
+// A sender and a receiver. A word is handed over in any cycle where valid and ready are both high, and until then the sender holds it.
+(() => {
+  const kinds = { 'always ready': 1, 'ready half the time': 0.5, 'seldom ready': 0.25 }, cycles = 24, left = 78, wide = 21.4;
+  const make = chance => {
+    let seed = 11, word = 0, holding = false; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647, out = [];
+    for (let t = 0; t < cycles; t++) {
+      const offer = rand() < 0.65, ready = rand() < chance;
+      if (!holding && offer) { holding = true; word++; }
+      out.push({ valid: holding, ready, word: holding ? word : 0, sent: holding && ready });
+      if (holding && ready) holding = false;
+    }
+    return out;
+  };
+  for (const root of document.querySelectorAll('.wave')) {
+    const $ = s => root.querySelector(s), svg = $('svg'), range = $('input'), x = t => left + t * wide; let run, timer;
+    const level = (row, high) => { const y = v => row + (v ? 0 : 20); let d = `M${x(0)} ${y(high(0))}`; for (let t = 0; t < cycles; t++) d += `V${y(high(t))}H${x(t + 1)}`; return `<path class="trace" d="${d}"/>`; };
+    const words = (row, list) => { let s = '', t = 0; while (t < cycles) { const w = list[t]; if (!w) { let e = t; while (e < cycles && !list[e]) e++; s += `<path class="trace" d="M${x(t)} ${row + 10}H${x(e)}" opacity=".35"/>`; t = e; continue; } let e = t; while (e < cycles && list[e]?.word === w.word) e++; const a = x(t), b = x(e); s += `<path class="word${e - t > 1 ? ' wait' : ''}" d="M${a} ${row + 10}l4 -10H${b - 4}l4 10l-4 10H${a + 4}Z"/><text class="in" x="${(a + b) / 2}" y="${row + 14.5}">${w.word}</text>`; t = e; } return s; };
+    const show = () => {
+      const t = +range.value, c = run[t], got = run.slice(0, t + 1).filter(c => c.sent).length, since = run.findIndex(d => d.word === c.word), n = t - since + 1;
+      $('.head').setAttribute('transform', `translate(${x(t + 0.5)} 0)`);
+      $('p').innerHTML = `<b>Cycle ${t + 1}:</b> ` + (c.sent ? `valid and ready are both high, so word ${c.word} goes over${n > 1 ? ` after ${n - 1} cycle${n > 2 ? 's' : ''} of waiting` : ''}.` : c.valid ? `the sender holds word ${c.word}, because the receiver is busy.` : c.ready ? 'the receiver is ready, but there is nothing to send.' : 'nothing to send, and the receiver is busy.') + ` ${got} word${got === 1 ? '' : 's'} so far.`;
+      range.setAttribute('aria-valuetext', $('p').textContent);
+    };
+    const stop = () => { clearInterval(timer); timer = 0; $('.go').textContent = 'play'; };
+    const play = () => { if (+range.value === cycles - 1) range.value = 0; show(); $('.go').textContent = 'stop'; timer = setInterval(() => { range.value = +range.value + 1; show(); if (+range.value === cycles - 1) stop(); }, 380); };
+    const choose = kind => {
+      stop(); run = make(kinds[kind]);
+      for (const b of root.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', b.value === kind);
+      let clock = `M${x(0)} 26`; for (let t = 0; t < cycles; t++) clock += `V6H${x(t + 0.5)}V26H${x(t + 1)}`;
+      svg.innerHTML = run.map((c, t) => c.sent ? `<rect class="sent" x="${x(t)}" y="0" width="${wide}" height="196"/>` : '').join('')
+        + ['clock', 'valid', 'word', 'ready', 'received'].map((n, i) => `<text x="0" y="${20.5 + i * 41}">${n}</text>`).join('') + `<path class="trace" d="${clock}"/>`
+        + level(47, t => run[t].valid) + words(88, run.map(c => c.word ? c : null)) + level(129, t => run[t].ready) + words(170, run.map(c => c.sent ? c : null)) + '<path class="head" d="M0 -4V200"/>';
+      range.value = Math.max(0, run.findIndex(c => c.valid && !c.ready)); show();
+    };
+    $('.tabs').innerHTML = Object.keys(kinds).map(k => `<button value="${k}">${k}</button>`).join('');
+    $('.tabs').addEventListener('click', event => { if (event.target.value) choose(event.target.value); });
+    range.addEventListener('input', () => { stop(); show(); });
+    $('.go').addEventListener('click', () => timer ? stop() : play());
+    choose('ready half the time');
+  }
+})();
+</script>

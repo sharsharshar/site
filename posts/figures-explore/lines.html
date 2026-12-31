@@ -1,0 +1,58 @@
+<style>
+.lines { max-width: 42rem; margin: 0 auto; text-align: left; font-variant-numeric: lining-nums tabular-nums; }
+.lines .tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: var(--muted); }
+.lines .tabs button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0.15rem 0; margin-bottom: -1px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.lines .tabs button[aria-pressed=true] { color: #2f45d8; border-color: #2f45d8; }
+.lines svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
+.lines svg text { fill: #666; }
+.lines p { min-height: 2.9rem; margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.45rem; color: var(--muted); }
+.lines p b { font-weight: normal; color: #2f45d8; }
+.lines .code { display: grid; grid-template-columns: auto 1fr auto; margin-top: 0.5rem; font-size: 0.85rem; line-height: 1.75rem; }
+.lines .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; cursor: pointer; transition: background 0.15s; }
+.lines .row.on { background: #eef0fc; }
+.lines .row code { white-space: pre; padding: 0 1.2rem 0 0.4rem; background: none; }
+.lines .row i { align-self: center; justify-self: end; height: 0.7rem; width: calc(var(--w) * 1%); min-width: 1px; background: #c9cdf0; background: #c3ccf8; transition: width 0.3s; }
+.lines .row span { padding: 0 0.4rem 0 0.7rem; text-align: right; min-width: 6.2em; color: var(--muted); }
+.lines .size { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: center; font-size: 0.9rem; color: var(--muted); }
+.lines .size b { display: inline-block; width: 5.2em; font-weight: normal; color: #2f45d8; }
+.lines input { width: 100%; margin: 0; height: 1.2rem; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.lines input::-webkit-slider-runnable-track { height: 2px; background: #ccc; }
+.lines input::-moz-range-track { height: 2px; background: #ccc; }
+.lines input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: #2f45d8; }
+.lines input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #2f45d8; }
+@media (max-width: 40rem) { .lines .code { font-size: 0.68rem; } .lines .row code { padding: 0 0.5rem 0 0.2rem; } .lines .row span { padding: 0 0.2rem 0 0.4rem; min-width: 5.4em; } .lines p { min-height: 4.4rem; } }
+</style>
+<div class="lines"><label class="size"><span>primes up to <b></b></span><input type="range" min="0" max="10" value="5"></label><div class="code"></div><p></p></div>
+<script>
+// How many times each line of a sieve runs, counted by running it.
+(() => {
+  const sizes = [10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000], known = {};
+  const count = n => {
+    if (known[n]) return known[n];
+    const prime = new Uint8Array(n + 1).fill(1); let found = 0, crossed = 0;
+    for (let i = 2; i <= n; i++) if (prime[i]) { found++; for (let j = i * i; j <= n; j += i) { prime[j] = 0; crossed++; } }
+    return known[n] = { runs: [1, n, n - 1, crossed + found, crossed, 1], found, crossed };
+  };
+  const code = ['prime = [True] * (n + 1)', 'for i in range(2, n + 1):', '    if prime[i]:', '        for j in range(i*i, n + 1, i):', '            prime[j] = False', 'return prime'];
+  const said = n => n.toLocaleString('en-US');
+  const notes = [() => 'Runs once, but it writes every one of the numbers.', (n) => 'Once for each number, and once more to find that there are none left.',
+    (n, c) => `True ${said(c.found)} times out of ${said(n - 1)}, once for each prime.`, (n, c) => `Starts ${said(c.found)} times and goes round ${said(c.crossed)}.`,
+    (n, c) => `Crosses out ${(c.crossed / n).toFixed(1)} times for each number. From 10 to a million that only grows from ${(count(10).crossed / 10).toFixed(1)} to ${(count(1000000).crossed / 1000000).toFixed(1)}.`, () => 'Hands back the list.'];
+  for (const root of document.querySelectorAll('.lines')) {
+    const $ = s => root.querySelector(s), slider = $('input'); let at = 4;
+    $('.code').innerHTML = code.map((c, i) => `<div class="row" data-i="${i}"><code>${c}</code><i></i><span></span></div>`).join('');
+    const rows = [...root.querySelectorAll('.row')];
+    const draw = () => {
+      const n = sizes[slider.value], c = count(n), most = Math.max(...c.runs);
+      $('.size b').textContent = said(n); slider.setAttribute('aria-valuetext', said(n));
+      rows.forEach((row, i) => { row.classList.toggle('on', i === at); row.children[1].style.setProperty('--w', 100 * c.runs[i] / most); row.children[2].textContent = said(c.runs[i]); });
+      $('p').innerHTML = `<b>Line ${at + 1}:</b> ${notes[at](n, c)}`;
+    };
+    for (const type of ['pointerover', 'click']) $('.code').addEventListener(type, event => {
+      const row = event.target.closest('.row');
+      if (row && !(type === 'pointerover' && event.pointerType !== 'mouse')) { at = +row.dataset.i; draw(); }
+    });
+    slider.addEventListener('input', draw); draw();
+  }
+})();
+</script>

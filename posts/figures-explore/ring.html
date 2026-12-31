@@ -1,0 +1,64 @@
+<style>
+.ring { max-width: 42rem; margin: 0 auto; text-align: left; font-variant-numeric: lining-nums tabular-nums; }
+.ring .tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: var(--muted); }
+.ring .tabs button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0.15rem 0; margin-bottom: -1px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.ring .tabs button[aria-pressed=true] { color: #2f45d8; border-color: #2f45d8; }
+.ring svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
+.ring svg text { fill: #666; }
+.ring p { min-height: 2.9rem; margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.45rem; color: var(--muted); }
+.ring p b { font-weight: normal; color: #2f45d8; }
+.ring .both { display: grid; grid-template-columns: 13.5rem 1fr; gap: 1.6rem; align-items: center; }
+.ring .slot { fill: #eceef0; transition: fill 0.15s; }
+.ring .slot.full { fill: #a9b4f0; }
+.ring .hand { transition: transform 0.2s; }
+.ring svg .n { fill: #1a1a1a; font-size: 26px; text-anchor: middle; }
+.ring svg .in { text-anchor: middle; }
+.ring label { display: grid; grid-template-columns: 4rem 1fr 6.4rem; gap: 0.7rem; align-items: center; font-size: 0.85rem; line-height: 1.9rem; color: var(--muted); }
+.ring input { width: 100%; margin: 0; height: 1.2rem; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.ring input::-webkit-slider-runnable-track { height: 2px; background: #ccc; }
+.ring input::-moz-range-track { height: 2px; background: #ccc; }
+.ring input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: #2f45d8; }
+.ring input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: #2f45d8; }
+.ring .past { margin-top: 0.7rem; font-size: 10px; }
+.ring .past path { fill: #dfe4fb; }
+.ring .past .top { stroke: #d9806b; stroke-dasharray: 2 2; }
+.ring .go { font: inherit; font-size: 0.9rem; border: 0; padding: 0; background: none; color: #2f45d8; cursor: pointer; }
+@media (max-width: 40rem) { .ring .both { grid-template-columns: 1fr; gap: 0.6rem; } .ring .round { width: 13rem; margin: 0 auto; } .ring p { min-height: 5.8rem; } }
+</style>
+<div class="ring"><div class="both"><svg class="round" viewBox="-110 -110 220 220" role="img" aria-label="Sixteen slots in a circle"></svg><div>
+<label>writes<input name="w" type="range" min="1" max="9" value="6"><span></span></label><label>reads<input name="r" type="range" min="1" max="9" value="5"><span></span></label>
+<svg class="past" viewBox="0 0 320 74" role="img" aria-label="How full it has been lately"><path/><line class="top" x1="0" x2="320" y1="8" y2="8"/><text x="0" y="72">the last 100 ticks</text></svg></div></div><button class="go"></button><p></p></div>
+<script>
+// A queue in a circle: writes go in at one hand, reads come out at the other, and both go round for ever.
+(() => {
+  const slots = 16, turn = 360 / slots;
+  for (const root of document.querySelectorAll('.ring')) {
+    const $ = s => root.querySelector(s), round = $('.round'); let head = 0, tail = 0, count = 0, past = [], playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+    const spot = (r, deg) => [r * Math.sin(deg * Math.PI / 180), -r * Math.cos(deg * Math.PI / 180)].map(v => v.toFixed(2)).join(' ');
+    round.innerHTML = Array.from({ length: slots }, (_, i) => { const a = i * turn + 1.2, b = (i + 1) * turn - 1.2; return `<path class="slot" d="M${spot(88, a)}A88 88 0 0 1 ${spot(88, b)}L${spot(60, b)}A60 60 0 0 0 ${spot(60, a)}Z"/>`; }).join('')
+      + '<g class="hand w"><path d="M0 -91l-5 -9h10z" fill="#2f45d8"/></g><g class="hand r"><path d="M0 -57l-5 9h10z" fill="#3d4654"/></g><text class="n" y="4"></text><text class="in" y="22">of 16 full</text>';
+    const cells = [...round.querySelectorAll('.slot')], w = $('[name=w]'), r = $('[name=r]');
+    const draw = () => {
+      cells.forEach((c, i) => c.classList.toggle('full', (i - tail % slots + slots) % slots < count));
+      $('.hand.w').style.transform = `rotate(${(head + 0.5) * turn}deg)`; $('.hand.r').style.transform = `rotate(${(tail + 0.5) * turn}deg)`; $('.n').textContent = count;
+      const y = n => 58 - n * 50 / slots;
+      $('.past path').setAttribute('d', past.length ? `M0 58` + past.map((p, i) => `L${(i * 3.2).toFixed(1)} ${y(p.count)}`).join('') + `L${((past.length - 1) * 3.2).toFixed(1)} 58Z` : '');
+      const lost = past.filter(p => p.lost).length, idle = past.filter(p => p.idle).length, a = +w.value, b = +r.value;
+      for (const el of [w, r]) el.nextElementSibling.textContent = `${el.value} ticks in 10`;
+      $('p').innerHTML = (a > b ? 'Writes come faster than reads, so it fills up, and a bigger ring would only fill later.' : a < b ? 'Reads keep up, so it stays short and only smooths out bursts.' : 'As many writes as reads, so it wanders.') + ` In the last 100 ticks <b>${lost}</b> ${lost === 1 ? 'write was' : 'writes were'} turned away and ${idle} ${idle === 1 ? 'read' : 'reads'} found nothing.`;
+    };
+    const tick = () => {
+      const wants = Math.random() < w.value / 10, asks = Math.random() < r.value / 10, p = { lost: 0, idle: 0 };
+      if (asks) { if (count) { tail++; count--; } else p.idle = 1; }
+      if (wants) { if (count < slots) { head++; count++; } else p.lost = 1; }
+      p.count = count; past.push(p); if (past.length > 100) past.shift();
+    };
+    for (let i = 0; i < 100; i++) tick();
+    draw(); $('.go').textContent = playing ? 'stop' : 'play';
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(root);
+    setInterval(() => { if (playing && seen && root.isConnected) { tick(); draw(); } }, 220);
+    $('.go').addEventListener('click', () => { playing = !playing; $('.go').textContent = playing ? 'stop' : 'play'; });
+    for (const el of [w, r]) el.addEventListener('input', draw);
+  }
+})();
+</script>

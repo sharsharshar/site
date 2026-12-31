@@ -1,0 +1,78 @@
+<style>
+.bits { max-width: 42rem; margin: 0 auto; text-align: left; font-variant-numeric: lining-nums tabular-nums; }
+.bits button { font: inherit; border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+.bits .tabs { display: flex; gap: 1.4rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: var(--muted); }
+.bits .tabs button { padding: 0.15rem 0; margin-bottom: -1px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.bits .tabs button[aria-pressed=true] { color: #2f45d8; border-color: #2f45d8; }
+.bits .cells { display: grid; grid-template-columns: repeat(32, 1fr); gap: 2px; height: 1.9rem; margin: 1.1rem 0 0.5rem; }
+.bits .cells button { height: 1.9rem; font-size: 0.85rem; background: #eceef1; transition: background 0.2s, color 0.2s; }
+.bits .cells .sign { background: #cfd3d9; }
+.bits .cells .exponent { background: #c3cbf5; }
+.bits .cells .flipped { background: #c8452f; color: #fff; }
+.bits .key { display: flex; gap: 1.1rem; font-size: 0.8rem; color: var(--muted); }
+.bits .key span::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.35rem; background: var(--c); vertical-align: -0.05rem; }
+.bits .key .hide { visibility: hidden; }
+.bits .says { min-height: 3.1rem; margin: 0.8rem 0 0; font-size: 0.95rem; line-height: 1.55rem; }
+.bits .says b { font-weight: normal; color: #2f45d8; }
+.bits .says .off { color: #c8452f; }
+@media (max-width: 40rem) { .bits .cells { grid-template-columns: repeat(16, 1fr); height: calc(3.8rem + 2px); align-content: start; } .bits .tabs { gap: 1.1rem; } .bits .says { min-height: 4.7rem; } }
+</style>
+<div class="bits">
+<div class="tabs"></div>
+<div class="cells"></div>
+<div class="key"><span style="--c: #cfd3d9">sign</span><span style="--c: #c3cbf5" class="e">exponent</span><span style="--c: #eceef1" class="f">fraction</span></div>
+<p class="says"></p>
+</div>
+<script>
+// How 0.1 is stored in four formats. Tapping a bit flips it, and tapping it again puts it back.
+(() => {
+  const X = 0.1, view = new DataView(new ArrayBuffer(4));
+  const f32 = bits => { view.setUint32(0, bits); return view.getFloat32(0); };
+  const small = bits => {                                     // float16
+    const sign = bits >> 15 ? -1 : 1, e = bits >> 10 & 31, f = bits & 1023;
+    return sign * (e === 31 ? (f ? NaN : Infinity) : e ? 2 ** (e - 15) * (1 + f / 1024) : 2 ** -14 * f / 1024);
+  };
+  view.setFloat32(0, X);
+  const full = view.getUint32(0);
+  const formats = {                                           // bits, how many are exponent, what is stored, how it reads
+    float32: [32, 8, full, f32],
+    bfloat16: [16, 8, full >>> 16, b => f32(b << 16 >>> 0)],
+    float16: [16, 5, 0x2e66, small],
+    int8: [8, 0, Math.round(X / 3 * 127), b => (b << 24 >> 24) * 3 / 127],
+  };
+  const show = v => {
+    if (Number.isNaN(v)) return 'not a number';
+    if (!Number.isFinite(v)) return v < 0 ? 'minus infinity' : 'infinity';
+    const size = Math.abs(v), text = size && (size < 1e-4 || size >= 1e6) ? v.toExponential(2) : String(+v.toPrecision(9));
+    return text.replace(/e\+?(-?)(\d+)/, (_, s, n) => ' × 10' + (s + n).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] || '⁻')).replace(/-/g, '−');
+  };
+  for (const root of document.querySelectorAll('.bits')) {
+    const $ = s => root.querySelector(s);
+    let name = 'float32', flipped = -1;
+    $('.tabs').innerHTML = Object.keys(formats).map(f => `<button value="${f}">${f}</button>`).join('');
+    const draw = () => {
+      const [n, e, stored, read] = formats[name], bits = flipped < 0 ? stored : (stored ^ 2 ** flipped) >>> 0;
+      $('.cells').innerHTML = Array.from({ length: n }, (_, i) => {
+        const b = n - 1 - i, kind = i === 0 ? 'sign' : i <= e ? 'exponent' : '';
+        return `<button value="${b}" aria-label="bit ${b}" class="${kind}${b === flipped ? ' flipped' : ''}">${Math.floor(bits / 2 ** b) % 2}</button>`;
+      }).join('');
+      for (const b of root.querySelectorAll('.tabs button')) b.setAttribute('aria-pressed', b.value === name);
+      $('.e').classList.toggle('hide', !e);
+      $('.f').textContent = e ? 'fraction' : 'number';
+      const v = read(stored), w = read(bits);
+      $('.says').innerHTML = flipped < 0
+        ? `0.1 is stored as <b>${show(v)}</b>, which is off by ${show(+Math.abs(v - X).toPrecision(3))}. ${n / 8 > 1 ? n / 8 + ' bytes' : 'One byte'}${e ? '' : ', counting in steps of 3/127'}. Tap a bit to flip it.`
+        : `With bit ${flipped} flipped, ${show(v)} becomes <span class="off">${show(w)}</span>. Tap it again to put it back.`;
+    };
+    root.addEventListener('click', event => {
+      const b = event.target.closest('button');
+      if (!b) return;
+      if (b.value in formats) { name = b.value; flipped = -1; } else flipped = +b.value === flipped ? -1 : +b.value;
+      const bit = b.value in formats ? null : b.value;
+      draw();
+      if (bit !== null) root.querySelector(`.cells [value="${bit}"]`).focus({ preventScroll: true });
+    });
+    draw();
+  }
+})();
+</script>

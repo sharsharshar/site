@@ -1,0 +1,64 @@
+<style>
+.radar { max-width: 42rem; margin: 0 auto; text-align: left; font-variant-numeric: lining-nums tabular-nums; }
+.radar .tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; border-bottom: 1px solid #ddd; font-size: 0.9rem; color: var(--muted); }
+.radar .tabs button { font: inherit; border: 0; background: none; color: inherit; cursor: pointer; padding: 0.15rem 0; margin-bottom: -1px; border-bottom: 1.5px solid transparent; transition: color 0.2s, border-color 0.2s; }
+.radar .tabs button[aria-pressed=true] { color: #2f45d8; border-color: #2f45d8; }
+.radar svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
+.radar svg text { fill: #666; }
+.radar p { min-height: 2.9rem; margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.45rem; color: var(--muted); }
+.radar p b { font-weight: normal; color: #2f45d8; }
+.radar .both { display: grid; grid-template-columns: 1fr 9.5rem; gap: 1.5rem; align-items: center; }
+.radar svg { max-width: 26rem; margin: 0 auto; font-size: 11px; -webkit-tap-highlight-color: transparent; }
+.radar svg .axis { cursor: pointer; }
+.radar svg .axis.on { fill: #2f45d8; }
+.radar .web { fill: none; stroke: #d5d7dc; }
+.radar .web.half { stroke: #a7abb3; }
+.radar .rest { fill: none; stroke: #eceef0; }
+.radar .shape { stroke-width: 1.6; stroke-linejoin: round; fill-opacity: 0.13; transition: opacity 0.2s; }
+.radar .try { opacity: 0.55; }
+.radar .names { display: grid; gap: 1px; font-size: 0.85rem; line-height: 1.6rem; color: var(--muted); }
+.radar .names button { display: flex; align-items: center; gap: 0.5rem; font: inherit; color: inherit; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.radar .names button[aria-pressed=true] { color: #1a1a1a; }
+.radar .names svg { width: 1.7rem; height: 0.7rem; margin: 0; flex: none; }
+.radar .names button:hover { color: #2f45d8; }
+@media (max-width: 40rem) { .radar .both { grid-template-columns: 1fr; gap: 0.5rem; } .radar .names { grid-template-columns: repeat(3, auto); gap: 0 0.8rem; font-size: 0.8rem; line-height: 1.9rem; } .radar svg { font-size: 12.5px; } .radar p { min-height: 5.8rem; } }
+</style>
+<div class="radar"><div class="both"><svg viewBox="-190 -128 380 246" role="img" aria-label="Eviction rules on five kinds of work"></svg><div class="names"></div></div><p></p></div>
+<script>
+// How many of the hits that were possible each rule got, on five kinds of work. The edge is all of them.
+(() => {
+  const data = {"LRU":[31.7,74.3,77.1,90.3,91.2],"FIFO":[31.7,67.6,73.5,86.8,91.3],"MRU":[100.0,25.6,45.9,31.0,13.6],"random":[67.9,67.7,77.9,90.9,82.9],"2 random":[54.0,71.5,79.8,92.4,87.5],"clock":[31.7,75.9,88.9,90.9,90.2],"LFU":[31.7,84.8,99.9,48.7,13.8],"two parts":[31.7,84.1,99.6,88.0,79.1],"LRU-2":[31.7,84.9,99.9,50.3,29.4]};
+  const axes = ['loops', 'a few favorites', 'hot data and scans', 'matrix multiply', 'moving on'], R = 100, names = Object.keys(data);
+  const looks = [['#2f45d8', '', '#7f90ea'], ['#d9806b', '1.5 3.5', '#d9806b'], ['#1a1a1a', '6 4', '#8b9098']];
+  const spot = (i, v) => { const a = i * 2 * Math.PI / axes.length; return [R * v / 100 * Math.sin(a), -R * v / 100 * Math.cos(a)].map(n => +n.toFixed(1)); };
+  const ring = v => axes.map((_, i) => spot(i, v)).join(' '), said = v => Math.round(v) + '%';
+  for (const root of document.querySelectorAll('.radar')) {
+    const $ = s => root.querySelector(s), svg = $('.both > svg'); let slots = ['two parts', 'MRU', null], over = null, axis = null;
+    const line = k => `stroke="${looks[k][0]}"${looks[k][1] ? ` stroke-dasharray="${looks[k][1]}" stroke-linecap="round"` : ''}`;
+    const shape = (name, k, extra = '') => `<g class="${extra}"><polygon class="shape" points="${data[name].map((v, i) => spot(i, v)).join(' ')}" fill="${looks[k][2]}" ${line(k)}/>${data[name].map((v, i) => { const [x, y] = spot(i, v); return `<circle cx="${x}" cy="${y}" r="2.8" fill="${looks[k][0]}"/>`; }).join('')}</g>`;
+    svg.innerHTML = names.map(n => `<polygon class="rest" points="${data[n].map((v, i) => spot(i, v)).join(' ')}"/>`).join('') + `<polygon class="web" points="${ring(100)}"/><polygon class="web half" points="${ring(50)}"/>` + axes.map((_, i) => `<path class="web" d="M0 0L${spot(i, 100)}"/>`).join('') + '<g class="shapes"></g>'
+      + axes.map((a, i) => { const [x, y] = spot(i, 109); return `<text class="axis" data-i="${i}" x="${x}" y="${y + (i ? 6 : 0)}" text-anchor="${Math.abs(x) < 5 ? 'middle' : x > 0 ? 'start' : 'end'}">${a.includes(' and ') ? a.split(' and ').map((t, k) => `<tspan x="${x}" dy="${k ? '1.15em' : 0}">${k ? 'and ' + t : t}</tspan>`).join('') : a}</text>`; }).join('');
+    $('.names').innerHTML = names.map(n => `<button value="${n}"><svg viewBox="0 0 28 10"></svg>${n}</button>`).join('');
+    const draw = () => {
+      const free = slots.indexOf(null), shown = slots.filter(Boolean), extra = over && !shown.includes(over) && free >= 0 ? over : null;
+      $('.shapes').innerHTML = slots.map((n, k) => n ? shape(n, k) : '').join('') + (extra ? shape(extra, free, 'try') : '');
+      for (const b of root.querySelectorAll('.names button')) { const k = slots.indexOf(b.value); b.setAttribute('aria-pressed', k >= 0); b.firstChild.innerHTML = k < 0 ? '<circle cx="14" cy="5" r="2.6" fill="#d0d3d8"/>' : `<path d="M1 5H27" ${line(k)} stroke-width="1.6"/><circle cx="14" cy="5" r="2.8" fill="${looks[k][0]}"/>`; }
+      for (const t of root.querySelectorAll('.axis')) t.classList.toggle('on', +t.dataset.i === axis);
+      const best = n => { const v = data[n], hi = Math.max(...v), lo = Math.min(...v); return `best at ${axes[v.indexOf(hi)]}, with ${said(hi)}, and worst at ${axes[v.indexOf(lo)]}, with ${said(lo)}`; };
+      const list = extra ? [...shown, extra] : shown;
+      $('p').innerHTML = axis !== null ? `<b>${axes[axis]}:</b> ${names.slice().sort((a, b) => data[b][axis] - data[a][axis]).map(n => `${n} ${said(data[n][axis])}`).join(', ')}.`
+        : over ? `<b>${over}</b> is ${best(over)} of the hits that were possible.${!extra && !shown.includes(over) ? ' Take one off to add it.' : ''}`
+        : list.length ? 'Pick up to three rules, or point at one to try it. Point at a corner to see every rule there.' : 'Pick a rule.';
+    };
+    const name = event => event.target.closest('.names button')?.value;
+    root.addEventListener('pointerover', event => { if (event.pointerType !== 'mouse') return; over = name(event) ?? null; axis = event.target.closest('.axis') ? +event.target.closest('.axis').dataset.i : null; draw(); });
+    root.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { over = axis = null; draw(); } });
+    root.addEventListener('click', event => {
+      const n = name(event), a = event.target.closest('.axis');
+      if (n) { const k = slots.indexOf(n), free = slots.indexOf(null); if (k >= 0) slots[k] = null; else if (free >= 0) slots[free] = n; over = n; axis = null; draw(); }
+      else if (a) { axis = +a.dataset.i; over = null; draw(); }
+    });
+    draw();
+  }
+})();
+</script>

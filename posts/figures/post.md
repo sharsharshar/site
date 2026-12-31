@@ -48,8 +48,31 @@ Most are SVG files that sit in the post's folder and go in like any picture:
 | a method that starts from a picture | [matched patches](../figures-still/#fig:views) |
 | a result and its spread | [experiment](../figures-still/#fig:experiment) |
 | a grid of numbers | [matrices](../figures-still/#fig:matrices) |
+| a process with steps back | [flowchart](../figures-still/#fig:flow) |
+| how often each step is taken | [counts on arrows](../figures-still/#fig:machine) |
 | many things, before and after | [a table with dots](../figures-still/#fig:dots) |
 | many things, one number each | [a table with bars](../figures-still/#fig:bars) |
+| **[Comparing things](../figures-charts/)** | |
+| which one wins, for every pair | [head to head](../figures-charts/#fig:head), or [still](../figures-charts/#fig:heads) |
+| where things stop working | [big grid](../figures-charts/#fig:heat), or [two rows of labels](../figures-charts/#fig:cases) |
+| the same, with the numbers | [small grid](../figures-charts/#fig:grid) |
+| how much of it went well | [shares, blue to red](../figures-charts/#fig:shares), or [in grey](../figures-charts/#fig:bands) |
+| what each one is good at | [radar](../figures-charts/#fig:radar), or [still](../figures-charts/#fig:hexagon) |
+| what one change cost | [three measures](../figures-charts/#fig:three) |
+| how far each one moved | [before and after](../figures-charts/#fig:dumbbell) |
+| several changes together | [bars with switches](../figures-charts/#fig:switches) |
+| what each part was worth | [one part taken out](../figures-charts/#fig:without) |
+| better or worse than before | [either side of a line](../figures-charts/#fig:ranges) |
+| better or worse than luck | [away from a line](../figures-charts/#fig:chance) |
+| whether a result holds | [two measurements a row](../figures-charts/#fig:tracks) |
+| **[To explore](../figures-explore/)** | |
+| signals that depend on each other | [timing diagram](../figures-explore/#fig:wave) |
+| something that goes round | [ring](../figures-explore/#fig:ring) |
+| which lines of code matter | [notes on each line](../figures-explore/#fig:lines) |
+| one thing in several forms | [tabs](../figures-explore/#fig:bits) |
+| where it all goes | [bands](../figures-explore/#fig:flows) |
+| what leads to what | [two routes](../figures-explore/#fig:routes) |
+| hundreds of things at once | [map](../figures-explore/#fig:cloud) |
 | **[Flame graphs](../figures-flame/)** | |
 | where the time goes | [to point at](../figures-flame/#fig:flame) |
 | the same, in a paper | [still](../figures-flame/#fig:still-flame) |

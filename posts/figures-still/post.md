@@ -23,6 +23,16 @@ labels. Blue, orange and green here stand for which patch, not for good or bad.
 
 ![Teaching an encoder to match patches, in the style of the diagrams in the [I-JEPA paper](https://arxiv.org/abs/2301.08243). Two overlapping crops of one photo go through the same encoder $f_\theta$. Each patch from the first is compared with each from the second, and the score should be high only on the diagonal, where both show the same spot.](views.svg){#fig:views}
 
+A **process** with steps back in it, as in @fig:flow, uses diamonds for questions, dashed lines for going
+back and stacked pages for files. Blue is the loop the text is about.
+
+![From code to a chip, much simplified.](flow.svg){#fig:flow}
+
+When things change from one state to another, write how often on each arrow, and make the busy ones
+thicker.
+
+![How a line's state changes in a core's cache, counted over 80,000 loads and stores by four cores. Red is losing the line. Blue is the change that needs no message to the other cores, which is what E is for.](machine.svg){#fig:machine}
+
 ## Results
 
 An **experiment** has a full frame, ticks on every side, and a spread as well as an
@@ -74,5 +84,5 @@ dropping the best one, knowing what comes next:
 
 The tables are lists in the post, like a flame graph; the example post shows how to write one, and
 `misses.py` works out the numbers above. The other still figures come from `stills.py`, which needs
-matplotlib. The block of settings at the top of it is what makes a plot look like a paper's; paste it
-at the top of any matplotlib script and save as `.svg`. Both scripts are in `posts/figures`.
+matplotlib, except the last two diagrams, which come from `charts.py`. The block of settings at the top of it is what makes a plot look like a paper's; paste it
+at the top of any matplotlib script and save as `.svg`. The scripts are in `posts/figures`.
