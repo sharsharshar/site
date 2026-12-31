@@ -40,11 +40,11 @@ it needs.
 
 **A map of everything.** For hundreds of things, where pointing at a dot shows the thing itself.
 
-![640 small programs. Ones that use memory in a similar way sit close together, and the directions mean nothing by themselves. The names come from how each program was made, and the layout never sees them.](cloud.html){#fig:cloud}
+![640 handwritten digits. Ones with similar pixels sit close together, and the directions mean nothing by themselves. The layout never sees which digit is which; the names were added after.](cloud.html){#fig:cloud}
 
 ## Making one
 
 Each is a small web page that goes in the post like an image. Its style, its markup and its script are all in that one file,
-so to make a new one, copy the closest and change what it shows. The numbers in `flows.html` and `cloud.html` come from
-`numbers/caches.py`, in `posts/figures`; the rest work out their own, except the list in `routes.html`, which is written out at the top of
+so to make a new one, copy the closest and change what it shows. The numbers in `flows.html` come from
+`numbers/caches.py` and those in `cloud.html` from `numbers/digits.py`, both in `posts/figures`; the rest work out their own, except the list in `routes.html`, which is written out at the top of
 its script.

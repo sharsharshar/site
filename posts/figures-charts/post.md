@@ -13,7 +13,7 @@ The charts here are the ones for results. They use light blues and reds, so that
 top stay readable. Most of the layouts are borrowed from [off policy](https://offpolicyinc.com/), and every
 number is worked out by a script.
 
-@fig:head, @fig:heads, @fig:heat, @fig:shares and @fig:radar all show the same results: nine rules for which line a full
+@fig:head, @fig:heads, @fig:shares and @fig:radar all show the same results: nine rules for which line a full
 cache drops, on 50 workloads, with a cache of 32 lines.
 
 ## Every pair
@@ -27,14 +27,14 @@ deeper the color the more lopsided it is.
 
 ## Easiest to hardest
 
-Sort the columns, and the place where things stop working becomes an edge to look at. White is a pass
-mark.
+Put the columns in order, and the place where things stop working becomes an edge to look at. White is
+halfway.
 
-![The nine rules on all 50 workloads, sorted by how well they do on average. Loops just too long for the cache are on the right, where nearly every rule fails and MRU, which drops the newest line, does best.](heat.svg){#fig:heat}
+![How often a random logic puzzle has an answer. Each unknown is true or false, and each rule asks for at least one of three things. Up to about 4.27 rules for each unknown nearly every big puzzle can be solved, and past it almost none can. The more unknowns, the sharper the edge.](heat.svg){#fig:heat}
 
 @fig:cases has two rows of labels, and a scale that spreads out the good end.
 
-![Seven ways to guess which way a branch goes, on 7 kinds of branch in each of 8 made-up programs, easiest to hardest. The noise is hard for all of them. The turns, which go one way and then the other, are only hard for some.](cases.svg){#fig:cases}
+![Seven ways to read a handwritten digit, on each digit with its picture spoiled in six ways, easiest to hardest. They all learned from clean pictures. Moving one by a single pixel does the most damage.](cases.svg){#fig:cases}
 
 A small one has room for its numbers, and needs only one color.
 
@@ -72,7 +72,7 @@ worse as well as what got better.
 
 **Several changes.** The dots underneath say what was turned on for each bar.
 
-![Three changes to a 16 by 16 matrix multiply, in every combination, with a cache of 8 lines. Tiles alone get nearly all of it.](switches.svg){#fig:switches}
+![Three changes to a small neural network, in every combination, tested on digits moved by one pixel. Showing it moved copies while it learns helps far more than the other two.](switches.svg){#fig:switches}
 
 **One part taken out.** For what each part was worth.
 
@@ -90,7 +90,7 @@ diamond, which shows whether a result holds, as in @fig:tracks.
 
 ![Putting 120 keys into 256 slots, by their low bits, or by multiplying them first. (a) Collisions, against what luck would give. Squares and pointers are left out, at 6 and 14 times luck by their low bits. (b) How those two do.](chance.svg){#fig:chance}
 
-![The 640 programs from [the map of everything](../figures-explore/#fig:cloud), with a cache of 4 lines and one of 8. (a) How each trait goes along with missing. (b) What changes if the cache drops the newest line and not the oldest. Bars hold eight programs in ten.](tracks.svg){#fig:tracks}
+![640 small programs, with a cache of 4 lines and one of 8. (a) How each trait goes along with missing. (b) What changes if the cache drops the newest line and not the oldest. Bars hold eight programs in ten.](tracks.svg){#fig:tracks}
 
 ## Making one
 

@@ -1,6 +1,6 @@
-"""Every number in the charts about caches: python3 caches.py. Needs numpy, and takes about ten seconds."""
+"""Every number in the charts about caches: python3 caches.py. Needs numpy, and takes a few seconds."""
 
-import math, random
+import random
 from collections import OrderedDict, defaultdict
 from multiprocessing import Pool
 import numpy as np
@@ -195,24 +195,7 @@ def head_to_head():
     )
 
 
-# ---- a matrix multiply: three changes to it, and where it finds its numbers ----
-
-
-def switches():
-    steps, loads = M.multiply(16)
-    order = {
-        (0, 0): lambda i, j, k: 0,
-        (0, 1): lambda i, j, k: (i, k),
-        (1, 0): lambda i, j, k: (i // 4, j // 4, k // 4),
-        (1, 1): lambda i, j, k: (i // 4, k // 4, j // 4, i, k, j),
-    }
-    rows = [
-        [t, s, b, round(M.run(sorted(steps, key=lambda x: order[t, s](*x)), loads, 8, bool(b)), 1)]
-        for t in (0, 1)
-        for s in (0, 1)
-        for b in (0, 1)
-    ]
-    keep(switches=sorted(rows, key=lambda r: -r[3]))
+# ---- where a matrix multiply finds its numbers ----
 
 
 def found(key):
@@ -322,7 +305,7 @@ def ahead():
     keep(ahead=rows)
 
 
-# ---- 640 small programs, laid out so that ones that use memory alike sit together ----
+# ---- 640 small programs ----
 N = 48
 
 
@@ -383,87 +366,6 @@ def programs():
             T.append([rng.randrange(top) if rng.random() < stray else x for x in t])
             K.append(k)
     return T, K
-
-
-def features(t):
-    stack, reuse = [], [0] * 8
-    jump = [0] * 9
-    for i, x in enumerate(t):
-        if x in stack:
-            d = stack[::-1].index(x)
-            reuse[min(6, int(math.log2(d + 1) * 1.4))] += 1
-            stack.remove(x)
-        else:
-            reuse[7] += 1
-        stack.append(x)
-        if i:
-            d = x - t[i - 1]
-            jump[
-                0
-                if d == 0
-                else (
-                    1
-                    if d == 1
-                    else 2
-                    if d == -1
-                    else 3
-                    if 0 < d < 5
-                    else 4
-                    if -5 < d < 0
-                    else 5
-                    if 0 < d < 20
-                    else 6
-                    if -20 < d < 0
-                    else 7
-                    if d > 0
-                    else 8
-                )
-            ] += 1
-    return [math.sqrt(v / N) for v in reuse + jump]
-
-
-def cloud():
-    """t-SNE, on how often each program comes back to a line and how far it jumps"""
-    T, K = programs()
-    X = np.array([features(t) for t in T])
-    n = len(X)
-    D = ((X[:, None] - X[None]) ** 2).sum(-1)
-    P = np.zeros((n, n))
-    for i in range(n):
-        lo, hi, d = 1e-3, 1e5, np.delete(D[i], i)
-        for _ in range(50):
-            b = math.sqrt(lo * hi)
-            p = np.exp(-(d - d.min()) * b)
-            p /= p.sum()
-            h = -(p * np.log(p + 1e-12)).sum()
-            lo, hi = (b, hi) if h > math.log(35) else (lo, b)
-        P[i] = np.insert(p, i, 0)
-    P = (P + P.T) / (2 * n)
-    g = np.random.default_rng(1)
-    Y = g.normal(size=(n, 2)) * 1e-2
-    V = np.zeros_like(Y)
-    for it in range(600):
-        q = 1 / (1 + ((Y[:, None] - Y[None]) ** 2).sum(-1))
-        np.fill_diagonal(q, 0)
-        W = ((4 if it < 120 else 1) * P - q / q.sum()) * q
-        G = 4 * (np.diag(W.sum(1)) - W) @ Y
-        V = (0.5 if it < 120 else 0.8) * V - 150 * G
-        Y += V
-        Y -= Y.mean(0)
-    Y = (Y - Y.min(0)) / (Y.max(0) - Y.min(0))
-    letters = "0123456789abcdefghijklmnopqrstuvwxyz"
-
-    def squash(t):
-        lo, hi = min(t), max(t)
-        return "".join(letters[round(35 * (x - lo) / max(1, hi - lo))] for x in t)
-
-    fill(
-        "explore/cloud.html",
-        {
-            "kinds": KINDS,
-            "points": [[round(float(a), 3), round(float(b), 3), k, squash(t)] for (a, b), k, t in zip(Y, K, T)],
-        },
-    )
 
 
 # ---- what goes along with missing, and what dropping the newest line changes, over the same programs ----
@@ -569,5 +471,5 @@ def mesi():
 
 
 if __name__ == "__main__":
-    for f in (head_to_head, switches, flows, ahead, cloud, traits, mesi):
+    for f in (head_to_head, flows, ahead, traits, mesi):
         f()

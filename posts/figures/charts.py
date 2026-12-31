@@ -22,7 +22,6 @@ DEEPER = LinearSegmentedColormap.from_list(
 
 # the nine eviction rules, on 50 workloads
 MISS = {k: np.array(v) for k, v in D["rules"]["miss"].items()}
-KIND = D["rules"]["kinds"]
 RULES = [k for k in MISS if k != "best"]
 SHARE = {k: (1 - MISS[k]) / (1 - MISS["best"]) for k in RULES}  # of the hits that were possible
 
@@ -123,14 +122,14 @@ def flow():
         text(x + 33, y + 8, size, 9, GREY, ha="left")
 
     T, B = 172, 52
-    box(62, T, "Write", "Verilog")
-    box(212, T, "Simulate", "run the tests")
-    ask(362, T, "tests\npass?")
-    box(520, T, "Synthesize", "code to gates", BLUE)
-    box(520, B, "Place, route", "gates to a layout", w=110)
-    ask(362, B, "fast\nenough?")
-    box(212, B, "Check", "the drawing rules")
-    box(62, B, "Send off", "to be made")
+    box(62, T, "Sketch", "on paper")
+    box(212, T, "State", "in Lean")
+    ask(362, T, "what you\nmeant?")
+    box(520, T, "Take a step", "towards one goal", BLUE)
+    box(520, B, "Check", "by the computer", w=110)
+    ask(362, B, "goals\nleft?")
+    box(212, B, "Tidy up", "shorter, clearer")
+    box(62, B, "Share", "for others to use")
     go((114, T), (160, T))
     go((264, T), (312, T))
     go((412, T), (468, T))
@@ -138,13 +137,13 @@ def flow():
     go((520, T - 21), (520, B + 21))
     go((465, B), (412, B))
     go((312, B), (264, B))
-    text(289, B + 9, "yes", 9.5, GREY)
+    text(289, B + 9, "no", 9.5, GREY)
     go((160, B), (114, B))
     go((362, T + 28), (362, 246), (62, 246), (62, T + 21), dashed=True)
-    text(212, 256, "no: fix the code", 9.5, GREY)
+    text(212, 256, "no: think again", 9.5, GREY)
     go((362, B + 28), (362, 112), (490, 112), (490, T - 21), dashed=True, c=BLUE)
-    text(368, 101, "no: ask for faster gates", 9.5, BLUE, ha="left")
-    files(500, 226, "Cell library", "about $500$ gates")
+    text(368, 101, "yes: on to the next", 9.5, BLUE, ha="left")
+    files(500, 226, "Library", "already proved")
     go((512, 224), (512, T + 21))
     save("still/flow.svg")
 
@@ -228,35 +227,32 @@ def heads():
 
 
 def heat():
-    order = np.argsort([-np.mean([SHARE[k][w] for k in RULES]) for w in range(len(KIND))])
-    rows = sorted(RULES, key=lambda k: -SHARE[k].mean())
-    fig = plt.figure(figsize=(6.7, 2.75))
-    ax = fig.add_axes([0.115, 0.17, 0.88, 0.66])
-    shade = lambda v: np.where(v >= 0.8, 0.5 + (v - 0.8) / 0.2 * 0.5, 0.5 * np.clip((v - 0.2) / 0.6, 0, 1))
+    x, share = D["logic"]["rules"], D["logic"]["share"]
+    fig = plt.figure(figsize=(6.7, 2.85))
+    ax = fig.add_axes([0.115, 0.185, 0.88, 0.645])
     ax.pcolormesh(
-        np.arange(51),
-        np.arange(10),
-        shade(np.array([SHARE[k][order] for k in rows])),
-        cmap=BLUERED,
-        vmin=0,
-        vmax=1,
-        ec="white",
-        lw=0.5,
+        np.arange(51), np.arange(10), np.array(list(share.values())), cmap=BLUERED, vmin=0, vmax=1, ec="white", lw=0.5
     )
     ax.set(xlim=(0, 50), ylim=(9, 0))
-    ax.axis("off")
-    for r, k in enumerate(rows):
-        ax.text(-0.5, r + 0.5, k, ha="right", va="center", fontsize=10)
-    for c, w in enumerate(order):
-        ax.text(c + 0.5, 9.25, KIND[w], rotation=90, ha="center", va="top", fontsize=6.5, color=GREY)
-    bar = fig.add_axes([0.115, 0.9, 0.3, 0.035])
-    v = np.linspace(0.2, 1, 121)
-    bar.pcolormesh(v, [0, 1], shade((v[1:] + v[:-1]) / 2)[None], cmap=BLUERED, vmin=0, vmax=1)
+    bare(ax, ())
+    ax.set_yticks([])
+    for r, n in enumerate(share):
+        ax.text(-0.6, r + 0.5, f"${n}$", ha="right", va="center", fontsize=10)
+    ax.text(-0.115, 0.5, "unknowns", rotation=90, ha="center", va="center", transform=ax.transAxes)
+    at = lambda v: (v - x[0]) / (x[1] - x[0]) + 0.5
+    ax.set_xticks([at(v) for v in (3, 4, 5, 6)], ["$3$", "$4$", "$5$", "$6$"])
+    ax.tick_params(bottom=True)
+    ax.set_xlabel("rules for each unknown")
+    ax.plot([at(4.267)] * 2, [0, 9], color=INK, lw=0.9, ls=(0, (2, 2)))
+    ax.text(at(4.267), -0.18, "$4.27$", ha="center", va="bottom", fontsize=9.5)
+    bar = fig.add_axes([0.115, 0.925, 0.2, 0.035])
+    v = np.linspace(0, 1, 101)
+    bar.pcolormesh(v, [0, 1], ((v[1:] + v[:-1]) / 2)[None], cmap=BLUERED, vmin=0, vmax=1)
     bar.set_yticks([])
-    bar.set_xticks([0.2, 0.4, 0.6, 0.8, 1], ["$20$", "$40$", "$60$", "$80$", "$100$"], fontsize=8.5)
-    bar.tick_params(length=2, top=True, bottom=False, labeltop=True, labelbottom=False, pad=2, direction="out")
+    bar.set_xticks([0, 0.5, 1], ["$0$", "$50$", "$100$"], fontsize=8.5)
+    bar.tick_params(length=2, top=False, bottom=True, pad=2, direction="out")
     [s.set_visible(False) for s in bar.spines.values()]
-    fig.text(0.43, 0.915, "hits, as a percent of the most possible; white is $80$", va="center", fontsize=9.5)
+    fig.text(0.33, 0.94, "puzzles with an answer (%)", va="center", fontsize=9.5)
     save("charts/heat.svg")
 
 
@@ -288,16 +284,16 @@ def grid():
 
 
 def cases():
-    M = {k: np.array(v) for k, v in D["cases"]["right"].items()}
+    M = {k: np.array(v) for k, v in D["digits"]["right"].items()}
     order = np.argsort(-np.mean([M[k] for k in M], 0), kind="stable")
     names = sorted(M, key=lambda k: -M[k].mean())
     at = np.array([0, 0.12, 0.3, 0.5, 0.7, 0.84, 1])
-    shade = lambda v: np.interp(v, [40, 60, 70, 80, 90, 95, 100], at)
+    shade = lambda v: np.interp(v, [20, 40, 60, 80, 90, 95, 100], at)
     fig = plt.figure(figsize=(7.4, 2.6))
-    ax = fig.add_axes([0.14, 0.235, 0.855, 0.575], xlim=(0, 56), ylim=(7, 0))
+    ax = fig.add_axes([0.14, 0.235, 0.855, 0.575], xlim=(0, 60), ylim=(7, 0))
     ax.axis("off")
     ax.pcolormesh(
-        np.arange(57),
+        np.arange(61),
         np.arange(8),
         shade(np.array([M[k][order] for k in names])),
         cmap=DEEPER,
@@ -309,18 +305,18 @@ def cases():
     for r, k in enumerate(names):
         ax.text(-0.6, r + 0.5, k, ha="right", va="center", fontsize=10.5)
     for c, w in enumerate(order):
-        ax.text(c + 0.5, 7.28, f"${w // 7 + 1}$", ha="center", va="top", fontsize=7.5)
-        ax.text(c + 0.5, 8.12, D["cases"]["kinds"][w % 7], rotation=90, ha="center", va="top", fontsize=7.5, color=GREY)
-    ax.text(-0.6, 7.24, "program", ha="right", va="top", fontsize=9)
-    ax.text(-0.6, 8.2, "kind", ha="right", va="top", fontsize=9, color=GREY)
+        ax.text(c + 0.5, 7.28, f"${w // 6}$", ha="center", va="top", fontsize=7.5)
+        ax.text(c + 0.5, 8.12, D["digits"]["kinds"][w % 6], rotation=90, ha="center", va="top", fontsize=7.5, color=GREY)
+    ax.text(-0.6, 7.24, "digit", ha="right", va="top", fontsize=9)
+    ax.text(-0.6, 8.2, "picture", ha="right", va="top", fontsize=9, color=GREY)
     bar = fig.add_axes([0.14, 0.865, 0.27, 0.04])
     v = np.linspace(0, 1, 101)
     bar.pcolormesh(v, [0, 1], ((v[1:] + v[:-1]) / 2)[None], cmap=DEEPER, vmin=0, vmax=1)
     bar.set_yticks([])
-    bar.set_xticks(at, ["$40$", "$60$", "$70$", "$80$", "$90$", "$95$", "$100$"], fontsize=8.5)
+    bar.set_xticks(at, ["$20$", "$40$", "$60$", "$80$", "$90$", "$95$", "$100$"], fontsize=8.5)
     bar.tick_params(length=2, top=True, bottom=False, labeltop=True, labelbottom=False, pad=2, direction="out")
     [s.set_visible(False) for s in bar.spines.values()]
-    fig.text(0.423, 0.883, "guessed right (%), over three sizes; white is $80$", va="center", fontsize=9.5)
+    fig.text(0.423, 0.883, "read right (%); white is $80$", va="center", fontsize=9.5)
     save("charts/cases.svg")
 
 
@@ -492,21 +488,21 @@ def dumbbell():
 
 
 def switches():
-    A = D["switches"]
+    A = D["nets"]
     fig = plt.figure(figsize=(5.6, 3.1))
-    ax = fig.add_axes([0.2, 0.36, 0.78, 0.6], xlim=(-0.6, len(A) - 0.4), ylim=(0, 50))
+    ax = fig.add_axes([0.2, 0.36, 0.78, 0.6], xlim=(-0.6, len(A) - 0.4), ylim=(0, 84))
     bare(ax, ("bottom", "left"))
     for i, (*on, v) in enumerate(A):
         ax.bar(i, v, 0.58, color=BLUE if on == [1, 0, 0] else "#c9cdd4")
-        ax.text(i, v + 1.2, f"${v:.1f}$", ha="center", color=BLUE if on == [1, 0, 0] else INK)
+        ax.text(i, v + 2, f"${v:.0f}$", ha="center", color=BLUE if on == [1, 0, 0] else INK)
         for r, x in enumerate(on):
-            y = -8 - 8 * r
+            y = -13.4 - 13.4 * r
             ax.plot(i, y, "o", ms=6, color=INK if x else "white", mec=INK if x else "#b9bdc4", mew=0.9, clip_on=False)
-    for r, n in enumerate(("tiles", "loops swapped", "best eviction")):
-        ax.text(-0.72, -8 - 8 * r, n, ha="right", va="center")
+    for r, n in enumerate(("moved copies", "wider", "five at once")):
+        ax.text(-0.72, -13.4 - 13.4 * r, n, ha="right", va="center")
     ax.set_xticks([])
-    ax.set_yticks([0, 20, 40], ["$0$", "$20$", "$40$"])
-    ax.set_ylabel("loads that miss (%)")
+    ax.set_yticks([0, 25, 50, 75], ["$0$", "$25$", "$50$", "$75$"])
+    ax.set_ylabel("digits read wrong (%)")
     save("charts/switches.svg")
 
 

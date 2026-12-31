@@ -26,7 +26,7 @@ labels. Blue, orange and green here stand for which patch, not for good or bad.
 A **process** with steps back in it, as in @fig:flow, uses diamonds for questions, dashed lines for going
 back and stacked pages for files. Blue is the loop the text is about.
 
-![From code to a chip, much simplified.](flow.svg){#fig:flow}
+![Proving a theorem with a proof checker, much simplified. A step can split a goal into smaller ones, so it goes around until none are left.](flow.svg){#fig:flow}
 
 When things change from one state to another, write how often on each arrow, and make the busy ones
 thicker.
@@ -49,18 +49,18 @@ white printer.
 as dots, a hollow one for before and a blue one for after, as in @fig:dots.
 
 ```results
-loads that miss: plain, tiled
-matrix multiply 41.8% 4.3%
-transpose 62.5% 25.0%
-stencil over time 12.5% 1.0%
-n-body 8.3% 0.3%
-LU 9.0% 4.4%
-A times its transpose 8.5% 4.3%
-edit distance 12.5% 8.7%
-dot product 25.0% 25.0%
-matrix times vector 16.7% 16.8%
+floor searched: plain, aimed
+empty room 83% 2%
+a few boxes 88% 7%
+warehouse shelves 84% 7%
+cluttered floor 87% 18%
+four rooms 99% 24%
+one wall 91% 39%
+dead end 99% 53%
+maze 66% 62%
+winding corridor 96% 93%
 ```
-: Nine kernels before and after tiling. Tiling helps most when the same numbers are needed many times, and does nothing for a dot product. Miss rates are from a simulated cache of 32 lines, each holding four numbers. {#fig:dots}
+: How much of the floor a robot searches before it finds the shortest way across. The plain search spreads out evenly, and the aimed one tries places nearer the goal first. Aiming helps most in the open, and does next to nothing when the way there keeps turning back. {#fig:dots}
 
 One number each is drawn as a bar, as in @fig:bars. The rows can be in groups, and the blue one is
 the one the text is about.
@@ -83,6 +83,6 @@ dropping the best one, knowing what comes next:
 ## Making one
 
 The tables are lists in the post, like a flame graph; the example post shows how to write one, and
-`misses.py` works out the numbers above. The other still figures come from `stills.py`, which needs
+`numbers/robot.py` and `misses.py` work out the numbers above. The other still figures come from `stills.py`, which needs
 matplotlib, except the last two diagrams, which come from `charts.py`. The block of settings at the top of it is what makes a plot look like a paper's; paste it
 at the top of any matplotlib script and save as `.svg`. The scripts are in `posts/figures`.
