@@ -10,7 +10,7 @@ hero-alt: alt tbd
 draft: true
 ---
 
-*This work is based off of Aleph Neuro's [work](https://alephneuro.com/blog/ultrasound-brain) on non-invasive imaging of the brain utilzing ultrasound. The results from this work would not be possible without data shared by Alpeh.*
+*This work is based off of Aleph Neuro's [work](https://alephneuro.com/blog/ultrasound-brain) on non-invasive imaging of the brain utilzing ultrasound. The results from this work would not be possible without the data shared by Alpeh.*
 
 Ultrasound imaging poses an exciting modality for interfacing with the brain. As neurons fire, more blood is delivered to those neurons, making a system that can extract this movement a good method for obeserving brain activity. Ultrasound also allows for imaging a large part of the brain with great resolution, lending it to be a good general-purpose mind interface (alpeh citation?)
 
@@ -18,7 +18,7 @@ This summer, Aleph Neuro shared the most detailed vascular image of a living hum
 
 To work towards this goal, we impement a real time pipeline for extracting blood (bubble) movement from raw ultrasound data on an RTX 5060 [^gpu] able to process frames at 234 frames per second (4.27ms), ahead of Alpeh's recording frequency of 222 frames per second (4.50ms).
 
-[^gpu]: The portable imeplementation of the graphics card contained in the Omen Transcend 14. The 5060 contains 3,328 CUDA cores and 8GB of GDDR7 Video Memory (up to about 384 GB/s). This implementation is limited to consuming 75W and was not overclocked within HP's OMEN Control Center
+[^gpu]: The portable version of the card, in an HP Omen Transcend 14. The implementation is limited to 75 W and not overclocked. It has 3,328 CUDA cores and 8 GB of GDDR7 video memory, and measures 17.2 TFLOP/s in 32-bit, 0.29 in 64-bit, and 368 GB/s from it's 8Gb of GDDR7 Memory.
 
 ## From Ultrasound to Bubbles
 
@@ -90,4 +90,4 @@ Found and extra only convey performance as a pair; being pickier about what coun
 [^match]: Two positions count as the same if they're within about 0.75 mm (2 mm) between slices, where the grid is coarser) and 3 frames of each other 
 [^ceiling]: With one setting changed (number of patterns the SVD filter removes), Aleph's own pipeline only found 84% of its original positions on four calm recordings, and 46% on four ones with a lot of motion.
 
-### Initial GPU Implementation
+## Initial GPU Implementation
