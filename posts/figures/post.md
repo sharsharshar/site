@@ -66,7 +66,6 @@ Most are SVG files that sit in the post's folder and go in like any picture:
 | better or worse than luck | [away from a line](../figures-charts/#fig:chance) |
 | whether a result holds | [two measurements a row](../figures-charts/#fig:tracks) |
 | **[To explore](../figures-explore/)** | |
-| signals that depend on each other | [timing diagram](../figures-explore/#fig:wave) |
 | something that goes round | [ring](../figures-explore/#fig:ring) |
 | which lines of code matter | [notes on each line](../figures-explore/#fig:lines) |
 | one thing in several forms | [tabs](../figures-explore/#fig:bits) |

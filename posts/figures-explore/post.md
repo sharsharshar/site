@@ -15,10 +15,6 @@ anyone touches it, and work by tapping as well as by pointing. Some of the layou
 
 ## How something works
 
-**Signals under each other**, like a timing diagram. Drag across it, or press play.
-
-![Handing words from a sender to a receiver. A word goes over in the shaded cycles, when valid and ready are both high.](wave.html){#fig:wave}
-
 **A circle with knobs.** For anything that goes round.
 
 ![A ring buffer. Writes go in at the blue mark and reads come out at the dark one.](ring.html){#fig:ring}
