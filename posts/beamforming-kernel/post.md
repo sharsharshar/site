@@ -202,9 +202,9 @@ I replaced most of them with three Triton kernels:
 2. Updating the background that each spot is compared to
 3. Scoring every pixel, keeping ones that stand out from their neighbors and writing them to a list
 
-Setting the cutoff still uses `CuPy`, but in fewer steps. The pipeline now only launches around 50 operations and detection now took 1.4 ms down from 2.9 with exactly the same detections. Along with smaller fixes to the beamforming and the filter, a frame now took 7.2 ms [^first].
+Setting the cutoff still uses `CuPy`, but in fewer steps. The pipeline now only launches around 50 operations (@fig:operations) and detection now took 1.4 ms down from 2.9 with exactly the same detections. Along with smaller fixes to the beamforming and the filter, a frame now took 7.2 ms [^first].
 
-(gpu timelines 1 and 2, still, on the same time scale, no ms values. data: `echobubbles/traces/1_early_4c87572.json` and `2_first_round_ab42410.json`, no gpu needed. caption: 1 is the 22.7 ms version with all 25 slices, so not all of the difference is detection)
+![Detection on the GPU for one frame, (a) before and (b) after the rewrite, on the same time scale. Blue is what the three Triton kernels took over, and pale is when the GPU sits idle. (a) still had all 25 slices, and the thinnest marks are widened to show.](operations.svg){#fig:operations}
 
 Across a single frame, the GPU now ran 65 operations instead of 179, but was still idle about half the time.
 

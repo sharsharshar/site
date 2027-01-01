@@ -1,9 +1,10 @@
 """Draws the figures of this post, with the guide's tools in ../figures/moving.py.
 
-    python3 posts/beamforming-kernel/figures.py das symmetry                delay and sum, and the mirrored slices
+    python3 posts/beamforming-kernel/figures.py das symmetry operations     delay and sum, the mirrored slices, and detection on the GPU
     ~/echobubbles/.venv/bin/python posts/beamforming-kernel/figures.py svd detect
 
 The second line draws the tissue filter and the cutoff, which read the recordings in ~/echobubbles.
+operations reads the GPU timelines in ~/echobubbles/traces.
 """
 import sys, io, re, json, math, base64, pathlib
 import numpy as np
@@ -195,8 +196,36 @@ def symmetry():
     blue = 6*8+4; print(f"symmetry: {blue} of {far.size} distances are worked out, from {far.min():.1f} to {far.max():.1f} mm")
 
 
+def operations():
+    """Everything the GPU did for detection in one frame, before and after the rewrite, from two PyTorch profiler recordings"""
+    def detection(name):                                                     # [(start, length, name)] in ms
+        ev = json.loads((ECHO/"traces"/name).read_text())["traceEvents"]
+        gpu = sorted((e for e in ev if e.get("ph") == "X" and e.get("cat") in ("kernel", "gpu_memcpy", "gpu_memset")), key=lambda e: e["ts"])
+        n = len(gpu)//5; gpu = gpu[2*n:3*n]                                  # the third of the five frames
+        sums = [i for i, e in enumerate(gpu) if e["name"].startswith("weighted_sum")]  # the filter ends with one; the fine patch starts right before another
+        ops = gpu[sums[0]+1:sums[1]-1 if len(sums) > 1 else n]
+        return [((e["ts"]-ops[0]["ts"])/1e3, e["dur"]/1e3, e["name"]) for e in ops]
+    before, after = detection("1_early_4c87572.json"), detection("2_first_round_ab42410.json")
+    long = lambda ops: max(a+d for a, d, _ in ops)
+    KERNELS = {"smooth_stats_kernel": ("smoothing", "#9aa8ff"), "plane_stats_kernel": ("background", "#16247f"), "peak_list_kernel": ("scoring", BLUE)}
+    REST = "#b9bdc6"; F = Fig(600, 166, 1); K = 600/long(before)
+    def strip(y, title, ops, color, thin=.9):
+        F.text(0, y, title); F.rect(0, y+10, long(ops)*K, 44, "#f1f2f4", 0)
+        for a, d, name in sorted(ops, key=lambda o: o[2] in KERNELS):        # the three kernels go on top
+            w = max(d*K, 3 if name in KERNELS else thin); F.rect(min(a*K, long(ops)*K-w), y+10, w, 44, color(name), 0)
+    found = [name for *_, name in before].index("cupy_getitem_mask")+1       # the spots are listed; the cutoff and the positions come after
+    before = [(a, d, "replaced" if i < found else name) for i, (a, d, name) in enumerate(before)]
+    strip(16, "(a) before", before, lambda name: BLUE if name == "replaced" else REST)
+    strip(106, "(b) after", after, lambda name: KERNELS[name][1] if name in KERNELS else REST)
+    for i, (name, color) in enumerate([*KERNELS.values(), ("the rest", REST)]):
+        x, y = 250+170*(i//2), 131+24*(i%2); F.rect(x, y-11, 12, 12, color, 0); F.text(x+20, y, name, "soft")
+    F.css.append("@media (max-width: 480px) { text { font-size: 21px; } }")
+    F.save("operations.svg", "What the GPU did for detection in one frame, before and after the rewrite. Recorded with the PyTorch profiler.")
+    for name, ops in (("before", before), ("after", after)): print(f"operations: {name} {len(ops)} ({sum(n in KERNELS or n == 'replaced' for *_, n in ops)} blue), {long(ops):.2f} ms long, busy for {sum(d for _, d, _ in ops):.2f} ms", {name: f"{d*1e3:.0f} us" for _, d, name in ops if name in KERNELS})
+
+
 if __name__ == "__main__":
-    figures = [das, svd, detect, symmetry]
+    figures = [das, svd, detect, symmetry, operations]
     names = sys.argv[1:] or [d.__name__ for d in figures]
     if wrong := set(names) - {d.__name__ for d in figures}:
         sys.exit("no such figure: " + ", ".join(sorted(wrong)))
