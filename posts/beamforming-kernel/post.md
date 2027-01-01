@@ -1,5 +1,5 @@
 ---
-title: "Novel real-time brain interfaces"
+title: "Towards novel brain interfaces"
 date: 2026-12-08
 type: writeup
 author:
