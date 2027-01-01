@@ -147,8 +147,6 @@ Beamforming is the biggest box in @fig:stages, but even if it took no time, the 
 
 The SVD filter gets its patterns by computing the eigenvectors of a 64 x 64 matrix, which compares each of the last 64 frames with every other one. That yields 64 eigenvectors (one per pattern), but the filter only removes the 13 strongest. Instead of computing all 64 eigenvectors, I now compute only the 13 that get removed, taking a frame from 33.6 to 26.3 ms.
 
-(interactive or still? or moving?)
-
 #### Fixed-size fast Fourier transform (FFT) and skipping sensors
 
 To find the cutoff from @sec:detecting-and-tracking-bubbles, the pipeline first smooths the sorted scores by averaging each one with its neighbors, so a small dip isn't mistaken for the real drop that determines the cutoff. How many neighbors it uses depends on the length of the list, which changes almost every frame. `CuPy` fixes that number into the kernel, so each change meant compiling a new one, which could stall the pipeline for up to 900 ms. A fixed-size FFT finds the exact same cutoff without recompiling [^fft].
