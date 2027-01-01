@@ -731,6 +731,15 @@ function Pandoc(doc)
 
   -- 5. footnotes -> sidenotes. The checkbox is what lets a narrow screen
   --    open a note by tapping its number, with no javascript.
+  --    A space typed before a [^x] is dropped, so the number sits against its word.
+  doc = doc:walk {
+    Inlines = function(inlines)
+      for i = #inlines - 1, 1, -1 do
+        if inlines[i + 1].t == "Note" and (inlines[i].t == "Space" or inlines[i].t == "SoftBreak") then inlines:remove(i) end
+      end
+      return inlines
+    end,
+  }
   local notes = 0
   doc = doc:walk {
     Note = function(note)
