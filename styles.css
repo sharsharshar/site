@@ -266,12 +266,14 @@ sup, sub { line-height: 0; } /* so a raised number does not push its line away f
   .toc > ul { position: sticky; top: 2rem; }
 }
 
-/* with room to spare, the text is wider and is itself in the middle of the window, not the three
-   columns together. Both sides stand clear of the opening graphic: the contents list ends where it
-   starts, and the sidenotes begin a little past where it ends. */
+/* with room to spare, the text is wider, and its middle is 1.5rem right of the window's: with the
+   contents list on one side and mostly nothing on the other, the exact middle looks too far left.
+   Both sides stand clear of the opening graphic: the list ends where it starts, and the sidenotes
+   begin a little past where it ends. The 41.5rem puts the list's left edge, and the 29rem is from
+   the middle of the window to the right edge of the text. */
 @media screen and (min-width: 90rem) {
-  .paper { --measure: 52rem; --toc: 11.5rem; --side: clamp(14rem, 50vw - 31.75rem, 15rem); --gap: 4.5rem;
-    max-width: calc(var(--measure) + 2 * (var(--side) + var(--gap)) + 2.5rem); padding-left: calc(1.75rem + var(--side) - var(--toc)); }
+  .paper { --toc: 11.5rem; --side: clamp(14rem, 50vw - 34.75rem, 15rem); --gap: 4.5rem;
+    max-width: none; padding-left: calc(50% - 41.5rem); padding-right: max(1.25rem, 50% - 29rem - var(--gap) - var(--side)); }
   .paper main { margin-left: calc(var(--toc) + 4rem); }
   .toc { right: calc(100% + 4rem); }
 }
