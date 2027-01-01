@@ -223,7 +223,7 @@ body:not(.paper) .kind { grid-column: 3; font-size: 0.9rem; color: var(--muted);
 
 .sidenote { display: block; margin: 0.6rem 0 0.6rem 1rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); font-size: 0.85rem; line-height: 1.45; color: var(--soft); }
 .sn-ref, .sidenote > sup:first-child { color: var(--accent); }
-.sn-ref { cursor: pointer; }
+.sn-ref { margin-left: 0.12em; cursor: pointer; }
 .sn-toggle { position: absolute; opacity: 0; pointer-events: none; }
 .sn-toggle:focus-visible + .sn-ref { outline: 2px solid var(--accent); }
 
