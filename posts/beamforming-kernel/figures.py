@@ -1,9 +1,9 @@
 """Draws the figures of this post, with the guide's tools in ../figures/moving.py.
 
-    python3 posts/beamforming-kernel/figures.py das                         delay and sum
+    python3 posts/beamforming-kernel/figures.py das symmetry                delay and sum, and the mirrored slices
     ~/echobubbles/.venv/bin/python posts/beamforming-kernel/figures.py svd detect
 
-The second line is the tissue filter and the cutoff, which read the recordings in ~/echobubbles.
+The second line draws the tissue filter and the cutoff, which read the recordings in ~/echobubbles.
 """
 import sys, io, re, json, math, base64, pathlib
 import numpy as np
@@ -160,8 +160,43 @@ def detect():
     print(f"detect: cutoff {pool[rule]:.2f} keeps {rule+1} of {n} scores and {kept} of {len(spots)} spots, {sum(close[:kept])} near one of Aleph's,", fill("detection.html", data))
 
 
+def symmetry():
+    """Slice 3 and its mirror image, and the distance from every slice to every row of sensors. The positions are the scanner's, in mm."""
+    ROWS, SLICES = (np.arange(8)-3.5)*1.664, np.linspace(-6.656, 6.656, 13)  # every other one of the 25 slices
+    DEEP, ONE = 14, 2                                                        # the pixel, straight below a row's middle; slice 3 counts as 2 from 0
+    far = np.hypot(SLICES[:, None]-ROWS, DEEP); assert np.allclose(far, far[::-1, ::-1])
+    F = Fig(600, 350, 1); SOFT = "#8b919c"
+
+    # (a) the two slices
+    MM, CX, TOP = 17, 124, 50; X = lambda y: CX+MM*y; LOW = TOP+MM*DEEP; END = LOW+34
+    def line(x1, y1, x2, y2, color, w=1, more=""): F.add(f'<line x1="{num(x1)}" y1="{num(y1)}" x2="{num(x2)}" y2="{num(y2)}" stroke="{color}" stroke-width="{w}"{more}/>')
+    F.text(CX, 16, "(a) 8 rows of sensors", "mid")
+    for i, r in enumerate(ROWS): F.rect(X(r)-9, TOP-8, 18, 8, GREY, 1); F.text(X(r), TOP-14, i+1, "mid soft")
+    for s in SLICES: line(X(s), TOP+6, X(s), END, "#dfe1e6")
+    line(CX, TOP+2, CX, END, INK, more=' stroke-dasharray="3 4"')
+    for s, color, cls, at in ((ONE, BLUE, "hot", -22), (12-ONE, SOFT, "end soft", 22)):  # at: keeps the names clear of 1 and 13
+        for r in ROWS: line(X(SLICES[s]), LOW, X(r), TOP, color, 1.4)
+        line(X(SLICES[s]), TOP+6, X(SLICES[s]), END, color, 2.5); F.rect(X(SLICES[s])-5, LOW-5, 10, 10, "#fff", 0, extra=f' stroke="{color}" stroke-width="2"')
+        F.text(X(SLICES[s])+at, END+20, f"slice {s+1}", f"{cls} name")
+    for s in (0, 6, 12): F.text(X(SLICES[s]), END+20, s+1, "mid soft small")
+
+    # (b) every distance; the kernel works out the blue ones
+    LEFT, W, H = 306, 22, 27.5
+    def shade(v, color): u = .1+.9*(v-far.min())/(far.max()-far.min()); return "#"+"".join(f"{round(255+(c-255)*u):02x}" for c in color)
+    F.text(LEFT-4, 16, "(b) distances")
+    for s in range(13):
+        for r in range(8): F.rect(LEFT+W*s, TOP+H*r, W-1.5, H-1.5, shade(far[s, r], (47, 69, 216) if s < 6 or (s == 6 and r < 4) else (70, 74, 82)), 0)
+    for r in range(8): F.text(LEFT-10, TOP+H*r+19, r+1, "mid soft")
+    for s, cls in ((0, "small"), (ONE, ""), (6, "small"), (12-ONE, ""), (12, "small")): F.text(LEFT+W*(s+.5)-.75, TOP-8, s+1, f"mid soft {cls}")
+    for s in (ONE, 12-ONE): F.rect(LEFT+W*s-2, TOP-2, W+2.5, 8*H+2.5, "none", 0, extra=f' stroke="{INK}" stroke-width="1.5"')
+    F.text(LEFT+W*3, TOP+8*H+24, "worked out", "mid hot"); F.text(LEFT+W*10, TOP+8*H+24, "reused", "mid soft")
+    F.css.append(".small { font-size: 12px; }"); F.css.append("@media (max-width: 480px) { text { font-size: 19px; } .name { font-size: 17px; } .small { font-size: 14px; } }")
+    F.save("symmetry.svg", "A slice, its mirror image, and the distances they share, for a pixel 14 mm deep.")
+    blue = 6*8+4; print(f"symmetry: {blue} of {far.size} distances are worked out, from {far.min():.1f} to {far.max():.1f} mm")
+
+
 if __name__ == "__main__":
-    figures = [das, svd, detect]
+    figures = [das, svd, detect, symmetry]
     names = sys.argv[1:] or [d.__name__ for d in figures]
     if wrong := set(names) - {d.__name__ for d in figures}:
         sys.exit("no such figure: " + ", ".join(sorted(wrong)))

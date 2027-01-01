@@ -247,9 +247,9 @@ Sensors record at fixed moments, but an echo usually arrives between two of them
 
 #### Symmetry
 
-The sensors are laid out evenly around the center, so a slice on one side is exactly as far from its sensors as the mirrored slice is from the matching sensors on the other side. The kernel works out those distances once and uses them for both slices. A frame now took 4.4 ms [^newkernel].
+The sensors are laid out evenly around the center, so a slice on one side is exactly as far from its sensors as the mirrored slice is from the matching sensors on the other side (@fig:symmetry). The kernel works out those distances once and uses them for both slices. A frame now took 4.4 ms [^newkernel].
 
-(moving figure or something demonstrating this symmetry)
+![Mirrored slices share their distances. (a) Slices 3 and 11, and the lines from one pixel in each to the 8 rows of sensors. (b) The length of those lines for all 13 slices (across) and 8 rows (down), darker for longer. The grey half is the blue half turned around, so it never has to be worked out. The positions are real, for a pixel 14 mm deep.](symmetry.svg){#fig:symmetry}
 
 [^newkernel]: Average 4.4 ms\
     p95 5.5 ms\
