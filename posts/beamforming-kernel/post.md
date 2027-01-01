@@ -174,7 +174,7 @@ After beamforming was reduced, detection still took 2.9 ms, making it the bigges
 
 While detection already ran on the GPU, it was through `CuPy` which split it into about 130 small operations per frame. When timing the actual GPU work, it was only 0.6 ms while the other 2.3 ms went to launching the operations and waiting for the results.
 
-I replaced most of them with three Triton kernels:
+I replaced about a third of them with three Triton kernels:
 
 1. Smoothing the image and adding up the brightness of each slice
 2. Updating the background that each spot is compared to
@@ -296,12 +296,13 @@ Averaging 4.5 ms only just keeps up with the 222 Hz target: with any slow frames
 
 ### A bigger head start
 
-When reviewing the flame charts, I saw that the GPU still ran out of work while the CPU computed eigenvectors. The pipeline was already beamforming the next frame in four pieces, but the first was too small to cover that wait. Making it 40% of the frame instead of 25% brought a frame to 3.96 ms [^headstart] without changing a single detection.
+When reviewing the flame charts, I saw that the GPU still ran out of work while the CPU computed eigenvectors. The pipeline was already beamforming the next frame in four pieces, but the first was too small to cover that wait. Making it 40% of the frame instead of 25% brought a frame from 4.15 to 3.96 ms [^headstart] on Windows' high performance plan, without changing a single detection.
 
 [^headstart]: Average 3.96 ms\
     p95 5.1 ms\
     p99 6.0 ms\
-    Range 2.3–9.1 ms
+    Range 2.3–9.1 ms\
+    High performance plan (the 4.5 ms was on balanced)
 
 ### Dropping 64-bit precision
 
