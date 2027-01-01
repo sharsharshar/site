@@ -118,7 +118,7 @@ Implementing @alg:das directly in `NumPy` provides a CPU baseline for the workfl
 
 Each of the operations that was launched is called a kernel: a function that the GPU runs many times at once for different pieces of the data. A challenge with `CuPy` is that the kernels are premade, meaning that their implementation may be suboptimal for low latency. For example, every step of the math runs separately and writes its full result to memory before the new one starts.
 
-Triton is a programming language that lets you write your own kernels in Python. Each kernel takes a block of pixels, does every step of @alg:das for them, and only keeps a running sum. My first Triton kernel beamformed the same slice in 1.28 ms [^triton]. The rest of the pipeline was a mix of Triton, CuPy, and the CPU. With all 25 slices, a frame took 33.6 ms [^full]. That's about 2,000 times faster than the CPU, and still 7 times too slow.
+Triton is a programming language that lets you write your own kernels in Python. Each kernel takes a block of pixels, does every step of @alg:das for them, and only keeps a running sum. My first Triton kernel beamformed the same slice in 1.28 ms [^triton] (@fig:race). The rest of the pipeline was a mix of Triton, CuPy, and the CPU. With all 25 slices, a frame took 33.6 ms [^full]. That's about 2,000 times faster than the CPU, and still 7 times too slow.
 
 [^triton]: Average 1.28 ms\
     p95 1.5 ms\
@@ -127,17 +127,7 @@ Triton is a programming language that lets you write your own kernels in Python.
 
 [^full]: Logged once, so no p95, p99 or range
 
-(or maybe like a side by side improvement interactive visual of the cupy vs triton?)
-
-```flame
-one frame: The first full version, with all 25 slices.
-  beamforming 12.0 ms: Turns the readings into an image. About 36% of the readings add nothing.
-  filtering 8.8 ms: Removes the tissue.
-    **eigenvectors** 5.3 ms: Computes all 64 patterns, when only 13 are needed.
-  detection 8.1 ms: Finds the bubbles. Most of this is setting the cutoff.
-  upload 1.2 ms: Copies the frame to the GPU and prepares it.
-```
-: Time per stage. {#fig:stages}
+![Beamforming one slice with CuPy and with Triton, about 170 times slower than real. The slice is from Aleph Neuro, whose data this is [@aleph2026].](race.svg){#fig:race}
 
 ### Removing Waste
 
@@ -161,14 +151,6 @@ Beamforming was also spending time on sensors that added nothing. For 36% of rea
 ### Trading Accuracy for Speed
 
 After removing any extra work being done from beamforming, the next way to speed up the process was to reduce the amount that it had to beamform. Unlike the last fixes, this meant that the result would change.
-
-```flame
-beamforming: All the beamforming for one frame.
-  image 8.8 ms: Beamforms all 25 slices. Fewer slices would shrink this whole box.
-    **sine, cosine, weights** 3.1 ms: Worked out for every pixel and sensor.
-  **fine patch** 3.4 ms: Filters the raw readings again, then beamforms a small, finer patch around each bubble to refine its position.
-```
-: Beamforming time breakdown in the 20.2 ms version. The top box is an estimate from switching parts of the kernel off. {#fig:beamforming}
 
 #### Reduced Precision
 
@@ -202,11 +184,13 @@ I replaced most of them with three Triton kernels:
 2. Updating the background that each spot is compared to
 3. Scoring every pixel, keeping ones that stand out from their neighbors and writing them to a list
 
-Setting the cutoff still uses `CuPy`, but in fewer steps. The pipeline now only launches around 50 operations (@fig:operations) and detection now took 1.4 ms down from 2.9 with exactly the same detections. Along with smaller fixes to the beamforming and the filter, a frame now took 7.2 ms [^first].
+Setting the cutoff still uses `CuPy`, but in fewer steps. The pipeline now only launches around 50 operations (@fig:operations) and detection now took 1.4 ms down from 2.9 with exactly the same detections. Along with smaller fixes to the beamforming and the filter, a frame now took 7.2 ms [^first] (@fig:stages).
 
 ![Detection on the GPU for one frame, (a) before and (b) after the rewrite, on the same time scale. Blue is what the three Triton kernels took over, and pale is when the GPU sits idle. (a) still had all 25 slices, and the thinnest marks are widened to show.](operations.svg){#fig:operations}
 
 Across a single frame, the GPU now ran 65 operations instead of 179, but was still idle about half the time.
+
+![Where the time of one frame goes, (a) at first and (b) to (d) after each part of this section. Blue is what the next part goes after. The laptop was in performance mode from (b) on.](stages.html){#fig:stages}
 
 [^first]: Average 7.2 ms\
     p95 8.7 ms\
@@ -239,7 +223,16 @@ After seeing the GPU sitting idle while the CPU was working, it seemed like the 
 
 ### A new beamforming kernel
 
-Beamforming was still the biggest piece, so I rewrote its kernel around two shortcuts:
+```flame
+one frame 6.1 ms: Before the new kernel, with 13 slices.
+  **beamforming** 3.0 ms: Turns the readings into an image.
+  filtering 1.0 ms: Removes the tissue.
+  detection 0.9 ms: Finds the bubbles.
+  other 1.2 ms: Copies the frame to the GPU and refines the positions.
+```
+: Time per stage before the new kernel, one frame at a time. {#fig:half}
+
+Beamforming was still the biggest piece (@fig:half), so I rewrote its kernel around two shortcuts:
 
 #### Reading Less
 
@@ -272,7 +265,7 @@ With the frame time finally under the 4.5 ms target, I revisited the filter and 
 
 ### Checking the filter
 
-The filter has two main settings: using the previous 64 frames and removing the strongest 13 patterns. I tried 30 combinations of parameters on 20 unseen recordings, then tested the best ones on 10 more kept aside. The one that seemed the best lost most of its lead on those 10 (@fig:settings). What was left, 52% found against 50%, is small enough to be noise [^lead], so the original settings stayed.
+The filter has two main settings: using the previous 64 frames and removing the strongest 13 patterns. I tried 30 combinations of parameters on 20 unseen recordings, then tested the best ones on 10 more kept aside. The one that seemed the best, 96 frames and 15 patterns, lost most of its lead on those 10 (@fig:settings). There it found 52% against the original's 50%, a gap small enough to be noise [^lead], so the original settings stayed.
 
 ![Percent found with each combination, (a) on the 20 recordings and (b) on the 10 kept aside. Short tracks are dropped until 80% of the rest matches Aleph's, so these are lower than the found numbers elsewhere. Point at one to compare it. The original is outlined in black.](filter-settings.html){#fig:settings}
 
@@ -334,7 +327,9 @@ Every kernel launch costs the CPU time, and so does preparing the arrays it uses
     
 ### Separate tracking process
 
-Tracking only needs the list of bubbles, so it has no reason to hold up the next frame. It now runs in its own process while the pipeline moves on. At 3.10 ms [^speed], a frame is 11 times faster than in my first full version. That leaves about 1.4 ms of every frame for whatever comes next, like a model that learns to read it.
+Tracking only needs the list of bubbles, so it has no reason to hold up the next frame. It now runs in its own process while the pipeline moves on. At 3.10 ms [^speed], a frame is 11 times faster than in my first full version (@fig:speedups). That leaves about 1.4 ms of every frame for whatever comes next, like a model that learns to read it.
+
+![Time per frame after each change. Each line starts at the step before it. Blue fits the 4.5 ms budget with tracking included, and red is time spent on accuracy. The last group was measured with the laptop cooled down and on the high performance plan.](speedups.svg){#fig:speedups}
 
 ### Keeping Up
 

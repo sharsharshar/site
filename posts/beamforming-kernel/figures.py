@@ -1,12 +1,12 @@
 """Draws the figures of this post, with the guide's tools in ../figures/moving.py.
 
-    python3 posts/beamforming-kernel/figures.py das symmetry operations overlap settings     delay and sum, the mirrored slices, the two GPU timelines and the filter settings
+    python3 posts/beamforming-kernel/figures.py das race stages symmetry operations overlap settings speedups     everything but the two below
     ~/echobubbles/.venv/bin/python posts/beamforming-kernel/figures.py svd detect
 
 The second line draws the tissue filter and the cutoff, which read the recordings in ~/echobubbles.
-operations and overlap read the recordings of the GPU in ~/echobubbles/traces, and settings the results in ~/echobubbles/sweeps.
+operations and overlap read the recordings of the GPU in ~/echobubbles/traces, and race and settings the results in ~/echobubbles/sweeps.
 """
-import sys, io, re, json, math, base64, pathlib
+import sys, io, re, csv, json, math, base64, pathlib
 import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
@@ -269,8 +269,132 @@ def settings():
     print(f"filter-settings.html {size}; 64 frames and 13: {table[0][2][2]:.1f} and {table[1][2][2]:.1f}; 96 and 15: {table[0][4][1]:.1f} and {table[1][4][1]:.1f}")
 
 
+def race():
+    """CuPy and Triton filling in the same slice, which is taken from tissue-filter.html.
+    Real: the times, and CuPy's 2,048 pixels at a time. Worked out, not measured: the 40 arrays that das_gpu in gpu.py at
+    commit 4c87572 makes, 6.3 GB over the 10,626 pixels, and the 8 bytes per pixel that the Triton kernel writes."""
+    mean = {r["version"]: float(r["mean"]) for r in csv.DictReader(open(ECHO/"sweeps/rerun.csv")) if r["what"] == "beamform one slice"}
+    cupy, triton = mean["cupy, vectorized"], mean["triton, simple"]
+    picture = json.loads(re.search(r"^  const data = (.*);$", (HERE/"tissue-filter.html").read_text(encoding="utf-8"), re.M)[1])["pics"][0]
+    T, LEAD, SLOW, PW, PH, TOP, BLANK = 13, .5, 10/cupy, 285, 160, 44, "#f1f2f4"   # SLOW: seconds of film per ms, so CuPy takes 10 s
+    bands = [min(1, 2048*(i+1)/10626) for i in range(6)]
+    F = Fig(600, 262, T)
+    F.add(f'<defs><image id="slice" width="{PW}" height="{PH}" preserveAspectRatio="none" href="{picture}"/></defs>'); F.begin()
+    def side(x, name, how, wrote):
+        F.text(x, 16, name); F.text(x, 36, how, "soft"); F.add(f'<use href="#slice" x="{x}" y="{TOP}"/>'); F.rect(x, TOP+PH+10, PW, 6, BAR, 0); F.text(x, TOP+PH+38, wrote, "soft")
+    def cover(x, a, b, cls): F.rect(x-.5, TOP+PH*a, PW+1, PH*(b-a)+(1 if b < 1 else .5), BLANK, 0, cls)   # a little over, so that no edge of the picture shows
+    def bar(x, frames): F.rect(x, TOP+PH+10, PW, 6, BLUE, 0, F.anim([(s, f"transform: scaleX({v});") for s, v in frames], "linear"), f' style="transform-origin: {x}px 0"')
+
+    side(0, "CuPy", "2,048 pixels at a time", "40 steps, 6.3 GB written")
+    F.strip(PW, 16, 90, [f"{cupy*i/300:.1f} ms" for i in range(301)], LEAD, LEAD+cupy*SLOW)
+    fills, done = [(0, 0), (LEAD, 0)], 0
+    for b in bands:
+        at = LEAD+cupy*b*SLOW; cover(0, done, b, F.fade(at, .15, down=True)); fills += [(round(at-.01, 2), 1), (round(at, 2), int(b == 1))]; done = b
+    bar(0, fills+[(T, 1)])
+
+    x, end = 315, LEAD+triton*SLOW
+    side(x, "Triton", "many small blocks at once", "1 kernel, 85 KB written")
+    F.text(x+PW, 16, f"{triton:.2f} ms", "end "+F.fade(end, .1)); cover(x, 0, 1, F.fade(LEAD, triton*SLOW, down=True)); bar(x, [(0, 0), (LEAD, 0), (round(end, 2), 1), (T, 1)])
+    F.end(); F.css.append("@media (max-width: 480px) { text { font-size: 19px; } .soft { font-size: 16px; } }")
+    F.css.append("@media (prefers-reduced-motion: reduce) { * { animation-play-state: paused !important; animation-delay: -5s !important; } }")
+    F.save("race.svg", f"Beamforming one slice with CuPy and with Triton, {1000*SLOW:.0f} times slower than real. The times are measured.")
+
+
+def stages():
+    """Where the time of a frame goes in four versions: lists like the guide's ```flame blocks, where ** is what the next part cuts.
+    The times are in the logs of each version, in ~/echobubbles/thread_export/Echobubbles_Algo_Build_Progress_Review.full.md:
+    (a) lines 11677 to 11684, its fine patch being what that leaves of the 33.57 ms on line 11674, (b) 12871 to 12881,
+    (c) 13827 and 13828, (d) 16357. Not in those: launching and waiting, which is detection less the GPU's own work: 0.6 ms in (c), and in (d) the 0.42 ms that operations() adds up.
+    "other" is the upload, and from (c) on also the positions."""
+    VERSIONS = [("first full version", "33.6", """
+one frame 33.57
+  beamforming 15.53
+    image 12.03
+    fine patch 3.50
+  filtering 8.75
+    **eigenvectors** 5.33
+    matrix 2.27
+    removal 1.15
+  detection 8.14
+  other 1.15"""), ("after Removing Waste", "20.2", """
+one frame 20.64
+  beamforming 12.18
+    **image** 8.80
+    **fine patch** 3.38
+  filtering 3.46
+    eigenvectors 0.76
+    matrix 2.02
+    removal 0.68
+  detection 4.09
+  other 0.91"""), ("after Trading Accuracy for Speed", "9.8", """
+one frame 10.3
+  beamforming 3.9
+    image 3.9
+  filtering 2.1
+    eigenvectors 0.6
+    matrix 1.1
+    removal 0.4
+  detection 2.9
+    **launching, waiting** 2.3
+  other 1.4"""), ("after Rewriting Detection", "7.2", """
+one frame 7.95
+  beamforming 3.31
+    image 3.31
+  filtering 1.96
+    eigenvectors 0.53
+    matrix 1.03
+    removal 0.40
+  detection 1.36
+    launching, waiting 0.94
+  other 1.32""")]
+    NOTES = {"one frame": "The parts were timed one by one, so they add up to a little more.",
+             "beamforming": "Turns the readings into an image.",
+             "image": "It skips sensors that add nothing, then approximates sines and cosines and uses 13 slices instead of 25.",
+             "fine patch": "It moved positions by less than 0.1 mm.",
+             "filtering": "Removes the tissue.",
+             "eigenvectors": "Only the 13 that get removed, instead of all 64.",
+             "matrix": "Saves the frame and compares it with the 63 before it.",
+             "removal": "Takes the strongest patterns out of the image.",
+             "detection": "A cutoff that never recompiles, then three Triton kernels.",
+             "launching, waiting": "Only measured from (c) on. The rest of detection is the GPU working.",
+             "other": "Copies the frame to the GPU, and from (c) on also refines the positions."}
+    versions = []
+    for name, frame, text in VERSIONS:
+        boxes = moving.flame(text)
+        for i, (_, row, start, time, *_) in enumerate(boxes):                # what is on top of a box fits on it
+            inside = sum(b[3] for b in boxes if b[1] == row+1 and start-1e-6 <= b[2] < start+time-1e-6); assert inside <= time+.011, (name, boxes[i][0], inside, time)
+        versions.append(dict(name=name, frame=frame, boxes=[[n, row, round(start, 3), time, int(color == BLUE)] for n, row, start, time, color, _ in boxes]))
+    assert {b[0] for v in versions for b in v["boxes"]} == set(NOTES)
+    print("stages.html", fill("stages.html", dict(versions=versions, gone=["fine patch"], notes=NOTES)))
+
+
+def speedups():
+    """Time per frame after each change, on a log axis. The numbers are the post's own, except 4.15: the version at 4.5 ms timed again with
+    the laptop cooled down and on the high performance plan, like all that follow it (notes.md, "every step since 12-28, on high performance")."""
+    STEPS = {"Initial GPU Implementation": [("first full version", "33.6"), ("fewer eigenvectors", "26.3"), ("skipped sensors", "20.2"), ("reduced precision", "14.4"), ("fewer slices", "9.8"), ("new detection", "7.2")],
+             "Reaching Real Time": [("cheaper filter math", "6.2"), ("overlapping frames", "5.5"), ("new kernel", "4.4"), ("room for tracking", "4.1")],
+             "Improving Accuracy": [("filter and detector", "4.5")],
+             "Headroom": [("faster power plan", "4.15"), ("bigger head start", "3.96"), ("32-bit detector", "3.61"), ("cheaper launches", "3.30"), ("separate tracking", "3.10")]}
+    LEFT, ROW, HEAD = 206, 23, 30; H = 68+HEAD*len(STEPS)+ROW*sum(map(len, STEPS.values()))
+    F = Fig(600, H, 1); X = lambda ms: LEFT+336*math.log(ms/2.8)/math.log(40/2.8)
+    def line(x1, y1, x2, y2, more): F.add(f'<line x1="{num(x1)}" x2="{num(x2)}" y1="{num(y1)}" y2="{num(y2)}" {more}/>')
+    line(X(4.5), 24, X(4.5), H-30, f'stroke="{INK}" stroke-dasharray="3 4"'); F.text(X(4.5), 16, "4.5 ms, the next frame")
+    for ms, label in ((3, "3 ms"), (5, "5"), (10, "10 ms"), (20, "20"), (30, "30 ms")): line(X(ms), 30, X(ms), H-30, 'stroke="#eceef1"'); F.text(X(ms), H-8, label, "mid soft")
+    y, before, tracking = 24, None, False
+    for group, steps in STEPS.items():
+        y += HEAD; F.text(0, y-9, group)
+        for name, label in steps:
+            ms, mid = float(label), y+ROW/2; tracking |= name == "room for tracking"        # part of the frame from there on
+            color = moving.RED if before and ms > before else BLUE if tracking and ms < 4.5 else "#8f949e"
+            if before: line(X(before), mid, X(ms), mid, f'stroke="{color}" stroke-width="2" opacity=".35"')
+            F.text(LEFT-12, mid+5, name, "end soft"); F.add(f'<circle cx="{num(X(ms))}" cy="{num(mid)}" r="5.5" fill="{color}"/>'); F.text(X(max(ms, before or ms))+11, mid+5, label, "soft")
+            before = ms; y += ROW
+    F.css.append(".soft { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; } @media (max-width: 480px) { text { font-size: 17.5px; } }")
+    F.save("speedups.svg", "Time per frame after each change, against the 4.5 ms between frames.")
+
+
 if __name__ == "__main__":
-    figures = [das, svd, detect, symmetry, operations, overlap, settings]
+    figures = [das, svd, detect, race, stages, symmetry, operations, overlap, settings, speedups]
     names = sys.argv[1:] or [d.__name__ for d in figures]
     if wrong := set(names) - {d.__name__ for d in figures}:
         sys.exit("no such figure: " + ", ".join(sorted(wrong)))

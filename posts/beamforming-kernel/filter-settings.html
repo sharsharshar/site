@@ -4,9 +4,10 @@
 .sweep h6 { margin: 0 0 0.35rem; font: inherit; color: #1a1a1a; text-align: center; }
 .sweep .grid { display: grid; grid-template-columns: 2rem repeat(6, minmax(0, 1fr)); gap: 3px; }
 .sweep .grid span { display: flex; align-items: center; justify-content: center; } .sweep .grid .lit { color: #2f45d8; } .sweep .grid i { font-style: normal; }
-.sweep .grid button { height: 2.1rem; padding: 0; border: 0; font: inherit; color: var(--t); background: var(--c); cursor: pointer; outline: 0 solid #2f45d8; outline-offset: 1px; }
+.sweep .grid button { height: 2.1rem; padding: 0; border: 0; font: inherit; color: var(--t); background: var(--c); cursor: pointer; outline: 0 solid #2f45d8; }
 .sweep .grid .first { box-shadow: inset 0 0 0 1.5px #1a1a1a; }
-.sweep .grid .on { outline-width: 1.5px; }
+.sweep .grid .on { position: relative; z-index: 1; outline-width: 3px; box-shadow: inset 0 0 0 2px #fff; }
+.sweep .grid .first.on { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3.5px #1a1a1a; }
 .sweep .axis { margin-top: 0.3rem; text-align: center; }
 .sweep p { min-height: 2.9rem; margin: 0.6rem 0 0; font-size: 0.9rem; line-height: 1.45rem; } .sweep p b { font-weight: normal; color: #2f45d8; }
 @media (max-width: 40rem) { .sweep { font-size: 0.72rem; } .sweep .two { gap: 0.9rem; } .sweep .grid { grid-template-columns: 1.3rem repeat(6, minmax(0, 1fr)); gap: 2px; } .sweep .grid button { height: 1.9rem; } .sweep .grid i { display: none; } .sweep p { min-height: 4.4rem; } }

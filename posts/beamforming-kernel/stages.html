@@ -1,0 +1,47 @@
+<style>
+.versions { max-width: 42rem; margin: 0 auto; text-align: left; font-size: 0.85rem; line-height: 1.4rem; font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
+.versions h6 { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; margin: 0 0 0.2rem; font: inherit; color: #1a1a1a; }
+.versions h6 i { font-style: normal; color: #2f45d8; }
+.versions .stack { position: relative; margin-bottom: 1rem; }
+.versions button { position: absolute; box-sizing: border-box; height: 1.4rem; margin: 0; padding: 0 0.25rem; border: solid #fff; border-width: 1px 1px 0 0; border-radius: 0; background: var(--grey); color: #1a1a1a; font: inherit; font-size: 0.8rem; line-height: 1.3rem; text-align: left; white-space: nowrap; overflow: hidden; cursor: pointer; outline: none; }
+.versions button.key { background: #2f45d8; color: #fff; }
+.versions.follow button.key { background: #cfd6f8; color: #1a1a1a; }
+.versions button.on, .versions.follow button.on { background: #2f45d8; color: #fff; }
+.versions [hidden] { display: none; }
+.versions b { font-weight: normal; }
+.versions button span { opacity: 0.65; }
+.versions b:not([hidden]) + span { margin-left: 0.3rem; }
+.versions p { margin: 0; min-height: 2.9rem; font-size: 0.9rem; line-height: 1.45rem; }
+.versions p b { color: #2f45d8; }
+@media (max-width: 40rem) { .versions button { padding: 0 0.12rem; font-size: 0.72rem; } .versions p { min-height: 5.8rem; } }
+</style>
+<div class="versions"></div>
+<script>
+(() => {
+  const data = {"versions":[{"name":"first full version","frame":"33.6","boxes":[["one frame",0,0,33.57,0],["beamforming",1,0,15.53,0],["image",2,0,12.03,0],["fine patch",2,12.03,3.5,0],["filtering",1,15.53,8.75,0],["eigenvectors",2,15.53,5.33,1],["matrix",2,20.86,2.27,0],["removal",2,23.13,1.15,0],["detection",1,24.28,8.14,0],["other",1,32.42,1.15,0]]},{"name":"after Removing Waste","frame":"20.2","boxes":[["one frame",0,0,20.64,0],["beamforming",1,0,12.18,0],["image",2,0,8.8,1],["fine patch",2,8.8,3.38,1],["filtering",1,12.18,3.46,0],["eigenvectors",2,12.18,0.76,0],["matrix",2,12.94,2.02,0],["removal",2,14.96,0.68,0],["detection",1,15.64,4.09,0],["other",1,19.73,0.91,0]]},{"name":"after Trading Accuracy for Speed","frame":"9.8","boxes":[["one frame",0,0,10.3,0],["beamforming",1,0,3.9,0],["image",2,0,3.9,0],["filtering",1,3.9,2.1,0],["eigenvectors",2,3.9,0.6,0],["matrix",2,4.5,1.1,0],["removal",2,5.6,0.4,0],["detection",1,6.0,2.9,0],["launching, waiting",2,6.0,2.3,1],["other",1,8.9,1.4,0]]},{"name":"after Rewriting Detection","frame":"7.2","boxes":[["one frame",0,0,7.95,0],["beamforming",1,0,3.31,0],["image",2,0,3.31,0],["filtering",1,3.31,1.96,0],["eigenvectors",2,3.31,0.53,0],["matrix",2,3.84,1.03,0],["removal",2,4.87,0.4,0],["detection",1,5.27,1.36,0],["launching, waiting",2,5.27,0.94,0],["other",1,6.63,1.32,0]]}],"gone":["fine patch"],"notes":{"one frame":"The parts were timed one by one, so they add up to a little more.","beamforming":"Turns the readings into an image.","image":"It skips sensors that add nothing, then approximates sines and cosines and uses 13 slices instead of 25.","fine patch":"It moved positions by less than 0.1 mm.","filtering":"Removes the tissue.","eigenvectors":"Only the 13 that get removed, instead of all 64.","matrix":"Saves the frame and compares it with the 63 before it.","removal":"Takes the strongest patterns out of the image.","detection":"A cutoff that never recompiles, then three Triton kernels.","launching, waiting":"Only measured from (c) on. The rest of detection is the GPU working.","other":"Copies the frame to the GPU, and from (c) on also refines the positions."}};
+  const root = document.currentScript.previousElementSibling, ROW = 1.4, ms = v => (Math.round(v * 10 + 1e-6) / 10).toFixed(1);
+  const width = Math.max(...data.versions.map(v => v.boxes[0][3]));  // every version on the scale of the longest
+  root.innerHTML = data.versions.map((v, i) => `<h6><span>(${'abcd'[i]}) ${v.name}</span><i>${v.boxes.filter(b => b[4]).map(b => b[0]).join(' and ')}</i></h6><div class="stack" style="height: ${ROW * (1 + Math.max(...v.boxes.map(b => b[1])))}rem">` +
+    v.boxes.map(([name, row, start, time, key], k) => { const shown = k ? ms(time) : v.frame;
+      return `<button data-name="${name}"${key ? ' class="key"' : ''} style="left: ${100 * start / width}%; width: ${100 * time / width}%; bottom: ${ROW * row}rem;${key ? '' : ` --grey: hsl(0 0% ${80 + 4 * row}%)`}" aria-label="${name}, ${shown} ms"><b>${name}</b><span>${shown}${k ? '' : ' ms'}</span></button>`; }).join('') + '</div>').join('') + '<p></p>';
+  const buttons = [...root.querySelectorAll('button')], text = root.querySelector('p');
+  const fit = () => buttons.forEach(b => {  // name and time, or only the name, or only the time, or neither
+    const [name, time] = b.children, tight = () => b.scrollWidth > b.clientWidth;
+    name.hidden = time.hidden = false; b.style.padding = '';
+    if (tight()) time.hidden = true;
+    if (tight()) { name.hidden = true; time.hidden = false; }
+    if (tight()) { time.hidden = true; b.style.padding = 0; }
+  });
+  const follow = name => {
+    root.classList.toggle('follow', !!name);
+    buttons.forEach(b => b.classList.toggle('on', b.dataset.name === name));
+    if (!name) return text.textContent = 'point at a box, or tap it, to follow it through the versions';
+    const boxes = data.versions.map(v => [v, v.boxes.find(b => b[0] === name)]), times = boxes.slice(boxes.findIndex(x => x[1]));
+    const last = times.findLastIndex(x => x[1]);
+    text.innerHTML = `<b>${name}:</b> ` + times.slice(0, last + 1).map(([v, b]) => b[1] ? ms(b[3]) : v.frame).join(', then ') + ' ms' + (data.gone.includes(name) ? ', then gone' : '') + '. ' + data.notes[name];
+  };
+  for (const b of buttons) for (const e of ['pointerenter', 'focus', 'click']) b.addEventListener(e, () => follow(b.dataset.name));
+  root.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') follow(); });
+  follow(); fit(); new ResizeObserver(fit).observe(root); document.fonts.ready.then(fit);
+})();
+</script>
