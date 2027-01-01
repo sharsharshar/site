@@ -226,7 +226,7 @@ body:not(.paper) .kind { grid-column: 3; font-size: 0.9rem; color: var(--muted);
 
 .sidenote { display: block; margin: 0.6rem 0 0.6rem 1rem; padding-left: 0.75rem; border-left: 2px solid var(--rule); font-size: 0.85rem; line-height: 1.45; color: var(--soft); }
 .sn-ref, .sidenote > sup:first-child { color: var(--accent); }
-.sidenote > sup:first-child { vertical-align: 0.12em; } /* level with the middle of its line */
+.sidenote > sup:first-child { font-size: 0.75em; vertical-align: 0.24em; } /* level with the middle of its line; 3, 4, 5, 7 and 9 hang low in this font, so it sits a little high for the rest */
 .sn-ref { margin-left: 0.12em; cursor: pointer; }
 .sn-toggle { position: absolute; opacity: 0; pointer-events: none; }
 .sn-toggle:focus-visible + .sn-ref { outline: 2px solid var(--accent); }
