@@ -1,5 +1,5 @@
 ---
-title: "Towards real-time modalities for brain interfacing"
+title: "Novel real-time brain interfaces"
 date: 2026-12-08
 type: writeup
 author:
@@ -68,7 +68,7 @@ Beamforming provides an image that's still mostly tissue, so it takes a few more
 
 As mentioned in the aside, tissue looks almost the same from frame to frame while bubbles move. I use singular value decomposition (SVD) to split the past frames into patterns, ordered from strongest to weakest (@fig:svd). The strongest are mostly tissue, so the first version removes the top 13 [^filter].
 
-![The last 64 frames as a matrix $M$, split by singular value decomposition: $M = U \Sigma V^H$. The columns of $U$ are the patterns, $\Sigma$ is how strong each one is, and the rows of $V^H$ are how much of each is in every frame. Drag along the bars to take out the strongest. Circles mark bubbles tracked by Aleph Neuro, whose data this is [@aleph2026].](tissue-filter.html){#fig:svd}
+![The last 64 frames as a matrix $M$, split by singular value decomposition: $M = U \Sigma V^H$. The columns of $U$ are the patterns, $\Sigma$ is how strong each one is, and the rows of $V^H$ are how much of each is in every frame. Drag along the bars to take out the strongest. Circles mark bubbles Aleph tracked.](tissue-filter.html){#fig:svd}
 
 Aleph's pipeline can look at the full recording at once. In real time, the rest of the scan hasn't happened yet, so mine only uses the last 64 frames, about 0.3 seconds.
 
@@ -78,7 +78,7 @@ Aleph's pipeline can look at the full recording at once. In real time, the rest 
 
 With tissue gone, bubbles show up as bright spots, but so does some of the noise. The pipeline identifies bubbles by scoring each spot by how far it stands out from the background, keeping ones above a cutoff. Bubbles tend to score high, while noise scores low. Like the filter, this only uses past frames: the background is a running average and the cutoff is derived from taking all the scores from the last 64 frames and sorting them from highest to lowest. This gives a curve with a few high scores that drop into a long tail of noise, and the cutoff is the sharpest bend after the top 5% of scores, which in practice is almost always right at 5% (@fig:detect) [^cutoff]. The pipeline then links spots from frame to frame to get each bubble's path. A track needs at least 5 detections to count, which gets rid of most one-off noise.
 
-![Spots in the newest frame, scored by how far they stand out. The curve is the 1,000 highest scores from the last 64 frames, and its dots are the spots in this frame, with the highest shown close up. Drag along it to move the cutoff; the small mark is where the pipeline puts it. Circles are the spots above it. Data from Aleph Neuro [@aleph2026].](detection.html){#fig:detect}
+![Spots in the newest frame, scored by how far they stand out. The curve is the 1,000 highest scores from the last 64 frames, and its dots are the spots in this frame, with the highest shown close up. Drag along it to move the cutoff; the small mark is where the pipeline puts it. Circles are the spots above it.](detection.html){#fig:detect}
 
 [^cutoff]: Tested on one slice of three recordings, this found 69% of the positions Aleph tracked, compared to 70% with their full-recording detector. The final pipeline updates the cutoff every 4th frame to save time.
 
@@ -123,7 +123,7 @@ Triton is a programming language that lets you write your own kernels in Python.
 
 [^full]: Logged once, so no p95, p99 or range
 
-![Beamforming one slice with CuPy and with Triton, about 170 times slower than real. The slice is from Aleph Neuro, whose data this is [@aleph2026].](race.svg){#fig:race}
+![Beamforming one slice with CuPy and with Triton, about 170 times slower than real.](race.svg){#fig:race}
 
 ### Removing Waste
 
