@@ -1,10 +1,10 @@
 """Draws the figures of this post, with the guide's tools in ../figures/moving.py.
 
-    python3 posts/beamforming-kernel/figures.py das symmetry operations overlap     delay and sum, the mirrored slices, and the two GPU timelines
+    python3 posts/beamforming-kernel/figures.py das symmetry operations overlap settings     delay and sum, the mirrored slices, the two GPU timelines and the filter settings
     ~/echobubbles/.venv/bin/python posts/beamforming-kernel/figures.py svd detect
 
 The second line draws the tissue filter and the cutoff, which read the recordings in ~/echobubbles.
-operations and overlap read the recordings of the GPU in ~/echobubbles/traces.
+operations and overlap read the recordings of the GPU in ~/echobubbles/traces, and settings the results in ~/echobubbles/sweeps.
 """
 import sys, io, re, json, math, base64, pathlib
 import numpy as np
@@ -250,8 +250,27 @@ def overlap():
     print("overlap.html", fill("overlap.html", dict(end=END, runs=[run("7_one_frame_at_a_time_step.json", False), run("5_even_pieces_step_ahead.json", True)])))
 
 
+def settings():
+    """Found for 30 settings of the filter, on the 20 recordings they were tried on and the 10 kept aside: fills in the data line of filter-settings.html"""
+    import csv
+    LENGTHS, WINDOWS, AT64 = (5, 6, 7, 8, 10, 12, 14, 17, 20), (32, 48, 64, 80, 96), (8, 10, 13, 16, 19, 22)
+    removed = [[round(c*w/64) for c in AT64] for w in WINDOWS]
+    sums = {}                                                                # track points added up over recordings, for each shortest track allowed
+    for r in csv.DictReader(open(ECHO/"sweeps"/"filter.csv")):
+        if r["setup"] == "grid" and r["from_frame"] == "96":
+            at = sums.setdefault((r["part"], int(r["window"]), int(r["removed"])), np.zeros((len(LENGTHS), 4)))
+            at[LENGTHS.index(int(r["min_track_length"]))] += [float(r[k] or 0) for k in ("their_points_found", "their_points", "our_points_near", "our_points")]
+    def found(at, near=.8):                                                  # percent found once short tracks are dropped until 80% of ours is near theirs
+        f, n = at[:, 0]/at[:, 1], at[:, 2]/np.maximum(at[:, 3], 1)
+        i = next((i for i, v in enumerate(n) if v >= near), None)
+        return 0. if i is None else 100*f[0] if i == 0 else 100*(f[i-1]+(near-n[i-1])/(n[i]-n[i-1])*(f[i]-f[i-1]))
+    table = [[[round(float(found(sums[part, w, c])), 3) for c in cs] for w, cs in zip(WINDOWS, removed)] for part in ("pool", "locked")]
+    size = fill("filter-settings.html", dict(windows=WINDOWS, removed=removed, share=[round(100*c/64) for c in AT64], found=table))
+    print(f"filter-settings.html {size}; 64 frames and 13: {table[0][2][2]:.1f} and {table[1][2][2]:.1f}; 96 and 15: {table[0][4][1]:.1f} and {table[1][4][1]:.1f}")
+
+
 if __name__ == "__main__":
-    figures = [das, svd, detect, symmetry, operations, overlap]
+    figures = [das, svd, detect, symmetry, operations, overlap, settings]
     names = sys.argv[1:] or [d.__name__ for d in figures]
     if wrong := set(names) - {d.__name__ for d in figures}:
         sys.exit("no such figure: " + ", ".join(sorted(wrong)))

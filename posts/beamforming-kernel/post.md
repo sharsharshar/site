@@ -235,7 +235,7 @@ After seeing the GPU sitting idle while the CPU was working, it seemed like the 
     p99 7.2 ms\
     Range 4.1–10.8 ms
 
-![Four frames on the GPU, (a) one at a time and (b) overlapping. A pale bar runs from when a frame arrives until its positions are out. Point at a frame to follow it. Both use the new kernel from the next section.](overlap.html){#fig:overlap}
+![Four frames on the GPU, (a) one at a time and (b) overlapping. A pale bar runs from when a frame arrives until its positions are out. Point at a frame to follow it.](overlap.html){#fig:overlap}
 
 ### A new beamforming kernel
 
@@ -272,10 +272,11 @@ With the frame time finally under the 4.5 ms target, I revisited the filter and 
 
 ### Checking the filter
 
-The filter has two main settings: using the previous 64 frames and removing the strongest 13 patterns. I tried 30 combinations of parameters on 20 unseen recordings, then tested the best ones on 10 more kept aside. The one that seemed the best lost most of its lead on those 10, so the original settings stayed.
+The filter has two main settings: using the previous 64 frames and removing the strongest 13 patterns. I tried 30 combinations of parameters on 20 unseen recordings, then tested the best ones on 10 more kept aside. The one that seemed the best lost most of its lead on those 10 (@fig:settings). What was left, 52% found against 50%, is small enough to be noise [^lead], so the original settings stayed.
 
-(hoverable heatmap might be good here?)
-(heatmap: found for each window and number of patterns. data: `echobubbles/sweeps/filter.csv`)
+![Percent found with each combination, (a) on the 20 recordings and (b) on the 10 kept aside. Short tracks are dropped until 80% of the rest matches Aleph's, so these are lower than the found numbers elsewhere. Point at one to compare it. The original is outlined in black.](filter-settings.html){#fig:settings}
+
+[^lead]: A lead of 1.9 points, but with a different 10 recordings it could be anywhere from 3 points behind to 6 ahead (95% interval)
 
 ### Recordings with high tissue motion
 
