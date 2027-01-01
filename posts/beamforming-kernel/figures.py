@@ -1,10 +1,10 @@
 """Draws the figures of this post, with the guide's tools in ../figures/moving.py.
 
-    python3 posts/beamforming-kernel/figures.py das symmetry operations     delay and sum, the mirrored slices, and detection on the GPU
+    python3 posts/beamforming-kernel/figures.py das symmetry operations overlap     delay and sum, the mirrored slices, and the two GPU timelines
     ~/echobubbles/.venv/bin/python posts/beamforming-kernel/figures.py svd detect
 
 The second line draws the tissue filter and the cutoff, which read the recordings in ~/echobubbles.
-operations reads the GPU timelines in ~/echobubbles/traces.
+operations and overlap read the recordings of the GPU in ~/echobubbles/traces.
 """
 import sys, io, re, json, math, base64, pathlib
 import numpy as np
@@ -224,8 +224,34 @@ def operations():
     for name, ops in (("before", before), ("after", after)): print(f"operations: {name} {len(ops)} ({sum(n in KERNELS or n == 'replaced' for *_, n in ops)} blue), {long(ops):.2f} ms long, busy for {sum(d for _, d, _ in ops):.2f} ms", {name: f"{d*1e3:.0f} us" for _, d, name in ops if name in KERNELS})
 
 
+def overlap():
+    """Four frames on the GPU, one at a time and overlapping, from two PyTorch profiler recordings: fills in the data line of overlap.html"""
+    END = 16.6                                                               # ms to show, until frame 3 is done in both
+    NEW = ("cupy_mean", "cupy_subtract__complex64", "upsample_kernel", "cupy_copy__float32_float32", "das_grid_kernel")  # the frame that just came in
+    def run(name, ahead):
+        ev = json.loads((ECHO/"traces"/name).read_text())["traceEvents"]
+        gpu = sorted((e for e in ev if e.get("ph") == "X" and e.get("cat") in ("kernel", "gpu_memcpy", "gpu_memset")), key=lambda e: e["ts"])
+        call, arrived, ops, filtered = -1, [], [], True
+        for e in gpu:
+            arrives = "HtoD" in e["name"] and e["dur"] > 100                 # the raw frame is the only big copy
+            if arrives: call += 1; arrived.append(e["ts"]); filtered = False
+            new = arrives or e["name"].startswith(NEW)                       # step_ahead does these for the new frame and the rest for the one before
+            step = 1 if e["name"].startswith(("das", "cupy_copy__float32")) else 0 if new else 3 if filtered else 2  # copy in, beamform, filter, detect
+            ops.append([call if new or not ahead else call-1, step, e["ts"], e["dur"]])
+            filtered = filtered or e["name"].startswith("weighted_sum")
+        ops = [[f, s, round((a-arrived[1])/1e3, 3), round(d/1e3, 3)] for f, s, a, d in ops if a >= arrived[1]]
+        blocks = []                                                          # one per step, split where the GPU turns to another frame or waits for the CPU
+        for f, s, a, d in ops:
+            last = next((b for b in reversed(blocks) if b[0] == f), None)
+            if last and last[1] == s and a-last[3] < .4 and not any(g != f and last[3] <= t < a for g, _, t, _ in ops): last[3] = max(last[3], round(a+d, 3))
+            else: blocks.append([f, s, a, round(a+d, 3)])
+        busy = sum(min(a+d, END)-a for _, _, a, d in ops if a < END); print(f"overlap: {name} idle {1-busy/END:.0%}, {len(blocks)} blocks, frames", {f: (min(b[2] for b in blocks if b[0] == f), max(b[3] for b in blocks if b[0] == f)) for f in (1, 2, 3, 4)})
+        return dict(ops=[[f, a, d] for f, _, a, d in ops if a < END], blocks=[b for b in blocks if b[0] < 5])
+    print("overlap.html", fill("overlap.html", dict(end=END, runs=[run("7_one_frame_at_a_time_step.json", False), run("5_even_pieces_step_ahead.json", True)])))
+
+
 if __name__ == "__main__":
-    figures = [das, svd, detect, symmetry, operations]
+    figures = [das, svd, detect, symmetry, operations, overlap]
     names = sys.argv[1:] or [d.__name__ for d in figures]
     if wrong := set(names) - {d.__name__ for d in figures}:
         sys.exit("no such figure: " + ", ".join(sorted(wrong)))

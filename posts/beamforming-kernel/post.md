@@ -228,14 +228,14 @@ Not everything belongs on the GPU [^eigen]. The filter's 64 x 64 matrix is too s
 
 ### Overlapping frames
 
-After seeing the GPU sitting idle while the CPU was working, it seemed like the beamforming needed to be pipelined to an extent. Now the GPU starts beamforming the next frame in those gaps, which brought a frame to 5.5 ms [^overlap]. The cost is delay: positions come out one frame later, about 11 ms after a frame arrives instead of 6. 
+After seeing the GPU sitting idle while the CPU was working, it seemed like the beamforming needed to be pipelined to an extent. Now the GPU starts beamforming the next frame in those gaps (@fig:overlap), which brought a frame to 5.5 ms [^overlap]. The cost is delay: positions come out one frame later, about 11 ms after a frame arrives instead of 6. 
 
 [^overlap]: Average 5.5 ms\
     p95 6.3 ms\
     p99 7.2 ms\
     Range 4.1–10.8 ms
 
-(gpu timelines 7 and 5 able to hover, same time scale: one frame at a time then overlapping)
+![Four frames on the GPU, (a) one at a time and (b) overlapping. A pale bar runs from when a frame arrives until its positions are out. Point at a frame to follow it. Both use the new kernel from the next section.](overlap.html){#fig:overlap}
 
 ### A new beamforming kernel
 
