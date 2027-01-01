@@ -36,9 +36,9 @@ To work towards this goal, I built a pipeline that turns raw ultrasound into mov
 
 Ultrasound works by sending out an acoustic pulse that's then reflected back into the source by the internal structures of whatever you're ultrasounding. The output of the ultrasound machine (in this case the Butterfly chip) is a set of recordings that encode what each ultrasound sensor heard over time after it sent out the pulse. There are many ways to turn this into an image, but the method I use is referred to as delay and sum beamforming.
 
-(some sort of moving picture of ultrasound going through a skull; visual demonstration of delay and sum?)
+![Delay and sum for two pixels: one on a bubble, one with nothing in it. An echo from the bubble reaches each sensor at a slightly different time. Shifted by the delays for the bubble's pixel, the echoes line up and add to a large sum. Shifted by the delays for the empty pixel, they don't. Nine sensors are drawn, spread across a row of 134, and the echoes are drawn, not recorded.](delay-and-sum.svg){#fig:das}
 
-Delay and sum works by "guessing"; you select a pixel and then work backwards to see when an echo from that spot would have reached each sensor. When you read each sensor's signal at that moment and add them up, you can tell if a structure exists there or not by seeing if the sum is a large value. In the case where there isn't anything there, the sensor readings should mostly cancel out yielding a low sum. Algorithmically, it looks like this
+Delay and sum works by "guessing"; you select a pixel and then work backwards to see when an echo from that spot would have reached each sensor. When you read each sensor's signal at that moment and add them up, you can tell if a structure exists there or not by seeing if the sum is a large value. In the case where there isn't anything there, the sensor readings should mostly cancel out yielding a low sum (@fig:das). Algorithmically, it looks like this
 
 ```algorithm
 input: s_{a,n}, the complex (IQ) signal at sensor n after pulse a
@@ -70,9 +70,9 @@ Beamforming provides an image that's still mostly tissue, so it takes a few more
 
 #### Filtering out tissue
 
-As mentioned in the aside, tissue looks almost the same from frame to frame while bubbles move. I use singular value decomposition (SVD) to split the past frames into patterns, ordered from strongest to weakest. The strongest are mostly tissue, so the first version removes the top 13 [^filter].
+As mentioned in the aside, tissue looks almost the same from frame to frame while bubbles move. I use singular value decomposition (SVD) to split the past frames into patterns, ordered from strongest to weakest (@fig:svd). The strongest are mostly tissue, so the first version removes the top 13 [^filter].
 
-[either moving or still visual of svd?]
+![The last 64 frames as a matrix $M$, split by singular value decomposition: $M = U \Sigma V^H$. The columns of $U$ are the patterns, $\Sigma$ is how strong each one is, and the rows of $V^H$ are how much of each is in every frame. Drag along the bars to take out the strongest. Circles mark bubbles tracked by Aleph Neuro, whose data this is [@aleph2026].](tissue-filter.html){#fig:svd}
 
 Aleph's pipeline can look at the full recording at once. In real time, the rest of the scan hasn't happened yet, so mine only uses the last 64 frames, about 0.3 seconds.
 
