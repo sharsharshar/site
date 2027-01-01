@@ -5,15 +5,11 @@ type: writeup
 author:
   - Vikshar Rajesh
 description: Real-time Triton kernels for beamforming and bubble detection for transcranial ultrasound localization microscopy data
-hero: tbd
-hero-alt: alt tbd
+hero: hero.html
+hero-alt: Thousands of short trails left by bubbles, adding up to the blood vessels of a brain.
 bibliography: refs.bib
 draft: true
 ---
-
-for the hero: some type of real time visualization of the beamforming/bubble tracking with real data? don't know what that would require
-
-(one idea: hero: ~12 s looping video. 1. faint head outline and probe, pulses go in, a box lights up (drawn) -> 2. inside the box, one real frame: tissue fades, bubbles appear -> 3. bubbles leave trails that build up into the vessels, with a counter of frames and ms per frame against 4.5. data: our tracks from all 216 recordings in `echobubbles/sample_ultratrace.h5`, `pipeline.py` + `tracker.py`)
 
 *This work is based off of Aleph Neuro's [work](https://alephneuro.com/blog/ultrasound-brain) on non-invasive imaging of the brain utilizing ultrasound. The results from this work would not be possible without the data shared by Aleph.*
 

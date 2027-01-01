@@ -10,7 +10,8 @@
 --                 stylesheet, and links to itself so it opens full size
 --   algorithms    a ```algorithm block is pseudocode, one step to a line
 --   flame graphs, rooflines, results   a ```flame, ```roofline or ```results block is a figure written as a list
---   small programs   an image ending in .html is put in the page as it is, as a figure
+--   small programs   an image ending in .html is put in the page as it is, as a figure;
+--                 so is a `hero:` ending in .html, at the top of the post
 --   figures, tables, algorithms and labelled $$ equations are numbered
 --   @fig:x  @tbl:x  @alg:x  @eq:x  @sec:heading-id   become links to them
 --   [@key]        citations, from the post's `bibliography:` file
@@ -538,6 +539,9 @@ function Pandoc(doc)
   -- an opening graphic that is a video needs a different tag in the template
   local hero = doc.meta.hero and pandoc.utils.stringify(doc.meta.hero) or ""
   doc.meta["hero-video"] = hero:match("%.mp4$") ~= nil or hero:match("%.webm$") ~= nil
+  if hero:match("%.html$") then                                            -- a small program goes in the page as it is
+    local _, code = pandoc.mediabag.fetch(hero); doc.meta["hero-html"] = pandoc.RawInline("html", code)
+  end
 
   local top = 6
   doc:walk { Header = function(h) top = math.min(top, h.level) end }

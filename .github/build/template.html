@@ -28,7 +28,9 @@ $if(links)$
 $endif$
 $if(hero)$
 <figure class="hero">
-$if(hero-video)$
+$if(hero-html)$
+$hero-html$
+$elseif(hero-video)$
 <video src="$hero$" autoplay loop muted playsinline></video>
 $else$
 <img src="$hero$" alt="$if(hero-alt)$$hero-alt$$endif$">
