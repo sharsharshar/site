@@ -1,6 +1,6 @@
 ---
 title: "Towards novel brain interfaces"
-date: 2026-12-08
+date: 2026-12-31
 type: writeup
 author:
   - Vikshar Rajesh
@@ -8,12 +8,12 @@ description: Real-time Triton kernels for beamforming and bubble detection for t
 hero: hero.html
 hero-alt: Thousands of short trails left by bubbles, adding up to the blood vessels of a brain.
 bibliography: refs.bib
-draft: true
+draft: false
 ---
 
 *This work is based off of Aleph Neuro's [work](https://alephneuro.com/blog/ultrasound-brain) on non-invasive imaging of the brain utilizing ultrasound. The results from this work would not be possible without the data shared by Aleph.*
 
-Every thought moves blood. When neurons fire, blood flow around them rises, which is called the hemodynamic response [@attwell2002], so a system that can follow blood can follow brain activity. Ultrasound can do this across a large part of the brain, in fine detail, without surgery or an MRI machine [@aleph2026]. That makes it an exciting candidate for a general-purpose mind interface.
+Every thought moves blood. When neurons fire, blood flow around them rises, which is called the hemodynamic response [@attwell2002]. This means a system that can follow blood can follow brain activity. Ultrasound can do this across a large part of the brain, in fine detail, without surgery or an MRI machine [@aleph2026]. That makes it an exciting candidate for a general-purpose mind interface.
 
 This summer, Aleph Neuro shared what is, to their knowledge, the most detailed vascular image of a living human brain [@aleph2026]. Through an intact skull, you can observe the blood flow through vessels within the brain. This was achieved by injecting sulfur hexafluoride contrast agents (tiny gas bubbles) into the bloodstream and subsequently imaging the brain using the Butterfly ultrasound-on-a-chip [@rothberg2021]. While this is an amazing step forward, the image was only created by beamforming the raw ultrasound data after a full scan was completed. That works for a picture, but not for an interface. An interface needs to see blood move as it happens, not after the scan is over.
 
