@@ -358,4 +358,6 @@ With this work, it can. While blood takes seconds to respond to neurons, the pip
 
 Next steps would entail running the pipeline on live ultrasound data, streaming straight from the probe with a person on the other end. A desktop-grade GPU would leave more room in every frame: to bring back the skipped slices, use finer pixels, and run other algorithms alongside the pipeline.
 
-That opens the door to decoding, and I'm excited to see where this goes next. Models can already reconstruct what someone is looking at from their brain activity [@scotti2023], but it takes an MRI machine. Ultrasound has been used to decode which way a monkey was about to move [@norman2021], with part of the skull opened. This pipeline could give a model a live view of blood moving through the brain, from a probe about the size of a smartphone. It could learn what that movement means and possibly lead towards what @aleph2026 calls a *telepathic future*.
+That opens the door to decoding. Models can already reconstruct what someone is looking at from their brain activity [@scotti2023], but it takes an MRI machine. Ultrasound has been used to decode which way a monkey was about to move [@norman2021], with part of the skull opened. This pipeline could give a model a live view of blood moving through the brain, from a probe about the size of a smartphone. It could learn what that movement means and possibly lead towards a *telepathic future* [@aleph2026].
+
+I'm excited to see where this goes next.
