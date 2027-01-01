@@ -1,6 +1,10 @@
 """Draws the still figures of the guide: python3 stills.py (needs matplotlib)."""
+import base64
 import colorsys
+import html
+import io
 import pathlib
+import re
 
 import matplotlib
 matplotlib.use("svg")
@@ -8,7 +12,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch, Rectangle
-from PIL import Image  # installed along with matplotlib
+from fontTools import subset  # this and PIL are installed along with matplotlib
+from fontTools.ttLib import TTFont
+from PIL import Image
 
 from moving import flame, flame_block, place  # reads a flame graph's list, and says which folder a figure goes in
 
@@ -18,16 +24,34 @@ plt.rcParams.update({
     "font.family": "cmr10", "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True,
     "font.size": 11, "axes.labelsize": 11, "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 10,
     "axes.linewidth": 0.7, "lines.linewidth": 1.4, "xtick.direction": "in", "ytick.direction": "in",
-    "xtick.top": True, "ytick.right": True, "legend.frameon": False, "svg.hashsalt": "figures",
+    "xtick.top": True, "ytick.right": True, "legend.frameon": False, "svg.hashsalt": "figures", "svg.fonttype": "none",
 })
 INK, GREY, SOFT, BLUE, RED = "#1a1a1a", "#666666", "#dfe2e6", "#2f45d8", "#c8452f"
 BLUES = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#c3cbf5", BLUE, "#141f6b"])
 PALE_BLUES = LinearSegmentedColormap.from_list("pale", ["#eceffc", "#c3cbf5", BLUE])
 
 
+def embedded(name, letters):
+    """One of LaTeX's fonts, cut down to some letters, as a rule for a stylesheet."""
+    font = TTFont(pathlib.Path(matplotlib.get_data_path()) / f"fonts/ttf/{name}.ttf", recalcTimestamp=False)
+    keep = subset.Subsetter(subset.Options(layout_features=["*"], notdef_outline=True, hinting=False))
+    keep.populate(text=letters)
+    keep.subset(font)
+    font.flavor, file = "woff", io.BytesIO()
+    font.save(file)
+    data = base64.b64encode(file.getvalue()).decode()
+    return f"@font-face {{ font-family: {name}; src: url(data:font/woff;base64,{data}); }}"
+
+
 def save(name):
-    plt.savefig(place(name), metadata={"Date": None})
+    drawing = io.StringIO()
+    plt.savefig(drawing, format="svg", metadata={"Date": None})
     plt.close()
+    # the words are text, which a browser draws more cleanly than shapes, and a figure has to bring its own fonts
+    drawing = drawing.getvalue()
+    letters = "".join(sorted(set(html.unescape(re.sub("<[^>]*>", "", "".join(re.findall("<text.*?</text>", drawing, re.S)))))))
+    fonts = "\n".join(embedded(font, letters) for font in sorted(set(re.findall(r"\bcm[a-z]+10\b", drawing))))
+    place(name).write_text(drawing.replace('<style type="text/css">', f'<style type="text/css">{fonts}\ntext {{ white-space: pre; }}\n', 1), "utf-8")
 
 
 def panel(ax, letter, y=-0.27):
