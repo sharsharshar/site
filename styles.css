@@ -265,3 +265,9 @@ sup, sub { line-height: 0; } /* so a raised number does not push its line away f
   .toc { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + var(--gap)); width: var(--toc); font-size: 0.85rem; line-height: 1.4; }
   .toc > ul { position: sticky; top: 2rem; }
 }
+
+/* with room to spare, the text itself is in the middle of the window, not the three columns
+   together, and stands further from both sides. The contents list stays where it was. */
+@media screen and (min-width: 90rem) {
+  .paper { --gap: 3.5rem; max-width: calc(var(--measure) + 2 * (var(--side) + var(--gap)) + 2.5rem); padding-left: calc(1.25rem + var(--side) - var(--toc)); }
+}
