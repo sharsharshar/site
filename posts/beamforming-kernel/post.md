@@ -13,9 +13,9 @@ draft: false
 
 *This work is based off of Aleph Neuro's [work](https://alephneuro.com/blog/ultrasound-brain) on non-invasive imaging of the brain utilizing ultrasound. The results from this work would not be possible without the data shared by Aleph.*
 
-Every thought moves blood. When neurons fire, blood flow around them rises, which is called the hemodynamic response [@attwell2002]. This means a system that can follow blood can follow brain activity. Ultrasound can do this across a large part of the brain, in fine detail, without surgery or an MRI machine [@aleph2026]. That makes it an exciting candidate for a general-purpose mind interface.
+Every thought moves blood. When neurons fire, blood flow around them rises, which is called the hemodynamic response [@attwell2002]. Exploiting this mechanism means that a system that can follow blood can follow brain activity. Ultrasound is a modality that is able to do this across a large part of a brain in fine detail, with the added benefit of being completely noninvasive [@aleph2026]. That makes it an exciting candidate for a general-purpose neural interface.
 
-This summer, Aleph Neuro shared what is, to their knowledge, the most detailed vascular image of a living human brain [@aleph2026]. Through an intact skull, you can observe the blood flow through vessels within the brain. This was achieved by injecting sulfur hexafluoride contrast agents (tiny gas bubbles) into the bloodstream and subsequently imaging the brain using the Butterfly ultrasound-on-a-chip [@rothberg2021]. While this is an amazing step forward, the image was only created by beamforming the raw ultrasound data after a full scan was completed. That works for a picture, but not for an interface. An interface needs to see blood move as it happens, not after the scan is over.
+This summer, Aleph Neuro shared what is, to their knowledge, the most detailed vascular image of a living human brain [@aleph2026]. Through an intact skull, you can observe the blood flow through vessels within the brain. This was achieved by injecting sulfur hexafluoride contrast agents (tiny gas bubbles) into the bloodstream and subsequently imaging the brain using the Butterfly ultrasound-on-a-chip [@rothberg2021]. While this is an amazing step forward, the image was only created by beamforming the raw ultrasound data after a full scan was completed. That works for a picture, but not for an interface. An interface requires seeing the blood move in real-time, not after a complete scan is finished.
 
 To work towards this goal, I built a pipeline that turns raw ultrasound into moving bubbles in real time. It runs on a laptop's RTX 5060 [^gpu] at 323 frames per second (3.10 ms) [^speed], faster than the 222 frames per second (4.50 ms) Aleph's scanner records at.
 
@@ -32,7 +32,7 @@ To work towards this goal, I built a pipeline that turns raw ultrasound into mov
 
 Ultrasound works by sending out an acoustic pulse that's then reflected back into the source by the internal structures of whatever you're ultrasounding. The output of the ultrasound machine (in this case the Butterfly chip) is a set of recordings that encode what each ultrasound sensor heard over time after it sent out the pulse. There are many ways to turn this into an image, but the method I use is referred to as delay and sum beamforming.
 
-![Delay and sum for two pixels: one on a bubble, one with nothing in it. An echo from the bubble reaches each sensor at a slightly different time. Shifted by the delays for the bubble's pixel, the echoes line up and add to a large sum. Shifted by the delays for the empty pixel, they don't. Nine sensors are drawn, spread across a row of 134, and the echoes are drawn, not recorded.](delay-and-sum.svg){#fig:das}
+![The process of delay and sum for a pixel that is a bubble and a pixel that has nothing in it. When something is there, the sensor echoes line add up to a large sum (when shifted). This behavior doesn't occur for empty pixels](delay-and-sum.svg){#fig:das}
 
 Delay and sum works by "guessing"; you select a pixel and then work backwards to see when an echo from that spot would have reached each sensor. When you read each sensor's signal at that moment and add them up, you can tell if a structure exists there or not by seeing if the sum is a large value. In the case where there isn't anything there, the sensor readings should mostly cancel out yielding a low sum (@fig:das). Algorithmically, it looks like this
 
@@ -45,7 +45,7 @@ output: *img*, one complex value per pixel
 for each pixel p  
     for each pulse a and sensor n
         \tau <- t_a(p) + |p - r_n| / c  // time out, then back
-        x_{a,n} <- s_{a,n}(\tau) e^{2\pi i f_0 \tau}[^phase]
+        x_{a,n} <- s_{a,n}(\tau) e^{2\pi i f_0 \tau} // in-phase + quadrature fix [^phase]
         w_n <- weight of sensor n for pixel p[^weight]
     *img*(p) <- \sum_{a,n} w_n x_{a,n}  // its magnitude is the brightness
 ```
@@ -68,7 +68,7 @@ Beamforming provides an image that's still mostly tissue, so it takes a few more
 
 As mentioned in the aside, tissue looks almost the same from frame to frame while bubbles move. I use singular value decomposition (SVD) to split the past frames into patterns, ordered from strongest to weakest (@fig:svd). The strongest are mostly tissue, so the first version removes the top 13 [^filter].
 
-![The last 64 frames as a matrix $M$, split by singular value decomposition: $M = U \Sigma V^H$. The columns of $U$ are the patterns, $\Sigma$ is how strong each one is, and the rows of $V^H$ are how much of each is in every frame. Drag along the bars to take out the strongest. Circles mark bubbles Aleph tracked.](tissue-filter.html){#fig:svd}
+![The past 64 frames are the matrix $M$. After splitting them by singular value decomposition into $U \Sigma V^H$, the patterns, the strength of them, and the change of each over time can be seen. Dragging along the bars takes out some of the strongest patterns. Circles mark bubbles that Aleph tracked.](tissue-filter.html){#fig:svd}
 
 Aleph's pipeline can look at the full recording at once. In real time, the rest of the scan hasn't happened yet, so mine only uses the last 64 frames, about 0.3 seconds.
 
@@ -78,7 +78,7 @@ Aleph's pipeline can look at the full recording at once. In real time, the rest 
 
 With tissue gone, bubbles show up as bright spots, but so does some of the noise. The pipeline identifies bubbles by scoring each spot by how far it stands out from the background, keeping ones above a cutoff. Bubbles tend to score high, while noise scores low. Like the filter, this only uses past frames: the background is a running average and the cutoff is derived from taking all the scores from the last 64 frames and sorting them from highest to lowest. This gives a curve with a few high scores that drop into a long tail of noise, and the cutoff is the sharpest bend after the top 5% of scores, which in practice is almost always right at 5% (@fig:detect) [^cutoff]. The pipeline then links spots from frame to frame to get each bubble's path. A track needs at least 5 detections to count, which gets rid of most one-off noise.
 
-![Spots in the newest frame, scored by how far they stand out. The curve is the 1,000 highest scores from the last 64 frames, and its dots are the spots in this frame, with the highest shown close up. Drag along it to move the cutoff; the small mark is where the pipeline puts it. Circles are the spots above it.](detection.html){#fig:detect}
+![Bright spots in the newest frame scored by how far they stand out. The curve is the 1,000 highest scores from the last 64 frames, illustrating the drop into a long tail of noise. Drag to change the cutoff, which changes the spots that are circled.](detection.html){#fig:detect}
 
 [^cutoff]: Tested on one slice of three recordings, this found 69% of the positions Aleph tracked, compared to 70% with their full-recording detector. The final pipeline updates the cutoff every 4th frame to save time.
 
@@ -112,9 +112,9 @@ Implementing @alg:das directly in `NumPy` provides a CPU baseline for the workfl
 
 #### Kernels and Triton
 
-Each of the operations that was launched is called a kernel: a function that the GPU runs many times at once for different pieces of the data. A challenge with `CuPy` is that the kernels are premade, meaning that their implementation may be suboptimal for low latency. For example, every step of the math runs separately and writes its full result to memory before the new one starts.
+Each of the operations that was launched is called a kernel: a function that the GPU runs many times at once for different pieces of the data. A challenge with `CuPy` is that the kernels are premade, meaning that their implementation may be suboptimal for low latency.
 
-Triton is a programming language that lets you write your own kernels in Python. Each kernel takes a block of pixels, does every step of @alg:das for them, and only keeps a running sum. My first Triton kernel beamformed the same slice in 1.28 ms [^triton] (@fig:race). The rest of the pipeline was a mix of Triton, CuPy, and the CPU. With all 25 slices, a frame took 33.6 ms [^full]. That's about 2,000 times faster than the CPU, and still 7 times too slow.
+Triton is a programming language that lets you write your own kernels in Python, meaning that you can perform many optimizations to increase latency. My first Triton kernel beamformed the same slice in 1.28 ms [^triton] (@fig:race), mostly attributed to the fact that we now performed every step of @alg:das per pixel block and kept a running sum instead of writing to memory every time. The rest of the pipeline was a mix of Triton, CuPy, and the CPU. With all 25 slices, a frame took 33.6 ms [^full]. While about 2,000 times faster than the CPU, it was still quite slow compared to the 4.5 ms goal.
 
 [^triton]: Average 1.28 ms\
     p95 1.5 ms\
@@ -123,7 +123,7 @@ Triton is a programming language that lets you write your own kernels in Python.
 
 [^full]: Logged once, so no p95, p99 or range
 
-![Beamforming one slice with CuPy and with Triton, about 170 times slower than real.](race.svg){#fig:race}
+![The difference in beamforming one slice with CuPy and with Triton](race.svg){#fig:race}
 
 ### Removing Waste
 
@@ -150,9 +150,9 @@ After removing any extra work being done from beamforming, the next way to speed
 
 #### Reduced Precision
 
-Every time the pipeline found a bubble, it beamformed a finer patch around it to pin down its position. Then I checked what that was buying me. Positions moved by less than 0.1 mm, the pipeline found the same bubbles, and their paths were just as jittery. It cost about 3 ms a frame, so I dropped it.
+Every time the pipeline found a bubble, it beamformed a finer patch around it to pin down its position. That process only refined positions by less than 0.1 mm and the pipeline found the same bubbles. Since it wasn't needed, we removed it from the pipeline.
 
-I also replaced the exact sine and cosine calculations needed for every pixel and sensor with Maclaurin approximations, which changed the image by a few parts per million. This brought a frame down to 14.4 ms [^trig].
+I also replaced calculating sine and cosine exactly for every pixel with polynomial Maclaurin approximations, which changed the image by a few parts per million and brought a frame down to 14.4 ms [^trig].
 
 [^trig]: Average 14.4 ms\
     p95 18.1 ms\
@@ -161,43 +161,43 @@ I also replaced the exact sine and cosine calculations needed for every pixel an
 
 #### Fewer Slices
 
-The 25 slices that make up a frame are only 0.55 mm apart, so I investigated if I could beamform fewer of the slices and still get a comparable result, thereby reducing the total work of the beamformer. Beamforming time nearly halves, from 7.1 to 3.9 ms, and a frame now took 9.8 ms [^slices]. It impacted accuracy very little: found went from 64% to 62% and extra from 29% to 25%. Other methods that reduce beamforming work, using fewer sensors, pulses, or wider pixels all lost more bubbles.
-
-After beamforming was reduced, detection still took 2.9 ms, making it the biggest piece after beamforming.
+The 25 slices that make up a frame are only 0.55 mm apart, so I investigated if I could beamform fewer of the slices and still get a comparable result, thereby reducing the total work of the beamformer. When beamforming only 13 of those 25 slices, I saw that beamforming time nearly halved (from 7.1 to 3.9 ms) and a frame took 9.8 ms [^slices]. It impacted accuracy very little: found went from 64% to 62% and extra from 29% to 25%. Other methods that reduce beamforming work, using fewer sensors, pulses, or wider pixels all lost more bubbles.
 
 [^slices]: Average 9.8 ms\
     p95 13.7 ms\
     p99 15.0 ms\
     Range 7.5–20.2 ms
 
+After beamforming was reduced, detection still took 2.9 ms, making it the biggest piece after beamforming.
+
 ### Rewriting Detection
 
-While detection already ran on the GPU, it was through `CuPy` which split it into about 130 small operations per frame. When timing the actual GPU work, it was only 0.6 ms while the other 2.3 ms went to launching the operations and waiting for the results.
+While detection already ran on the GPU, it was through `CuPy` which split it into about 130 small operations per frame. Out of the time detection took the GPU was only busy for 0.6 ms, while the other 2.3 ms went to launching those small operations and waiting for results.
 
-I replaced about a third of them with three Triton kernels:
+I replaced about a third of these operations with three Triton kernels:
 
 1. Smoothing the image and adding up the brightness of each slice
 2. Updating the background that each spot is compared to
 3. Scoring every pixel, keeping ones that stand out from their neighbors and writing them to a list
 
-Setting the cutoff still uses `CuPy`, but in fewer steps. The pipeline now only launches around 50 operations (@fig:operations) and detection now took 1.4 ms down from 2.9 with exactly the same detections. Along with smaller fixes to the beamforming and the filter, a frame now took 7.2 ms [^first] (@fig:stages).
-
-![Detection on the GPU for one frame, (a) before and (b) after the rewrite, on the same time scale. Blue is what the three Triton kernels took over, and pale is when the GPU sits idle. (a) still had all 25 slices, and the thinnest marks are widened to show.](operations.svg){#fig:operations}
-
-Across a single frame, the GPU now ran 65 operations instead of 179, but was still idle about half the time.
-
-![Where the time of one frame goes, (a) at first and (b) to (d) after each part of this section. Blue is what the next part goes after. The laptop was in performance mode from (b) on.](stages.html){#fig:stages}
+Setting the cutoff still uses `CuPy`, but in fewer steps. The pipeline now only launches around 50 operations (@fig:operations) and detection now took 1.4 ms down from 2.9 with exactly the same detections. Along with smaller fixes to the beamforming and the filter (moving mathematical operations from 64 to 32-bit, cutting repeated work in the beamformer), a frame now took 7.2 ms [^first] (@fig:stages).
 
 [^first]: Average 7.2 ms\
     p95 8.7 ms\
     p99 9.5 ms\
     Range 5.8–32.0 ms
 
+![Detection on the GPU for one frame (a) before and (b) after the rewrite, on the same time scale. Blue are the three Triton kernels and pale is when the GPU sits idle. (a) still had all 25 slices, and the thinnest marks are widened to show.](operations.svg){#fig:operations}
+
+Across a single frame, the GPU now ran 65 operations instead of 179, but was still idle about half the time.
+
+![Flame chart for the GPU after each change made in this section. The laptop was in performance mode from (b) onwards.](stages.html){#fig:stages}
+
 ## Reaching Real Time at 222 Hz
 
 ### Cheaper filter math
 
-Not everything belongs on the GPU [^eigen]. The filter's 64 x 64 matrix is too small to keep it busy, so I compute the eigenvectors on the CPU, which is about twice as fast. The math library was splitting that work across several threads, and a single thread turned out to be faster still. I also now compare frames using every 16th pixel when building the matrix, which barely changed found or extra. Together, they brought a frame down to 6.2 ms [^filtermath].
+Not everything belongs on the GPU [^eigen]. The filter's 64 x 64 matrix is too small to keep it busy, so I compute the eigenvectors on the CPU, which is about twice as fast. The math library split that work across several threads, while a single thread turned out to be faster. As a result, the process was forced to run on a single thread. I also now compared frames using every 16th pixel when building the matrix, which barely changed found or extra. Together, they brought a frame down to 6.2 ms [^filtermath].
 
 [^eigen]: One might be tempted to put all matrix work on the GPU, but computing all 64 eigenvectors took 3.5 ms on the GPU and 1.7 ms on the CPU.
 
@@ -208,14 +208,14 @@ Not everything belongs on the GPU [^eigen]. The filter's 64 x 64 matrix is too s
 
 ### Overlapping frames
 
-After seeing the GPU sitting idle while the CPU was working, it seemed like the beamforming needed to be pipelined to an extent. Now the GPU starts beamforming the next frame in those gaps (@fig:overlap), which brought a frame to 5.5 ms [^overlap]. The cost is delay: positions come out one frame later, about 11 ms after a frame arrives instead of 6. 
+After seeing the GPU sitting idle while the CPU was working, it seemed like the beamforming needed to be pipelined to an extent. Now the GPU starts beamforming the next frame in it's former idle gaps (@fig:overlap), which brought a frame to 5.5 ms [^overlap]. This meant that a position results came out one frame later, about 11 ms after a frame arrives instead of 6.
 
 [^overlap]: Average 5.5 ms\
     p95 6.3 ms\
     p99 7.2 ms\
     Range 4.1–10.8 ms
 
-![Four frames on the GPU, (a) one at a time and (b) overlapping. A pale bar runs from when a frame arrives until its positions are out. Point at a frame to follow it.](overlap.html){#fig:overlap}
+![Four frames on the GPU, (a) one at a time and (b) overlapping. Point within a frame details its operations.](overlap.html){#fig:overlap}
 
 ### A new beamforming kernel
 
@@ -228,7 +228,7 @@ one frame 6.1 ms: Before the new kernel, with 13 slices.
 ```
 : Time per stage before the new kernel, one frame at a time. {#fig:half}
 
-Beamforming was still the biggest piece (@fig:half), so I rewrote its kernel around two shortcuts:
+Beamforming was still the biggest piece of a frame (@fig:half), so I rewrote its kernel around two shortcuts:
 
 #### Reading Less
 
@@ -236,19 +236,20 @@ Sensors record at fixed moments, but an echo usually arrives between two of them
 
 #### Symmetry
 
-The sensors are laid out evenly around the center, so a slice on one side is exactly as far from its sensors as the mirrored slice is from the matching sensors on the other side (@fig:symmetry). The kernel works out those distances once and uses them for both slices. A frame now took 4.4 ms [^newkernel].
+The sensors are laid out evenly around the center, so a slice on one side is exactly as far from its sensors as the mirrored slice is from the matching sensors on the other side (@fig:symmetry). This means that a kernel can work out those distances one and use them again for the other side. Implementing that brought a frame to 4.4 ms [^newkernel].
 
-![Mirrored slices share their distances. (a) Slices 3 and 11, and the lines from one pixel in each to the 8 rows of sensors. (b) The length of those lines for all 13 slices (across) and 8 rows (down), darker for longer. The grey half is the blue half turned around, so it never has to be worked out. The positions are real, for a pixel 14 mm deep.](symmetry.svg){#fig:symmetry}
+![Mirrored slices share their distances, meaning that they can be reused across the midpoint.](symmetry.svg){#fig:symmetry}
 
 [^newkernel]: Average 4.4 ms\
     p95 5.5 ms\
     p99 6.2 ms\
     Range 3.2–10.5 ms\
-    Found 61.0% to 61.8%, extra 27.4% to 28.2%, on 30 recordings
+    Found 61.0% to 61.8%, extra 27.4% to 28.2%, on 30 recordings\
+    **The first time we're at or below our frame goal**
 
 ### Making room for tracking
 
-Tracking hadn't been part of the frame time until now, and it adds 0.3 to 0.4 ms. To fit it in, I put frames in page-locked memory, which the GPU can copy from directly, and updated the cutoff every 4th frame, since only 1/64 of its scores change each time. Even with tracking, a frame took 4.1 ms [^second]. For the first time, the full pipeline was faster than the scanner.
+The time taken to track bubbles hadn't been incorporated into the total time a frame takes until this step, and it adds 0.3 to 0.4 ms to the total. To fit it in, I put the frames coming into the beamformer into page-locked memory, which the GPU can copy from directly, and updated the cutoff every 4th frame (since only 1/64 of its scores change each frame). Even with tracking, a frame took 4.1 ms [^second], below our goal.
 
 [^second]: Average 4.1 ms\
     p95 5.5 ms\
@@ -261,19 +262,22 @@ With the frame time finally under the 4.5 ms target, I revisited the filter and 
 
 ### Checking the filter
 
-The filter has two main settings: using the previous 64 frames and removing the strongest 13 patterns. I tried 30 combinations of parameters on 20 unseen recordings, then tested the best ones on 10 more kept aside. The one that seemed the best, 96 frames and 15 patterns, lost most of its lead on those 10 (@fig:settings). There it found 52% against the original's 50%, a gap small enough to be noise [^lead], so the original settings stayed.
+The filter has two main settings: using the previous 64 frames and removing the strongest 13 patterns. I tried 30 combinations of parameters on 20 unseen recordings, then tested the best ones on 10 more that were kept aside. The two parameters that seemed the best on the 20 recordings, 96 frames and 15 patterns, lost most of its lead on those 10 (@fig:settings). There it found 52% against the original's 50%, a gap small enough to be noise [^lead], so the original settings stayed.
 
-![Percent found with each combination, (a) on the 20 recordings and (b) on the 10 kept aside. Short tracks are dropped until 80% of the rest matches Aleph's, so these are lower than the found numbers elsewhere. Point at one to compare it. The original is outlined in black.](filter-settings.html){#fig:settings}
+![Percent found with each combination, (a) on the 20 recordings and (b) on the 10 kept aside. Short tracks are dropped until 80% of the rest matches Aleph's, so these are lower than the found numbers elsewhere. The original is outlined in black.](filter-settings.html){#fig:settings}
 
 [^lead]: A lead of 1.9 points, but with a different 10 recordings it could be anywhere from 3 points behind to 6 ahead (95% interval)
 
 ### Recordings with high tissue motion
 
-No filter setting helped when the tissue moved a lot. Found dropped to between 21% and 35% on those recordings, compared to about 63% on the rest. That matters for an interface, which can't ask someone to hold perfectly still. Part of the problem was the scoring: Aleph's own tracks are unreliable there too [^ceiling], so matching them no longer said much.
+An issue we were facing is that recordings where the tissue moved a lot hurt our accuracy metrics, which no filter setting helped. Found dropped to between 21% and 35% on those recordings, compared to about 63% on the rest. That matters for an interface, which can't assume that tissue will always undergo calm motion. Part of the problem was the scoring: Aleph's own tracks are unreliable there too [^ceiling], so matching them no longer said much.
 
-To approach this problem, I planted 64 synthetic bubbles with known paths in each recording. That pointed to two fixes. Moving tissue spreads over more patterns, so a fixed 13 leaves some of it behind. Instead, the filter now averages the strength of the 34 weakest patterns, which are mostly noise, and removes every pattern more than 3 times stronger than that. This removes 11 to 13 patterns on calm recordings and 15 to 20 with motion.
+To approach this problem, I planted 64 synthetic bubbles with known paths in each recording. Based on those, two fixes were implemented: 
 
-Shallow bubbles were also being missed. What's left after filtering is about half as strong at 15 mm deep as at 30 mm, but every spot was scored against one background for its whole slice, so shallow bubbles rarely stood out. Each depth now gets its own background. Overall, the pipeline found 28.5% of the planted bubbles with motion, up from 15.6% [^planted].
+1. Moving tissue spreads over more patterns, so a fixed 13 leaves some of it behind. Instead, the filter now averages the strength of the 34 weakest patterns, which are mostly noise, and removes every pattern more than 3 times stronger than that. This removes 11 to 13 patterns on calm recordings and 15 to 20 with motion.
+2. Bubbles at shallow depths were being missed. What's left after filtering is about half as strong at 15 mm deep as at 30 mm, but every spot was scored against one background for its whole slice, so shallow bubbles rarely stood out. Each depth now gets its own background.
+
+Overall, the pipeline found 28.5% of the planted bubbles with motion, up from 15.6% [^planted].
 
 [^planted]: 14 recordings of each kind, never used before\
     Without motion: 26.5% to 33.2%\
@@ -283,7 +287,7 @@ Shallow bubbles were also being missed. What's left after filtering is about hal
 
 ### Detector tuning
 
-The planted bubbles were also useful for tuning the detector. Using a narrower range of depths for the background and lowering the cutoff by 5% found 2 to 3 points more, with about as many false tracks. These changes resulted in an increase in the frame time up to 4.5 ms [^accuracy], right at the budget.
+The planted bubbles were also useful for tuning the detector. Using a narrower range of depths for the background and lowering the cutoff by 5% found 2 to 3 points more, with a similar amount of false tracks. These changes resulted in an increase in the frame time up to 4.5 ms [^accuracy].
 
 [^accuracy]: Average 4.5 ms\
     p95 6.0 ms\
@@ -306,7 +310,7 @@ When reviewing the flame charts, I saw that the GPU still ran out of work while 
 
 ### Dropping 64-bit precision
 
-The detector ran in 64-bit, which this GPU computes about 60 times slower than 32-bit. Switching it to 32-bit, and having the beamformer read both halves of each complex sample at once, took a frame to 3.61 ms [^float]. I lost almost nothing for it: detections matched in all but 5 of 9,600 frames.
+The detector still ran in 64-bit, which this GPU computes about 60 times slower than 32-bit. Switching it to 32-bit and having the beamformer read both halves of each complex sample at once took a frame to 3.61 ms [^float]. Accuracy wasn't impacted, as detections matched in all but 5 of 9,600 frames.
 
 [^float]: Average 3.61 ms\
     p95 4.7 ms\
@@ -315,7 +319,7 @@ The detector ran in 64-bit, which this GPU computes about 60 times slower than 3
 
 ### Cheaper launches
 
-Every kernel launch costs the CPU time, and so does preparing the arrays it uses. The pipeline now prepares them once instead of every frame, and splits the next frame into two pieces instead of four. Beamforming also works on blocks of pixels half the size, so each block can skip more sensors. A frame now took 3.30 ms [^launches], and every detection stayed the same.
+Every kernel launch costs the CPU time and so does preparing its arrays. The pipeline now prepares them once instead of every frame, and splits the next frame into two pieces instead of four. Beamforming also works on blocks of pixels half the size, so each block can skip more sensors. A frame now took 3.30 ms [^launches], and every detection stayed the same.
 
 [^launches]: Average 3.30 ms\
     p95 4.6 ms\
@@ -324,13 +328,15 @@ Every kernel launch costs the CPU time, and so does preparing the arrays it uses
     
 ### Separate tracking process
 
-Tracking only needs the list of bubbles, so it has no reason to hold up the next frame. It now runs in its own process while the pipeline moves on. At 3.10 ms [^speed], a frame is 11 times faster than in my first full version (@fig:speedups). That leaves about 1.4 ms of every frame for whatever comes next, like a model that learns to read it.
+Tracking only needs the list of bubbles, so it has no reason to hold up the next frame. It now runs in its own process while the pipeline moves on. At 3.10 ms [^speed], a frame is 11 times faster than in my first full version (@fig:speedups). That leaves about 1.4 ms of GPU time in every frame for whatever comes next.
 
-![Time per frame after each change. Each line starts at the step before it. Blue fits the 4.5 ms budget with tracking included, and red is time spent on accuracy. The last group was measured with the laptop cooled down and on the high performance plan.](speedups.svg){#fig:speedups}
+![Time per frame after each change. Blue are the changes that fall under the 4.5 ms budget, and red is the latency increase after the accuracy changes. The last group was measured with the laptop cooled down and on the high performance plan.](speedups.svg){#fig:speedups}
 
 ### Keeping Up
 
-The timings above came from runs a few seconds long, but an interface has to run continuously. So I replayed recorded data at the scanner's full rate for 10 minutes. Positions came out 7.7 ms after each frame arrived [^delay], only 4 of 133,458 frames took longer than 20 ms, and the last minute ran as fast as the first. Across 30 recordings, this version finds about 63% of the positions Aleph tracked, and about 31% of its own are extra.
+The timings above came from runs a few seconds long, but an interface has to run continuously. In order to emulate an environment of continuous operation, I replayed recorded data at the scanner's 222 Hz for 10 minutes. The pipeline was able to keep up with every new frame (arriving each 4.5 ms), with each frame's position returning 7.7 ms after each frame arrived [^delay]. This was due to frames overlapping, meaning that each one was finished while the next one was beamformed; the pipeline was still running under the goal we had set earlier. 
+
+Across 30 recordings, this version finds about 63% of the positions Aleph tracked, and about 31% of its own are extra.
 
 The pipeline received its frames the same way it would from a scanner: one at a time, as they arrived. The one assumption is that a real scanner can write them straight into page-locked memory, where mine were already waiting [^pinned].
 
@@ -347,8 +353,8 @@ Ultrasound provides an exciting modality for a general-purpose interface for the
 
 With this work, it can. While blood takes seconds to respond to neurons, the pipeline is able to find bubbles moving through it about 8 ms after each frame arrives.
 
-Next steps would entail running the pipeline on live ultrasound data, streaming straight from the probe with a person on the other end. A desktop-grade GPU would leave more room in every frame: to bring back the skipped slices, use finer pixels, and run other algorithms alongside the pipeline.
+Next steps would entail running the pipeline on live ultrasound data, streaming straight from the probe with a person on the other end. A desktop-grade GPU would further reduce the time each frame takes to travese the pipeline, leading to the potential of running other algorithms that utilize the pipeline's data alongside it
 
-That opens the door to decoding. Models can already reconstruct what someone is looking at from their brain activity [@scotti2023], but it takes an MRI machine. Ultrasound has been used to decode which way a monkey was about to move [@norman2021], with part of the skull opened. This pipeline could give a model a live view of blood moving through the brain, from a probe about the size of a smartphone. It could learn what that movement means and possibly lead towards a *telepathic future* [@aleph2026].
+That opens the door to non-invasive neural decoding. Models can already reconstruct what someone is looking at from their brain activity [@scotti2023], but it takes an MRI machine. Ultrasound has been used to decode which way a monkey was about to move [@norman2021], although with part of the skull opened. This pipeline could give a model a live view of blood moving through the brain, from a external probe about the size of a smartphone. It could learn what that movement means and possibly lead towards a *telepathic future* [@aleph2026].
 
 I'm excited to see where this goes next.
