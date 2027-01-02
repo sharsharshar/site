@@ -6,7 +6,7 @@
 @keyframes pulse { 0% { transform: translateY(-100%) rotate(var(--tilt)); opacity: 0; } 12% { opacity: 0.6; } 70% { opacity: 0.3; } 100% { transform: translateY(1100%) rotate(var(--tilt)); opacity: 0; } }
  .scan .corner { left: 1.1rem; top: 1rem; width: 14%; opacity: 0; transition: opacity 1s; } .scan .corner canvas { position: relative; width: 100%; height: auto; mix-blend-mode: normal; cursor: default; } .scan .corner video { inset: 0 auto auto 0; height: auto; opacity: 0.01; } .scan .corner p { margin: 0.25rem 0 0; color: #c6cad5; font: inherit; white-space: nowrap; } .scan .corner button { display: block; margin: 0; } .scan .corner:not(.on) button { visibility: hidden; }
 .scan .plane canvas { mix-blend-mode: normal; opacity: 0.45; }
-.scan .sky { inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 25%, rgb(0 0 0 / 0.36)), rgb(var(--sky, 56 58 63)); mix-blend-mode: screen; opacity: 0; } .scan > img { mix-blend-mode: screen; }
+.scan .sky { inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 25%, rgb(0 0 0 / 0.36)), rgb(var(--sky, 18 19 22)); mix-blend-mode: screen; opacity: 0; } .scan > img { mix-blend-mode: screen; }
 .scan .shot { position: relative; } .scan .shot::before { content: ''; position: absolute; inset: -2px; background: var(--ground); box-shadow: 0 0 0.9rem 0.5rem var(--ground); } .scan .corner p, .scan .corner button { position: relative; } .scan button:focus { outline: none; } .scan button:focus-visible { outline: 1px solid #9aa8ff; outline-offset: 2px; } .scan .corner button { white-space: nowrap; } .scan .shot b { position: absolute; left: calc(100% + 0.5rem); transform: translateY(-50%); font-weight: inherit; font-size: 0.85em; color: #c6cad5; white-space: nowrap; }
 .scan.turn canvas { cursor: grab; touch-action: pan-y; } .scan.turn canvas:active { cursor: grabbing; }
 .scan > div { position: absolute; pointer-events: none; }
@@ -127,7 +127,7 @@
   const plane = $('.plane'), echo = $('.echo'), corner = $('.corner'), pane = $('.corner canvas'), sheet = new Image(), faster = $('.faster'); let pace = SLOW, mode = 'auto', GO = 0.27; sheet.src = 'frames.webp';
   const go = () => { mode = 'real'; echo.pause(); echo.currentTime = (live + RATE * Math.max(0, GO - pace) / 1.775) / RATE % (SPAN / RATE); };      // the video waits at the moment the speeding up will reach it
   // one frame's signals and image. slow: the signals come in, the image is beamformed in two pieces, and the frame before gives up its bubbles
-  let ground = ''; const light = sky => { root.style.setProperty('--sky', sky); ground = `rgb(${sky.split(' ').map((v, i) => Math.round(255 - (255 - 0.76 * v) * (255 - [8, 9, 14][i]) / 255))})`; root.style.setProperty('--ground', ground); }; light('56 58 63'); root.addEventListener('sky', e => { light(e.detail); wake(); });
+  let ground = ''; const light = sky => { root.style.setProperty('--sky', sky); ground = `rgb(${sky.split(' ').map((v, i) => Math.round(255 - (255 - 0.76 * v) * (255 - [8, 9, 14][i]) / 255))})`; root.style.setProperty('--ground', ground); }; light('18 19 22'); root.addEventListener('sky', e => { light(e.detail); wake(); });
   const paint = () => {
     const quick = pace > GO && echo.readyState > 1 && !echo.seeking, n = Math.floor(live), ms = (live - n) * 1e3 / RATE, i = n - START, cell = k => [320 * (k % 8), 180 * Math.floor(k / 8)], W = 320, H = 180;
     if (!quick && (!sheet.complete || i < 0 || i >= CELLS)) return;
