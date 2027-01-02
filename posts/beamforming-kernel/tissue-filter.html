@@ -42,12 +42,12 @@
 }
 </style>
 <div class="cut">
-<div class="two"><div><h6>the newest frame</h6><div class="pic one"><img alt="The newest frame with some patterns taken out"><div class="line"></div></div></div>
-<div><h6>that line over time</h6><div class="pic all"><img alt="One line of pixels over 64 frames"></div></div></div>
-<div class="svd">the picture on the right is these three multiplied together: <span class="math inline">M = U \Sigma V^H</span></div>
+<div class="two"><div><h6>current frame</h6><div class="pic one"><img alt="The current frame with some patterns taken out"><div class="line"></div></div></div>
+<div><h6>white line, past 64 frames<span class="math inline">M</span></h6><div class="pic all"><img alt="One line of pixels in each of the past 64 frames, side by side"></div></div></div>
+<div class="svd"><span class="math inline">M = U \Sigma V^H</span></div>
 <div class="eq"><div><h6>patterns<span class="math inline">U</span></h6><div class="m u"><img class="gone" alt=""><img class="kept" alt=""></div></div><span>·</span>
-<div><h6>how strong<span class="math inline">\Sigma</span></h6><div class="m s"><svg viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true"></svg></div></div><span>·</span>
-<div><h6>over time<span class="math inline">V^H</span></h6><div class="m v"><img class="gone" alt=""><img class="kept" alt=""></div></div></div>
+<div><h6>strengths<span class="math inline">\Sigma</span></h6><div class="m s"><svg viewBox="0 0 64 64" preserveAspectRatio="none" aria-hidden="true"></svg></div></div><span>·</span>
+<div><h6>timing<span class="math inline">V^H</span></h6><div class="m v"><img class="gone" alt=""><img class="kept" alt=""></div></div></div>
 <div class="run"><div></div><input type="range" min="0" max="30" value="13" aria-label="patterns taken out"></div>
 <div class="go"><button class="play">play</button><button class="marks">hide circles</button><span></span></div>
 <p class="why"></p>
